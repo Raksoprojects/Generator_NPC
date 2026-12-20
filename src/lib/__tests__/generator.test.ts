@@ -176,10 +176,10 @@ describe("rozwoj w trybie wlasnym (deterministycznym)", () => {
     expect(npc.traits).toEqual([]);
   });
 
-  it("profesja bez rozpisanych cech bierze 3 cechy archetypu na 1. poziomie", () => {
+  it("profesja z Pod Bronią bierze cechy ze schematu rozwoju (s. 14), nie z archetypu", () => {
     const arch = gd.getArchetype("Wojownik");
-    expect(levelCharacteristics("Halabardnik", 1, arch)).toEqual(["WW", "S", "I"]);
-    expect(levelCharacteristics("Halabardnik", 2, arch)).toEqual(["WW", "S", "I", "Zw"]);
+    expect(levelCharacteristics("Halabardnik", 1, arch)).toEqual(["WW", "Wt", "Zw"]);
+    expect(levelCharacteristics("Halabardnik", 2, arch)).toEqual(["WW", "Wt", "Zw", "S"]);
   });
 });
 

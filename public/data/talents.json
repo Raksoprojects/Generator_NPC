@@ -1274,7 +1274,7 @@
     "description": "Powiadają, że kiedy się rodziłeś, Ranald się uśmiechnął. Maksymalna liczba twoich Punktów Szczęścia jest równa sumie liczby Punktów Przeznaczenia i liczby wykupień tego Talentu.",
     "source": "Podręcznik podstawowy"
   },
-  "Szczur Kanałowy": {
+  "Szczur Tunelowy": {
     "max": {
       "type": "characteristic",
       "attr": "Zw",

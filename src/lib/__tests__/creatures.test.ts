@@ -373,7 +373,8 @@ describe("rozwoj bestii", () => {
             // Bez cechy - tylko magia z Talentow profesji, jak u czlowieka (np. Świecki Alchemik:
             // Magia Prosta na 3. poziomie, Magia Tajemna (Metalu) na 4. - Wiatry Magii s. 38).
             // "Nekromancja" w talencie (Lektor) = tradycja "Nekromancji" w zakleciach - porownanie po rdzeniu.
-            const lores = v.talents.map((t) => /^Magia Tajemna \((.+)\)$/.exec(t.name)?.[1]).filter((x): x is string => !!x);
+            // Nazwa z talentu przechodzi przez spellLoreKey, jak w generatorze ("Cienia" -> "Cieni").
+            const lores = v.talents.map((t) => /^Magia Tajemna \((.+)\)$/.exec(t.name)?.[1]).filter((x): x is string => !!x).map((x) => gd.spellLoreKey(x) ?? x);
             const stem = (x: string) => x.slice(0, 6);
             for (const s of v.spells) {
               const lore = gd.getSpell(s)!.lore;

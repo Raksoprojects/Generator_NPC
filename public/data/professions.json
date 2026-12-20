@@ -693,13 +693,7 @@
           "Żelazna Wola"
         ],
         "trappings": [
-          "zakon religijny Przyszli",
-          "myśląc",
-          "że zabicie kilku biednych",
-          "bezbronnych braci i zrabowanie naszych relikwii to prosta sprawa. Proszę Morra",
-          "by nie osądził zbyt surowo siedmiu bandytów",
-          "których dziś pogrzebaliśmy",
-          "jako że brat"
+          "zakon religijny"
         ]
       }
     ],
@@ -992,7 +986,7 @@
       {
         "level": 2,
         "title": "Świecki Alchemik",
-        "status": "Srebro 1",
+        "status": "Srebro 2",
         "characteristics": [
           "Inicjatywa"
         ],
@@ -1011,7 +1005,7 @@
           "Zręczny"
         ],
         "trappings": [
-          "licencja Gildii Alchemików",
+          "licencja Gildii",
           "narzędzia pracy (Alchemika)"
         ]
       },
@@ -1109,7 +1103,7 @@
       {
         "level": 2,
         "title": "Magister Rewizor",
-        "status": "Srebro 3",
+        "status": "Srebro 4",
         "characteristics": [
           "Zwinność"
         ],
@@ -1274,7 +1268,7 @@
       },
       {
         "level": 4,
-        "title": "Strażnik Kolegium Śwatła",
+        "title": "Strażnik Kolegium Światła",
         "status": "Złoto 2",
         "characteristics": [
           "Ogłada"
@@ -1395,7 +1389,7 @@
       {
         "level": 4,
         "title": "Arcyalchemik",
-        "status": "Złoto 6",
+        "status": "Złoto 4",
         "characteristics": [
           "Ogłada"
         ],
@@ -1410,8 +1404,8 @@
           "Żelazna Wola"
         ],
         "trappings": [
-          "biblioteka (Inżyniera albo Magia albo Nauka)",
-          "warsztat (Magia albo Inżynieria)",
+          "biblioteka (Inżynieria albo Magia albo Nauka)",
+          "warsztat (Inżynieria albo Magia)",
           "wyszukane szaty"
         ]
       }
@@ -1606,7 +1600,7 @@
           "ceremonialna luneta",
           "licencja na Uprawianie Magii",
           "praktyczne szaty",
-          "sekstant"
+          "sekstans"
         ]
       },
       {
@@ -1789,7 +1783,6 @@
     "races": [
       "Człowiek"
     ],
-    "characteristics_pending": false,
     "level1_marker_hint": 3,
     "levels": [
       {
@@ -1798,8 +1791,8 @@
         "status": "Brąz 2",
         "characteristics": [
           "Zręczność",
-          "Siła Woli",
-          "Ogłada"
+          "Inteligencja",
+          "Siła Woli"
         ],
         "skills": [
           "Broń Biała (Podstawowa)",
@@ -1856,7 +1849,7 @@
         "title": "Mistrz Spirytyzmu",
         "status": "Złoto 1",
         "characteristics": [
-          "Walka Wręcz"
+          "Inicjatywa"
         ],
         "skills": [
           "Dowodzenie",
@@ -1882,7 +1875,7 @@
         "title": "Arcyspirytysta",
         "status": "Złoto 2",
         "characteristics": [
-          "Zwinność"
+          "Wytrzymałość"
         ],
         "skills": [
           "Język (Dowolny)",
@@ -1909,7 +1902,6 @@
     "races": [
       "Człowiek"
     ],
-    "characteristics_pending": false,
     "level1_marker_hint": 3,
     "levels": [
       {
@@ -1950,7 +1942,7 @@
         "title": "Piromanta",
         "status": "Srebro 3",
         "characteristics": [
-          "Wytrzymałość"
+          "Zwinność"
         ],
         "skills": [
           "Charyzma",
@@ -1978,7 +1970,7 @@
         "title": "Mistrz Piromancji",
         "status": "Złoto 1",
         "characteristics": [
-          "Walka Wręcz"
+          "Inicjatywa"
         ],
         "skills": [
           "Badania Naukowe",
@@ -2005,7 +1997,7 @@
         "title": "Arcypiromanta",
         "status": "Złoto 2",
         "characteristics": [
-          "Zwinność"
+          "Ogłada"
         ],
         "skills": [
           "Język (Dowolny)",
@@ -2033,13 +2025,12 @@
     "races": [
       "Człowiek"
     ],
-    "characteristics_pending": false,
     "level1_marker_hint": 3,
     "levels": [
       {
         "level": 1,
         "title": "Uczennica Szamanki",
-        "status": "Brąz 2",
+        "status": "Brąz 3",
         "characteristics": [
           "Walka Wręcz",
           "Inteligencja",
@@ -2071,7 +2062,7 @@
       {
         "level": 2,
         "title": "Szamanka",
-        "status": "Brąz 5",
+        "status": "Srebro 3",
         "characteristics": [
           "Zwinność"
         ],
@@ -2097,7 +2088,7 @@
       {
         "level": 3,
         "title": "Mistrzyni Szamanek",
-        "status": "Srebro 5",
+        "status": "Złoto 1",
         "characteristics": [
           "Inicjatywa"
         ],
@@ -2122,9 +2113,9 @@
       {
         "level": 4,
         "title": "Arcyszamanka",
-        "status": "Złoto 1",
+        "status": "Złoto 2",
         "characteristics": [
-          "Zwinność"
+          "Wytrzymałość"
         ],
         "skills": [
           "Dowodzenie",
@@ -2952,7 +2943,7 @@
         ],
         "talents": [
           "Silne Nogi",
-          "Szczur Kanałowy",
+          "Szczur Tunelowy",
           "Twardziel",
           "Waleczne Serce"
         ],
@@ -3579,7 +3570,7 @@
         "trappings": [
           "dobry strój dworski",
           "koń wierzchowy z rzędem",
-          "zespół"
+          "zespół Doradców i Asystentów"
         ]
       }
     ],
@@ -3677,7 +3668,8 @@
         ],
         "trappings": [
           "ceremonialne berło",
-          "grupa"
+          "grupa Nadzorców i Namiestników",
+          "napierśnik"
         ]
       },
       {
@@ -4168,7 +4160,8 @@
         "trappings": [
           "kałamarz i pióro",
           "księga (Kryptografia)",
-          "sieć"
+          "sieć Szpiegów i Informatorów",
+          "strych z Gołębiami Pocztowymi"
         ]
       },
       {
@@ -4515,14 +4508,14 @@
         ],
         "talents": [
           "Cios Mierzony",
-          "Szczur Kanałowy",
+          "Szczur Tunelowy",
           "Wytwórca (Materiały Wybuchowe)",
           "Złota Rączka"
         ],
         "trappings": [
           "hełm",
           "narzędzia pracy (Inżyniera)",
-          "wielka broń (dwuręczny kilof )"
+          "wielka broń (dwuręczny kilof)"
         ]
       },
       {
@@ -5303,7 +5296,7 @@
       {
         "level": 2,
         "title": "Jasnowidząca",
-        "status": "Brąz 2",
+        "status": "Brąz 3",
         "characteristics": [
           "Inicjatywa"
         ],
@@ -5328,7 +5321,7 @@
       {
         "level": 3,
         "title": "Psychometryczka",
-        "status": "Srebro 1",
+        "status": "Srebro 2",
         "characteristics": [
           "Zwinność"
         ],
@@ -5350,8 +5343,8 @@
       },
       {
         "level": 4,
-        "title": "Czytająca Prszyszłość",
-        "status": "Srebro 5",
+        "title": "Czytająca Przeszłość",
+        "status": "Złoto 1",
         "characteristics": [
           "Zręczność"
         ],
@@ -6083,7 +6076,7 @@
         "trappings": [
           "kaftan kolczy",
           "Kurierzy",
-          "zestaw do pisania Czy jesteście Herr"
+          "zestaw do pisania"
         ]
       }
     ],
@@ -7372,7 +7365,8 @@
         "trappings": [
           "Banda Banitów",
           "Hełm",
-          "Kaftan"
+          "Kaftan Kolczy z Rękawami",
+          "Koń Wierzchowy z Rzędem"
         ]
       },
       {
@@ -7606,11 +7600,11 @@
         "talents": [
           "Czytanie/Pisanie",
           "Silny Cios",
-          "Szczur Kanałowy",
+          "Szczur Tunelowy",
           "Wytrwały"
         ],
         "trappings": [
-          "broń ręczna (kilof )",
+          "broń ręczna (kilof)",
           "lina",
           "narzędzia pracy (Złodziei)",
           "skórzana kurta",
@@ -7964,7 +7958,9 @@
           "Żelazna Wola"
         ],
         "trappings": [
-          "gang"
+          "gang Zakapiorów i Rekieterów",
+          "kryjówka",
+          "kusza pistoletowa z 10 bełtami"
         ]
       },
       {
@@ -9204,7 +9200,7 @@
       {
         "level": 1,
         "title": "Laborant",
-        "status": "Brąz 5",
+        "status": "Srebro 1",
         "characteristics": [
           "Walka Wręcz",
           "Inteligencja",
@@ -9235,7 +9231,7 @@
       {
         "level": 2,
         "title": "Bedel",
-        "status": "Srebro 1",
+        "status": "Srebro 2",
         "characteristics": [
           "Zwinność"
         ],
@@ -9261,7 +9257,7 @@
       {
         "level": 3,
         "title": "Dozorca",
-        "status": "Srebro 3",
+        "status": "Srebro 4",
         "characteristics": [
           "Inicjatywa"
         ],
@@ -9309,14 +9305,13 @@
     "source": "Wiatry Magii",
     "page": 36
   },
-  "Łucznicza": {
+  "Łuczniczka": {
     "races": [
       "Człowiek",
       "Leśny elf",
       "Wysoki elf",
       "Niziołek"
     ],
-    "characteristics_pending": true,
     "class": "Wojownicy",
     "source": "Pod Bronią",
     "levels": [
@@ -9324,7 +9319,11 @@
         "level": 1,
         "title": "Młoda Łuczniczka",
         "status": "Srebro 1",
-        "characteristics": [],
+        "characteristics": [
+          "Umiejętności Strzeleckie",
+          "Inicjatywa",
+          "Zwinność"
+        ],
         "skills": [
           "Atletyka",
           "Broń Zasięgowa (Łuk)",
@@ -9354,7 +9353,9 @@
         "level": 2,
         "title": "Łuczniczka",
         "status": "Srebro 3",
-        "characteristics": [],
+        "characteristics": [
+          "Siła"
+        ],
         "skills": [
           "Broń Biała (Podstawowa)",
           "Hazard",
@@ -9379,7 +9380,9 @@
         "level": 3,
         "title": "Sierżant Łuczniczek",
         "status": "Srebro 5",
-        "characteristics": [],
+        "characteristics": [
+          "Wytrzymałość"
+        ],
         "skills": [
           "Dowodzenie",
           "Jeździectwo (Konie)",
@@ -9401,7 +9404,9 @@
         "level": 4,
         "title": "Kapitan Łuczniczek",
         "status": "Złoto 1",
-        "characteristics": [],
+        "characteristics": [
+          "Inteligencja"
+        ],
         "skills": [
           "Sekretne Znaki (Zwiadowców)",
           "Wiedza (Sztuka Wojenna)"
@@ -9424,7 +9429,6 @@
     "races": [
       "Człowiek"
     ],
-    "characteristics_pending": true,
     "class": "Wojownicy",
     "source": "Pod Bronią",
     "levels": [
@@ -9432,7 +9436,11 @@
         "level": 1,
         "title": "Kadet Gwardii Elektorskiej",
         "status": "Srebro 1",
-        "characteristics": [],
+        "characteristics": [
+          "Walka Wręcz",
+          "Siła",
+          "Siła Woli"
+        ],
         "skills": [
           "Atletyka",
           "Broń Biała (Dwuręczna)",
@@ -9461,7 +9469,9 @@
         "level": 2,
         "title": "Gwardzista Elektorski",
         "status": "Srebro 4",
-        "characteristics": [],
+        "characteristics": [
+          "Inicjatywa"
+        ],
         "skills": [
           "Broń Biała (Dowolna)",
           "Hazard",
@@ -9485,7 +9495,9 @@
         "level": 3,
         "title": "Sierżant Gwardii Elektorskiej",
         "status": "Złoto 1",
-        "characteristics": [],
+        "characteristics": [
+          "Wytrzymałość"
+        ],
         "skills": [
           "Dowodzenie",
           "Intuicja",
@@ -9508,7 +9520,9 @@
         "level": 4,
         "title": "Kapitan Gwardii Elektorskiej",
         "status": "Złoto 2",
-        "characteristics": [],
+        "characteristics": [
+          "Inteligencja"
+        ],
         "skills": [
           "Charyzma",
           "Wiedza (Sztuka Wojenna)"
@@ -9534,7 +9548,6 @@
       "Krasnolud",
       "Niziołek"
     ],
-    "characteristics_pending": true,
     "class": "Wojownicy",
     "source": "Pod Bronią",
     "levels": [
@@ -9542,7 +9555,11 @@
         "level": 1,
         "title": "Rekrut Halabardników",
         "status": "Srebro 1",
-        "characteristics": [],
+        "characteristics": [
+          "Walka Wręcz",
+          "Wytrzymałość",
+          "Zwinność"
+        ],
         "skills": [
           "Atletyka",
           "Broń Biała (Drzewcowa)",
@@ -9571,7 +9588,9 @@
         "level": 2,
         "title": "Halabardnik",
         "status": "Srebro 3",
-        "characteristics": [],
+        "characteristics": [
+          "Siła"
+        ],
         "skills": [
           "Hazard",
           "Percepcja",
@@ -9596,7 +9615,9 @@
         "level": 3,
         "title": "Sierżant Halabardników",
         "status": "Srebro 5",
-        "characteristics": [],
+        "characteristics": [
+          "Inicjatywa"
+        ],
         "skills": [
           "Dowodzenie",
           "Intuicja",
@@ -9618,7 +9639,9 @@
         "level": 4,
         "title": "Kapitan Halabardników",
         "status": "Złoto 1",
-        "characteristics": [],
+        "characteristics": [
+          "Inteligencja"
+        ],
         "skills": [
           "Charyzma",
           "Wiedza (Sztuka Wojenna)"
@@ -9644,7 +9667,6 @@
       "Krasnolud",
       "Niziołek"
     ],
-    "characteristics_pending": true,
     "class": "Wojownicy",
     "source": "Pod Bronią",
     "levels": [
@@ -9652,7 +9674,11 @@
         "level": 1,
         "title": "Rekrut Strzelców",
         "status": "Srebro 1",
-        "characteristics": [],
+        "characteristics": [
+          "Umiejętności Strzeleckie",
+          "Zwinność",
+          "Zręczność"
+        ],
         "skills": [
           "Atletyka",
           "Broń Biała (Podstawowa)",
@@ -9680,7 +9706,9 @@
         "level": 2,
         "title": "Strzelec",
         "status": "Srebro 3",
-        "characteristics": [],
+        "characteristics": [
+          "Inicjatywa"
+        ],
         "skills": [
           "Hazard",
           "Intuicja",
@@ -9704,7 +9732,9 @@
         "level": 3,
         "title": "Sierżant Strzelców",
         "status": "Srebro 5",
-        "characteristics": [],
+        "characteristics": [
+          "Inteligencja"
+        ],
         "skills": [
           "Broń Zasięgowa (Eksperymentalna)",
           "Dowodzenie",
@@ -9726,7 +9756,9 @@
         "level": 4,
         "title": "Kapitan Strzelców",
         "status": "Złoto 1",
-        "characteristics": [],
+        "characteristics": [
+          "Siła Woli"
+        ],
         "skills": [
           "Charyzma",
           "Wiedza (Sztuka Wojenna)"
@@ -9752,7 +9784,6 @@
       "Krasnolud",
       "Niziołek"
     ],
-    "characteristics_pending": true,
     "class": "Uczeni",
     "source": "Pod Bronią",
     "levels": [
@@ -9760,7 +9791,11 @@
         "level": 1,
         "title": "Uczeń Artylerzysty",
         "status": "Srebro 1",
-        "characteristics": [],
+        "characteristics": [
+          "Umiejętności Strzeleckie",
+          "Inicjatywa",
+          "Inteligencja"
+        ],
         "skills": [
           "Broń Biała (Podstawowa)",
           "Broń Zasięgowa (Prochowa, Katapulta, Kusza albo Eksperymentalna)",
@@ -9787,7 +9822,9 @@
         "level": 2,
         "title": "Artylerzysta",
         "status": "Srebro 3",
-        "characteristics": [],
+        "characteristics": [
+          "Wytrzymałość"
+        ],
         "skills": [
           "Broń Zasięgowa (Prochowa, Katapulta, Kusza albo Eksperymentalna)",
           "Hazard",
@@ -9813,7 +9850,9 @@
         "level": 3,
         "title": "Kapitan Artylerii",
         "status": "Srebro 5",
-        "characteristics": [],
+        "characteristics": [
+          "Siła Woli"
+        ],
         "skills": [
           "Dowodzenie",
           "Intuicja",
@@ -9835,7 +9874,9 @@
         "level": 4,
         "title": "Mistrz Artylerii",
         "status": "Złoto 1",
-        "characteristics": [],
+        "characteristics": [
+          "Zwinność"
+        ],
         "skills": [
           "Charyzma",
           "Wiedza (Sztuka Wojenna)"
@@ -9864,7 +9905,6 @@
       "Krasnolud",
       "Niziołek"
     ],
-    "characteristics_pending": true,
     "class": "Wędrowcy",
     "source": "Pod Bronią",
     "levels": [
@@ -9872,7 +9912,11 @@
         "level": 1,
         "title": "Wszetecznica",
         "status": "Brąz 1",
-        "characteristics": [],
+        "characteristics": [
+          "Walka Wręcz",
+          "Zwinność",
+          "Ogłada"
+        ],
         "skills": [
           "Broń Biała (Dowolna)",
           "Charyzma",
@@ -9900,7 +9944,9 @@
         "level": 2,
         "title": "Ciura Obozowa",
         "status": "Brąz 4",
-        "characteristics": [],
+        "characteristics": [
+          "Inteligencja"
+        ],
         "skills": [
           "Atletyka",
           "Broń Zasięgowa (Dowolna)",
@@ -9924,7 +9970,9 @@
         "level": 3,
         "title": "Doświadczona Zbieraczka",
         "status": "Srebro 1",
-        "characteristics": [],
+        "characteristics": [
+          "Inicjatywa"
+        ],
         "skills": [
           "Intuicja",
           "Język (Dowolny)",
@@ -9945,7 +9993,9 @@
         "level": 4,
         "title": "Przywódczyni Obozu",
         "status": "Srebro 4",
-        "characteristics": [],
+        "characteristics": [
+          "Wytrzymałość"
+        ],
         "skills": [
           "Dowodzenie",
           "Wycena"
@@ -9971,7 +10021,6 @@
       "Krasnolud",
       "Niziołek"
     ],
-    "characteristics_pending": true,
     "class": "Uczeni",
     "source": "Pod Bronią",
     "levels": [
@@ -9979,7 +10028,11 @@
         "level": 1,
         "title": "Geometrka",
         "status": "Srebro 1",
-        "characteristics": [],
+        "characteristics": [
+          "Inicjatywa",
+          "Zręczność",
+          "Inteligencja"
+        ],
         "skills": [
           "Broń Biała (Podstawowa)",
           "Nawigacja",
@@ -10007,7 +10060,9 @@
         "level": 2,
         "title": "Kartografka",
         "status": "Srebro 3",
-        "characteristics": [],
+        "characteristics": [
+          "Zwinność"
+        ],
         "skills": [
           "Charyzma",
           "Jeździectwo (Konie)",
@@ -10031,7 +10086,9 @@
         "level": 3,
         "title": "Dyplomowana Kartografka",
         "status": "Srebro 5",
-        "characteristics": [],
+        "characteristics": [
+          "Walka Wręcz"
+        ],
         "skills": [
           "Badania Naukowe",
           "Intuicja",
@@ -10053,7 +10110,9 @@
         "level": 4,
         "title": "Mistrzyni Kartografii",
         "status": "Złoto 1",
-        "characteristics": [],
+        "characteristics": [
+          "Siła Woli"
+        ],
         "skills": [
           "Język (Dowolny)",
           "Wiedza (Dowolna)"
@@ -10075,7 +10134,6 @@
     "races": [
       "Człowiek"
     ],
-    "characteristics_pending": true,
     "class": "Wojownicy",
     "source": "Pod Bronią",
     "levels": [
@@ -10083,7 +10141,11 @@
         "level": 1,
         "title": "Giermek Rycerza Najemnego",
         "status": "Srebro 1",
-        "characteristics": [],
+        "characteristics": [
+          "Siła",
+          "Inicjatywa",
+          "Zwinność"
+        ],
         "skills": [
           "Atletyka",
           "Broń Biała (Kawaleryjska)",
@@ -10114,7 +10176,9 @@
         "level": 2,
         "title": "Rycerz Najemny",
         "status": "Srebro 2",
-        "characteristics": [],
+        "characteristics": [
+          "Walka Wręcz"
+        ],
         "skills": [
           "Broń Biała (Dowolna)",
           "Charyzma",
@@ -10141,7 +10205,9 @@
         "level": 3,
         "title": "Kapitan Rycerzy Najemnych",
         "status": "Złoto 1",
-        "characteristics": [],
+        "characteristics": [
+          "Siła Woli"
+        ],
         "skills": [
           "Dowodzenie",
           "Hazard",
@@ -10163,7 +10229,9 @@
         "level": 4,
         "title": "Dowódca Rycerzy",
         "status": "Złoto 3",
-        "characteristics": [],
+        "characteristics": [
+          "Ogłada"
+        ],
         "skills": [
           "Język (Bitewny)",
           "Wiedza (Dowolna)"
@@ -10185,7 +10253,6 @@
     "races": [
       "Człowiek"
     ],
-    "characteristics_pending": true,
     "class": "Wojownicy",
     "source": "Pod Bronią",
     "levels": [
@@ -10193,7 +10260,11 @@
         "level": 1,
         "title": "Nowicjusz Płonącego Słońca",
         "status": "Srebro 3",
-        "characteristics": [],
+        "characteristics": [
+          "Walka Wręcz",
+          "Siła",
+          "Inicjatywa"
+        ],
         "skills": [
           "Atletyka",
           "Broń Biała (Kawaleryjska)",
@@ -10225,7 +10296,9 @@
         "level": 2,
         "title": "Rycerz Płonącego Słońca",
         "status": "Srebro 5",
-        "characteristics": [],
+        "characteristics": [
+          "Inteligencja"
+        ],
         "skills": [
           "Broń Biała (Dowolna)",
           "Język (Bitewny)",
@@ -10251,7 +10324,9 @@
         "level": 3,
         "title": "Komtur",
         "status": "Złoto 2",
-        "characteristics": [],
+        "characteristics": [
+          "Zwinność"
+        ],
         "skills": [
           "Badania Naukowe",
           "Broń Zasięgowa (Dowolna)",
@@ -10273,7 +10348,9 @@
         "level": 4,
         "title": "Rycerz Wewnętrznego Kręgu",
         "status": "Złoto 4",
-        "characteristics": [],
+        "characteristics": [
+          "Ogłada"
+        ],
         "skills": [
           "Sekretne Znaki (Płonącego Słońca)",
           "Wiedza (Dowolna)"
@@ -10296,7 +10373,6 @@
     "races": [
       "Człowiek"
     ],
-    "characteristics_pending": true,
     "class": "Wojownicy",
     "source": "Pod Bronią",
     "levels": [
@@ -10304,7 +10380,11 @@
         "level": 1,
         "title": "Nowicjusz Białego Wilka",
         "status": "Srebro 3",
-        "characteristics": [],
+        "characteristics": [
+          "Walka Wręcz",
+          "Siła",
+          "Inicjatywa"
+        ],
         "skills": [
           "Atletyka",
           "Broń Biała (Kawaleryjska)",
@@ -10336,7 +10416,9 @@
         "level": 2,
         "title": "Rycerz Białego Wilka",
         "status": "Srebro 5",
-        "characteristics": [],
+        "characteristics": [
+          "Zwinność"
+        ],
         "skills": [
           "Broń Biała (Dowolna)",
           "Język (Bitewny)",
@@ -10361,7 +10443,9 @@
         "level": 3,
         "title": "Sierżant Rycerzy Świątynnych",
         "status": "Złoto 2",
-        "characteristics": [],
+        "characteristics": [
+          "Siła Woli"
+        ],
         "skills": [
           "Dowodzenie",
           "Mocna Głowa",
@@ -10383,7 +10467,9 @@
         "level": 4,
         "title": "Dowódca Kompanii Białego Wilka (Wewnętrzny Krąg)",
         "status": "Złoto 3",
-        "characteristics": [],
+        "characteristics": [
+          "Wytrzymałość"
+        ],
         "skills": [
           "Wiedza (Dowolna)",
           "Sekretne Znaki (Ulryka)"
@@ -10405,7 +10491,6 @@
     "races": [
       "Człowiek"
     ],
-    "characteristics_pending": true,
     "class": "Wojownicy",
     "source": "Pod Bronią",
     "levels": [
@@ -10413,7 +10498,11 @@
         "level": 1,
         "title": "Giermek Rycerza Pantery",
         "status": "Srebro 3",
-        "characteristics": [],
+        "characteristics": [
+          "Walka Wręcz",
+          "Siła",
+          "Inicjatywa"
+        ],
         "skills": [
           "Atletyka",
           "Broń Biała (Kawaleryjska)",
@@ -10444,7 +10533,9 @@
         "level": 2,
         "title": "Rycerz Pantery",
         "status": "Srebro 5",
-        "characteristics": [],
+        "characteristics": [
+          "Zwinność"
+        ],
         "skills": [
           "Broń Biała (Dowolna)",
           "Język (Bitewny)",
@@ -10472,7 +10563,9 @@
         "level": 3,
         "title": "Pierwszy Rycerz Pantery",
         "status": "Złoto 2",
-        "characteristics": [],
+        "characteristics": [
+          "Siła Woli"
+        ],
         "skills": [
           "Charyzma",
           "Dowodzenie",
@@ -10494,7 +10587,9 @@
         "level": 4,
         "title": "Dowódca Kompanii Pantery (Wewnętrzny Krąg)",
         "status": "Złoto 4",
-        "characteristics": [],
+        "characteristics": [
+          "Ogłada"
+        ],
         "skills": [
           "Sekretne Znaki (Rycerzy Pantery)",
           "Wiedza (Dowolna)"
@@ -10518,7 +10613,6 @@
       "Leśny elf",
       "Wysoki elf"
     ],
-    "characteristics_pending": true,
     "class": "Wojownicy",
     "source": "Pod Bronią",
     "levels": [
@@ -10526,7 +10620,11 @@
         "level": 1,
         "title": "Rozbójnik",
         "status": "Brąz 3",
-        "characteristics": [],
+        "characteristics": [
+          "Walka Wręcz",
+          "Wytrzymałość",
+          "Zwinność"
+        ],
         "skills": [
           "Broń Biała (Podstawowa)",
           "Broń Zasięgowa (Miotana)",
@@ -10556,7 +10654,9 @@
         "level": 2,
         "title": "Lekki Kawalerzysta",
         "status": "Srebro 2",
-        "characteristics": [],
+        "characteristics": [
+          "Umiejętności Strzeleckie"
+        ],
         "skills": [
           "Broń Biała (Kawaleryjska)",
           "Broń Zasięgowa (Łuk)",
@@ -10581,7 +10681,9 @@
         "level": 3,
         "title": "Lansjer",
         "status": "Srebro 5",
-        "characteristics": [],
+        "characteristics": [
+          "Ogłada"
+        ],
         "skills": [
           "Dowodzenie",
           "Intuicja",
@@ -10605,7 +10707,9 @@
         "level": 4,
         "title": "Kapitan Kawalerzystów",
         "status": "Złoto 1",
-        "characteristics": [],
+        "characteristics": [
+          "Inteligencja"
+        ],
         "skills": [
           "Broń Zasięgowa (Prochowa)",
           "Wiedza (Heraldyka albo Prawo)"
@@ -10617,8 +10721,7 @@
           "Żyłka Handlowa"
         ],
         "trappings": [
-          "pas z pistoletami, prochem i amunicją albo łuk",
-          "kołczan i 10 strzał",
+          "pas z pistoletami, prochem i amunicją albo łuk, kołczan i 10 strzał",
           "rumak z rzędem",
           "ekstrawagancki strój",
           "napierśnik"
@@ -10633,7 +10736,6 @@
       "Krasnolud",
       "Niziołek"
     ],
-    "characteristics_pending": true,
     "class": "Wojownicy",
     "source": "Pod Bronią",
     "levels": [
@@ -10641,7 +10743,11 @@
         "level": 1,
         "title": "Kusznik",
         "status": "Srebro 1",
-        "characteristics": [],
+        "characteristics": [
+          "Walka Wręcz",
+          "Umiejętności Strzeleckie",
+          "Siła"
+        ],
         "skills": [
           "Atletyka",
           "Broń Biała (Podstawowa)",
@@ -10672,7 +10778,9 @@
         "level": 2,
         "title": "Specjalista Oblężniczy",
         "status": "Srebro 3",
-        "characteristics": [],
+        "characteristics": [
+          "Zwinność"
+        ],
         "skills": [
           "Broń Biała (Dwuręczna)",
           "Intuicja",
@@ -10682,7 +10790,7 @@
           "Zastawianie Pułapek"
         ],
         "talents": [
-          "Szczur Kanałowy",
+          "Szczur Tunelowy",
           "Twardziel",
           "Walka w Ciasnocie",
           "Wyczucie Kierunku"
@@ -10696,7 +10804,9 @@
         "level": 3,
         "title": "Saper",
         "status": "Srebro 5",
-        "characteristics": [],
+        "characteristics": [
+          "Inteligencja"
+        ],
         "skills": [
           "Broń Zasięgowa (Eksperymentalna)",
           "Broń Zasięgowa (Katapulta)",
@@ -10721,7 +10831,9 @@
         "level": 4,
         "title": "Mistrz Oblężeń",
         "status": "Złoto 1",
-        "characteristics": [],
+        "characteristics": [
+          "Ogłada"
+        ],
         "skills": [
           "Jeździectwo (Konie)",
           "Wiedza (Prawo)"
@@ -10744,7 +10856,6 @@
     "races": [
       "Człowiek"
     ],
-    "characteristics_pending": true,
     "class": "Wojownicy",
     "source": "Pod Bronią",
     "levels": [
@@ -10752,7 +10863,11 @@
         "level": 1,
         "title": "Rekrut Pikinierów",
         "status": "Brąz 5",
-        "characteristics": [],
+        "characteristics": [
+          "Walka Wręcz",
+          "Siła",
+          "Wytrzymałość"
+        ],
         "skills": [
           "Atletyka",
           "Broń Biała (Drzewcowa)",
@@ -10782,7 +10897,9 @@
         "level": 2,
         "title": "Pikinier",
         "status": "Srebro 1",
-        "characteristics": [],
+        "characteristics": [
+          "Inicjatywa"
+        ],
         "skills": [
           "Leczenie",
           "Opanowanie",
@@ -10807,7 +10924,9 @@
         "level": 3,
         "title": "Dowódca Szeregu",
         "status": "Srebro 4",
-        "characteristics": [],
+        "characteristics": [
+          "Siła Woli"
+        ],
         "skills": [
           "Dowodzenie",
           "Intuicja",
@@ -10829,7 +10948,9 @@
         "level": 4,
         "title": "Kapitan Chorągwi",
         "status": "Złoto 1",
-        "characteristics": [],
+        "characteristics": [
+          "Ogłada"
+        ],
         "skills": [
           "Jeździectwo (Konie)",
           "Wiedza (Prawo)"
@@ -10855,7 +10976,6 @@
     "races": [
       "Człowiek"
     ],
-    "characteristics_pending": true,
     "class": "Wojownicy",
     "source": "Pod Bronią",
     "levels": [
@@ -10863,7 +10983,11 @@
         "level": 1,
         "title": "Pierwsza Orlica",
         "status": "Srebro 2",
-        "characteristics": [],
+        "characteristics": [
+          "Walka Wręcz",
+          "Inteligencja",
+          "Ogłada"
+        ],
         "skills": [
           "Broń Biała (Drzewcowa)",
           "Broń Biała (Podstawowa)",
@@ -10894,7 +11018,9 @@
         "level": 2,
         "title": "Kapłanka Bitewna Myrmidii",
         "status": "Srebro 3",
-        "characteristics": [],
+        "characteristics": [
+          "Inicjatywa"
+        ],
         "skills": [
           "Broń Biała (Dowolna)",
           "Broń Zasięgowa (Dowolna)",
@@ -10918,7 +11044,9 @@
         "level": 3,
         "title": "Kapłanka-Sierżant Myrmidii",
         "status": "Srebro 4",
-        "characteristics": [],
+        "characteristics": [
+          "Zwinność"
+        ],
         "skills": [
           "Badania Naukowe",
           "Broń Biała (Dowolna)",
@@ -10939,7 +11067,9 @@
         "level": 4,
         "title": "Kapłanka-Kapitan Myrmidii",
         "status": "Srebro 5",
-        "characteristics": [],
+        "characteristics": [
+          "Siła"
+        ],
         "skills": [
           "Jeździectwo (Konie)",
           "Opieka nad Zwierzętami"
@@ -10961,14 +11091,17 @@
       "Człowiek",
       "Leśny elf"
     ],
-    "characteristics_pending": true,
     "source": "Grimuar (nieoficjalny), s. 26",
     "levels": [
       {
         "level": 1,
         "title": "Uczeń Elementalisty",
         "status": "Brąz 2",
-        "characteristics": [],
+        "characteristics": [
+          "Walka Wręcz",
+          "Inteligencja",
+          "Siła Woli"
+        ],
         "skills": [
           "Splatanie Magii (Dowolny)",
           "Plotkowanie",
@@ -10994,7 +11127,9 @@
         "level": 2,
         "title": "Elementalista",
         "status": "Brąz 4",
-        "characteristics": [],
+        "characteristics": [
+          "Zwinność"
+        ],
         "skills": [
           "Opieka nad Zwierzętami",
           "Leczenie",
@@ -11019,7 +11154,9 @@
         "level": 3,
         "title": "Mistrz Kształtowania",
         "status": "Srebro 2",
-        "characteristics": [],
+        "characteristics": [
+          "Inicjatywa"
+        ],
         "skills": [
           "Charyzma",
           "Wspinaczka",
@@ -11043,7 +11180,9 @@
         "level": 4,
         "title": "Władca Elementalistów",
         "status": "Srebro 4",
-        "characteristics": [],
+        "characteristics": [
+          "Ogłada"
+        ],
         "skills": [
           "Wiedza (Dowolna)",
           "Badania Naukowe"
@@ -11066,14 +11205,17 @@
     "races": [
       "Człowiek"
     ],
-    "characteristics_pending": true,
     "source": "Grimuar (nieoficjalny), s. 19",
     "levels": [
       {
         "level": 1,
         "title": "Inicjat Druidzki",
         "status": "Brąz 1",
-        "characteristics": [],
+        "characteristics": [
+          "Inicjatywa",
+          "Zręczność",
+          "Siła Woli"
+        ],
         "skills": [
           "Opieka nad Zwierzętami",
           "Splatanie Magii (Ghyran)",
@@ -11102,7 +11244,9 @@
         "level": 2,
         "title": "Kapłan Druidzki",
         "status": "Brąz 2",
-        "characteristics": [],
+        "characteristics": [
+          "Inteligencja"
+        ],
         "skills": [
           "Tresura (Dowolna)",
           "Odporność",
@@ -11129,7 +11273,9 @@
         "level": 3,
         "title": "Mistrz Druidzki",
         "status": "Brąz 3",
-        "characteristics": [],
+        "characteristics": [
+          "Ogłada"
+        ],
         "skills": [
           "Występy (Gawędziarstwo)",
           "Intuicja",
@@ -11151,7 +11297,9 @@
         "level": 4,
         "title": "Starszy Druid",
         "status": "Brąz 5",
-        "characteristics": [],
+        "characteristics": [
+          "Zwinność"
+        ],
         "skills": [
           "Charyzma",
           "Opanowanie",
@@ -12322,7 +12470,7 @@
           "Posłuch u Zwierząt",
           "Cios Poniżej Pasa",
           "Walka w Ciasnocie",
-          "Szczur Kanałowy"
+          "Szczur Tunelowy"
         ],
         "trappings": [
           "kastety",
@@ -12698,7 +12846,7 @@
           "Musztra",
           "Włóczykij",
           "Cień",
-          "Szczur Kanałowy"
+          "Szczur Tunelowy"
         ],
         "trappings": [
           "łuk z 10 strzałami",
