@@ -39,6 +39,9 @@ class AppState {
   toast = $state("");
   private toastTimer: ReturnType<typeof setTimeout> | undefined;
 
+  /** Wywolywane po kazdym zapisie w przegladarce (synchronizacja, patrz chmura.ts). */
+  poZapisie: (() => void) | null = null;
+
   async init(): Promise<void> {
     const saved = loadSettings().ruleset;
     const ruleset: Ruleset = saved === "domowe" ? "domowe" : "pod_bronia";
@@ -59,6 +62,7 @@ class AppState {
     this.ruleset = ruleset;
     this.dataVersion++;
     saveSettings({ ruleset });
+    this.poZapisie?.();
   }
 
   notify(message: string): void {
@@ -108,10 +112,19 @@ class AppState {
     this.persistTreasures();
   }
 
+  /** Wczytuje z przegladarki dane pobrane z innego urzadzenia. */
+  przeladujZapisane(ruleset: Ruleset): void {
+    this.library = loadLibrary();
+    this.treasures = loadTreasures();
+    this.groups = loadGroups();
+    if (ruleset !== this.ruleset) this.setRuleset(ruleset);
+  }
+
   private persistTreasures(): void {
     if (!saveTreasures($state.snapshot(this.treasures) as SavedTreasure[])) {
       this.notify("Nie udało się zapisać skarbów w przeglądarce — wyeksportuj je do pliku JSON.");
     }
+    this.poZapisie?.();
   }
 
   /** Zapisuje grupe (ten sam id = aktualizacja); zwraca id wpisu. */
@@ -153,6 +166,7 @@ class AppState {
     if (!saveGroups($state.snapshot(this.groups) as SavedGroup[])) {
       this.notify("Nie udało się zapisać grup w przeglądarce — wyeksportuj je do pliku JSON.");
     }
+    this.poZapisie?.();
   }
 
   removeNpc(id: string): void {
@@ -169,6 +183,7 @@ class AppState {
     if (!saveLibrary($state.snapshot(this.library) as Npc[])) {
       this.notify("Nie udało się zapisać biblioteki w przeglądarce — wyeksportuj ją do pliku JSON.");
     }
+    this.poZapisie?.();
   }
 }
 

@@ -4,8 +4,11 @@
   import LibraryTab from "./components/LibraryTab.svelte";
   import LootTab from "./components/LootTab.svelte";
   import MagicTab from "./components/MagicTab.svelte";
+  import Modal from "./components/Modal.svelte";
+  import PanelSynchronizacji from "./components/PanelSynchronizacji.svelte";
   import TreasuresTab from "./components/TreasuresTab.svelte";
   import { app, RULESET_LABELS } from "./lib/app.svelte";
+  import { sync } from "./lib/chmura";
   import { uiScale } from "./lib/uiScale";
   import type { Ruleset } from "./lib/types";
 
@@ -26,7 +29,10 @@
   let scale = $state(1);
   uiScale.subscribe((v) => (scale = v));
 
-  app.init();
+  let showSync = $state(false);
+
+  // Synchronizacja rusza po wczytaniu biblioteki; bez polaczenia nic nie robi.
+  void app.init().then(() => sync.start());
 
   // Ctrl + kolko myszy = zoom calego interfejsu.
   function onWheel(event: WheelEvent) {
@@ -54,6 +60,10 @@
           </button>
         {/each}
       </div>
+
+      <button class="sync-btn" title={$sync.tekst || "Synchronizacja między urządzeniami"} onclick={() => (showSync = true)}>
+        {$sync.konflikt || $sync.blad ? "⚠" : $sync.trwa ? "⟳" : $sync.odblokowane && $sync.polaczone ? "☁ ✓" : "☁"} Synchronizacja
+      </button>
 
       <div class="zoom-control" role="group" aria-label="Powiększenie interfejsu">
         <button class="zoom-btn" title="Zmniejsz interfejs" aria-label="Zmniejsz" onclick={() => uiScale.decrease()}>−</button>
@@ -99,6 +109,10 @@
       <div hidden={activeTab !== "zapisane"}><LibraryTab /></div>
     {/if}
   </main>
+
+  {#if showSync}
+    <Modal title="Synchronizacja między urządzeniami" onClose={() => (showSync = false)}><PanelSynchronizacji {sync} /></Modal>
+  {/if}
 
   {#if app.toast}
     <div class="toast panel" role="status">{app.toast}</div>

@@ -46,6 +46,8 @@ te same profesje, talenty, umiejętności i rasy, ta sama ciemna szata graficzna
   banda orków, wataha wilków, nieumarli z kurhanu…).
 - **Zapisane BN** — biblioteka w przeglądarce z wyszukiwaniem i filtrami oraz
   eksport/import JSON.
+- **Synchronizacja** — zapisani BN, grupy, skarby i wariant zasad na wszystkich Twoich
+  urządzeniach, zaszyfrowane na GitHubie ([instrukcja](https://github.com/Raksoprojects/Kompedium_zasad_WFRP/blob/main/docs/SYNCHRONIZACJA.md)).
 - **Kopiuj** — zwarty blok statystyk jako tekst, gotowy do notatek sesyjnych.
 - **Warianty zasad** — *Pod Bronią* (baza) i *Pełne Domowe*.
 
@@ -258,6 +260,8 @@ adresem `https://raksoprojects.github.io/Generator_NPC/`. W ustawieniach repo
 | [src/lib/npc.ts](src/lib/npc.ts) | Wartości końcowe BN i blok tekstowy |
 | [src/lib/gameData.ts](src/lib/gameData.ts) | Wczytywanie danych, warianty zasad, wyszukiwanie nazw |
 | [src/lib/library.ts](src/lib/library.ts) | Biblioteka zapisanych BN, import/eksport JSON |
+| [src/lib/synchronizacja.ts](src/lib/synchronizacja.ts) | Silnik synchronizacji; ten sam plik w Cennik_Warhammer_4ed i Program_postac_GUI (razem z `PanelSynchronizacji.svelte`) |
+| [src/lib/chmura.ts](src/lib/chmura.ts) | Które dane generatora się synchronizują |
 | [src/components/](src/components/) | Widoki: Generator, Grupa, Zapisane, karta BN |
 | [src/lib/\_\_tests\_\_/](src/lib/__tests__/) | Testy logiki i spójności danych |
 | [docs/EDYCJA_DANYCH.md](docs/EDYCJA_DANYCH.md) | Jak edytować archetypy, poziomy, talenty i resztę danych |
