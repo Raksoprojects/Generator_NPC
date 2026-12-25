@@ -122,9 +122,12 @@ describe("szybkie spotkanie", () => {
   });
 
   it("nekromanta zna Nekromancje, samotny potwor nie jest przywodca", () => {
-    const lores = Array.from({ length: 6 }, (_, i) => generateEncounter({ party: { ...FOUR, xp: 6000 }, difficulty: 4, theme: "Nekromanta i ożywieńcy" }, seedRng(i + 1)))
-      .flatMap((e) => e.members.filter((m) => m.label === "Nekromanta").flatMap((m) => m.spells.map((s) => gd.getSpell(s)?.lore ?? "")));
-    expect(lores.some((l) => l.startsWith("Nekromancj"))).toBe(true);
+    for (let seed = 1; seed <= 6; seed++) {
+      const e = generateEncounter({ party: { ...FOUR, xp: seed * 700 }, difficulty: 4, theme: "Nekromanta i ożywieńcy", leader: true }, seedRng(seed));
+      const boss = e.members.find((m) => m.label === "Nekromanta")!;
+      expect(boss.careerPath.at(-1)?.profession).toBe("Nekromanta");
+      expect(boss.spells.some((s) => gd.getSpell(s)?.lore === "Nekromancji"), `${boss.tier}: ${boss.spells.join()}`).toBe(true);
+    }
     for (let seed = 1; seed <= 4; seed++) {
       const e = generateEncounter({ party: FOUR, difficulty: 4, theme: "Samotny potwór", leader: true }, seedRng(seed));
       if (e.members.length === 1) expect(e.members[0].label ?? "").not.toBe("Przywódca");

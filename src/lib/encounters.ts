@@ -8,7 +8,7 @@ import { fight, npcFighter, type Fighter, type FightOptions } from "./combatSim"
 import { creatureTierRange } from "./creatures";
 import { chance, defaultRng, pick, seedRng, shuffle, weightedPick, type Rng } from "./dice";
 import * as gd from "./gameData";
-import { generateNpc, type GenSpec } from "./generator";
+import { generateNpc, type GenSpec, type PathStep } from "./generator";
 import { TIER_IDS, type EncounterRole, type EncounterTheme, type EncounterUnit, type EncounterVariant, type GroupRow, type Npc } from "./types";
 
 /** Druzyna graczy: ilu wojownikow, srednio walczacych i niewalczacych oraz wydane PD (na BG). */
@@ -24,7 +24,7 @@ export type Difficulty = 1 | 2 | 3 | 4 | 5;
 export interface DifficultyDef {
   label: string;
   hint: string;
-  /** Miara trudnosci (hardness, 0-1): cel i przedzial. */
+  /** Szansa przegranej druzyny (hardness, 0-1): cel i przedzial. */
   target: number;
   band: [number, number];
 }
@@ -67,13 +67,16 @@ export interface Encounter {
   miss?: "za słaba" | "za mocna";
 }
 
-/** Progi z 62 tys. losowych grup (1-8 BG, 0-15 000 PD): wygrana druzyny ok. 100 / 95 / 76 / 45 / 17%. */
+/**
+ * [dom] Trudnosc = szansa wygranej druzyny: 85-99 / 73-82 / 54-70 / 30-53 / ponizej 30%.
+ * Granice w polowie przerw miedzy przedzialami; miara to szansa przegranej (1 - wygrana).
+ */
 export const DIFFICULTIES: Record<Difficulty, DifficultyDef> = {
-  1: { label: "Łatwe", hint: "rozgrzewka, drobne rany", target: 0.05, band: [0.02, 0.08] },
-  2: { label: "Umiarkowane", hint: "kilka ran, pewna wygrana", target: 0.15, band: [0.08, 0.24] },
-  3: { label: "Wymagające", hint: "ktoś może paść", target: 0.36, band: [0.24, 0.49] },
-  4: { label: "Wyzwanie", hint: "wygrana niepewna", target: 0.64, band: [0.49, 0.78] },
-  5: { label: "Zabójcze", hint: "bez planu albo ucieczki przegrana", target: 0.86, band: [0.78, 0.94] }
+  1: { label: "Łatwe", hint: "rozgrzewka: 85–99% szans na wygraną", target: 0.08, band: [0.01, 0.165] },
+  2: { label: "Umiarkowane", hint: "kilka ran: 73–82% szans na wygraną", target: 0.225, band: [0.165, 0.285] },
+  3: { label: "Wymagające", hint: "ktoś może paść: 54–70% szans na wygraną", target: 0.38, band: [0.285, 0.465] },
+  4: { label: "Wyzwanie", hint: "wygrana niepewna: 30–53% szans", target: 0.585, band: [0.465, 0.7] },
+  5: { label: "Zabójcze", hint: "poniżej 30% szans — potrzebny plan albo ucieczka", target: 0.82, band: [0.7, 0.95] }
 };
 
 /**
@@ -86,10 +89,12 @@ const HEROES = 16;
 const PARTIES = 48;
 /** Losowych grup na ocene skladu przy szukaniu. */
 const SAMPLES = 4;
-const QUICK_FIGHTS = 160;
+const QUICK_FIGHTS = 320;
 /** Tyle walk wystarcza, zeby odrzucic sklad daleki od celu. */
 const ROUGH_FIGHTS = 40;
-const FINAL_FIGHTS = 600;
+const FINAL_FIGHTS = 1000;
+/** Do tego poziomu BN (Zaawansowany) jednostka dostaje poziom profesji z motywu (careerLevel). */
+const CAREER_LEVEL_TIER = TIER_IDS.indexOf("doswiadczony");
 /** Limit szukania w ms (bez przygotowania druzyny) - siega go tylko wolny telefon. */
 const TIME_LIMIT = 10000;
 
@@ -158,9 +163,9 @@ function evaluate(parties: Fighter[][], groups: Fighter[][], fights: number, rng
   return { win: out.win / fights, loss: out.loss / fights, downed: out.downed / fights, rounds: out.rounds / fights };
 }
 
-/** Miara trudnosci 0-1 (rosnie z sila grupy): srednia z utraty Zywotnosci i szansy przegranej. */
-export function hardness(s: Pick<Score, "win" | "loss">): number {
-  return (s.loss + 1 - s.win) / 2;
+/** Miara trudnosci 0-1 (rosnie z sila grupy): szansa przegranej druzyny. */
+export function hardness(s: Pick<Score, "win">): number {
+  return 1 - s.win;
 }
 
 export function difficultyOf(h: number): Difficulty {
@@ -195,14 +200,23 @@ function tierRange(u: EncounterUnit): [number, number] {
 /** Rozumny przywodca dostaje profil Dowodcy Oddzialu; przewodnik stada nie. */
 const isCommander = (u: EncounterUnit) => u.role === "lider" && (!u.creature || gd.isCivilized(u.creature));
 
+/** Profesja jednostki: najnizszy poziom trzeba podac tylko slabszym BN, mocniejsi i tak go przekraczaja. */
+function pathOf(s: Slot): PathStep[] | undefined {
+  if (!s.profession) return undefined;
+  const level = s.unit.careerLevel && s.tier <= CAREER_LEVEL_TIER ? s.unit.careerLevel : undefined;
+  return [{ profession: s.profession, ...(level ? { level } : {}) }];
+}
+
 function slotSpec(s: Slot): GenSpec {
   const u = s.unit;
+  const path = pathOf(s);
+  const fixed = path?.some((p) => p.level);
   return {
     creature: u.creature,
     archetype: u.archetype,
     race: u.creature ? undefined : (u.race ?? (s.profession ? "Człowiek" : undefined)),
     noArchetype: u.noArchetype,
-    mainProfession: s.profession,
+    ...(fixed ? { path } : { mainProfession: s.profession }),
     traits: u.traits,
     tier: TIER_IDS[s.tier],
     commander: isCommander(u) || undefined,
@@ -457,7 +471,7 @@ function toRow(s: Slot): GroupRow {
     ...(spec.commander ? { commander: true } : {}),
     ...(spec.traits ? { traits: spec.traits } : {}),
     ...(spec.label ? { label: spec.label } : {}),
-    ...(s.profession ? { path: [{ profession: s.profession }] } : {})
+    ...(s.profession ? { path: pathOf(s) } : {})
   };
 }
 
@@ -487,7 +501,7 @@ function build(slots: Slot[], rng: Rng): { members: Npc[]; fighters: Fighter[] }
 function warningsFor(fighters: Fighter[], members: Npc[], slots: Slot[]): string[] {
   const out: string[] = [];
   if (fighters.some((f) => f.ethereal)) out.push("Eterycznych rani tylko magia. Prognoza zakłada jedną magiczną broń w drużynie; bez niej walka jest nie do wygrania.");
-  if (members.some((m) => m.spells.length) || slots.some((x) => x.unit.role === "magia")) out.push("Symulacja liczy tylko magiczne pociski. Zaklęcia i modlitwy wspierające mogą podnieść trudność.");
+  if (members.some((m) => m.spells.length || m.prayers?.length) || slots.some((x) => x.unit.role === "magia")) out.push("Symulacja liczy tylko zaklęcia i Cuda zadające Obrażenia. Pozostałe mogą podnieść trudność.");
   return out;
 }
 
