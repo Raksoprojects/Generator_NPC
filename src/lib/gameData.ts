@@ -15,6 +15,8 @@ import type {
   ProfessionTitlesData,
   Sex,
   PersonalityData,
+  PrayerDef,
+  PrayersData,
   VampiresData,
   MagicItemsData,
   TreasuresData,
@@ -59,6 +61,7 @@ export interface GameData {
   groupPresets: Record<string, GroupPreset>;
   encounters: EncounterData;
   spells: SpellsData;
+  prayers: PrayersData;
   weapons: WeaponsData;
   creatures: { creatures: CreatureDef[] };
   creatureFamilies: CreatureFamiliesData;
@@ -100,6 +103,7 @@ const FILES = {
   groupPresets: "group_presets.json",
   encounters: "encounter_themes.json",
   spells: "spells.json",
+  prayers: "prayers.json",
   weapons: "weapons.json",
   creatures: "creatures.json",
   creatureFamilies: "creature_families.json",
@@ -455,6 +459,14 @@ export function getEncounters(): EncounterData {
 
 export function getSpellsData(): SpellsData {
   return data().spells;
+}
+
+export function getPrayers(): PrayersData {
+  return data().prayers;
+}
+
+export function getPrayer(name: string): PrayerDef | undefined {
+  return data().prayers.prayers.find((p) => p.name === name);
 }
 
 export function getSpell(name: string): SpellDef | undefined {

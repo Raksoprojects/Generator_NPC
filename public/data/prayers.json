@@ -1,0 +1,1698 @@
+{
+ "gods": [
+  "Manann",
+  "Morr",
+  "Myrmidia",
+  "Ranald",
+  "Rhya",
+  "Shallya",
+  "Sigmar",
+  "Taal",
+  "Ulryk",
+  "Verena",
+  "Pajęczy Bóg"
+ ],
+ "prayers": [
+  {
+   "name": "Błogosławieństwo Bitwy",
+   "kind": "błogosławieństwo",
+   "gods": [
+    "Manann",
+    "Myrmidia",
+    "Sigmar",
+    "Taal",
+    "Ulryk",
+    "Pajęczy Bóg"
+   ],
+   "range": "6 metrów",
+   "target": "1",
+   "duration": "6 Rund",
+   "description": "Cel +10 do Walki Wręcz.",
+   "source": "Podręcznik podstawowy",
+   "page": 221
+  },
+  {
+   "name": "Błogosławieństwo Charyzmy",
+   "kind": "błogosławieństwo",
+   "gods": [
+    "Ranald"
+   ],
+   "range": "6 metrów",
+   "target": "1",
+   "duration": "6 Rund",
+   "description": "Cel +10 do Ogłady.",
+   "source": "Podręcznik podstawowy",
+   "page": 221
+  },
+  {
+   "name": "Błogosławieństwo Dzikości",
+   "kind": "błogosławieństwo",
+   "gods": [
+    "Manann",
+    "Taal",
+    "Ulryk",
+    "Pajęczy Bóg"
+   ],
+   "range": "6 metrów",
+   "target": "1",
+   "duration": "6 Rund",
+   "description": "Gdy cel zada Ranę Krytyczną – rzuca dwa razy i wybiera lepszy wynik.",
+   "source": "Podręcznik podstawowy",
+   "page": 221
+  },
+  {
+   "name": "Błogosławieństwo Finezji",
+   "kind": "błogosławieństwo",
+   "gods": [
+    "Ranald"
+   ],
+   "range": "6 metrów",
+   "target": "1",
+   "duration": "6 Rund",
+   "description": "Cel +10 do Zręczności.",
+   "source": "Podręcznik podstawowy",
+   "page": 221
+  },
+  {
+   "name": "Błogosławieństwo Łowów",
+   "kind": "błogosławieństwo",
+   "gods": [
+    "Taal",
+    "Pajęczy Bóg"
+   ],
+   "range": "6 metrów",
+   "target": "1",
+   "duration": "6 Rund",
+   "description": "Cel +10 do Umiejętności Strzeleckich.",
+   "source": "Podręcznik podstawowy",
+   "page": 221
+  },
+  {
+   "name": "Błogosławieństwo Mądrości",
+   "kind": "błogosławieństwo",
+   "gods": [
+    "Morr",
+    "Verena"
+   ],
+   "range": "6 metrów",
+   "target": "1",
+   "duration": "6 Rund",
+   "description": "Cel +10 do Inteligencji.",
+   "source": "Podręcznik podstawowy",
+   "page": 221
+  },
+  {
+   "name": "Błogosławieństwo Nieustępliwości",
+   "kind": "błogosławieństwo",
+   "gods": [
+    "Manann",
+    "Morr",
+    "Shallya",
+    "Ulryk"
+   ],
+   "range": "6 metrów",
+   "target": "1",
+   "duration": "Natychmiast",
+   "description": "Cel może usunąć 1 Stan.",
+   "source": "Podręcznik podstawowy",
+   "page": 221
+  },
+  {
+   "name": "Błogosławieństwo Ochrony",
+   "kind": "błogosławieństwo",
+   "gods": [
+    "Myrmidia",
+    "Ranald",
+    "Rhya",
+    "Shallya",
+    "Sigmar"
+   ],
+   "range": "6 metrów",
+   "target": "1",
+   "duration": "6 Rund",
+   "description": "Wróg, by zaatakować cel, musi zdać Przeciętny (+20) Test Siły Woli – inaczej wybiera inny cel lub inną Akcję.",
+   "source": "Podręcznik podstawowy",
+   "page": 221
+  },
+  {
+   "name": "Błogosławieństwo Oddechu",
+   "kind": "błogosławieństwo",
+   "gods": [
+    "Manann",
+    "Morr",
+    "Rhya",
+    "Shallya",
+    "Taal"
+   ],
+   "range": "6 metrów",
+   "target": "1",
+   "duration": "6 Rund",
+   "description": "Cel nie musi oddychać, ignoruje skutki duszenia się.",
+   "source": "Podręcznik podstawowy",
+   "page": 221
+  },
+  {
+   "name": "Błogosławieństwo Odwagi",
+   "kind": "błogosławieństwo",
+   "gods": [
+    "Manann",
+    "Morr",
+    "Myrmidia",
+    "Sigmar",
+    "Ulryk",
+    "Verena",
+    "Pajęczy Bóg"
+   ],
+   "range": "6 metrów",
+   "target": "1",
+   "duration": "6 Rund",
+   "description": "Cel +10 do Siły Woli.",
+   "source": "Podręcznik podstawowy",
+   "page": 221
+  },
+  {
+   "name": "Błogosławieństwo Prawości",
+   "kind": "błogosławieństwo",
+   "gods": [
+    "Morr",
+    "Myrmidia",
+    "Sigmar",
+    "Verena"
+   ],
+   "range": "6 metrów",
+   "target": "1",
+   "duration": "6 Rund",
+   "description": "Broń celu jest Magiczna.",
+   "source": "Podręcznik podstawowy",
+   "page": 221
+  },
+  {
+   "name": "Błogosławieństwo Siły",
+   "kind": "błogosławieństwo",
+   "gods": [
+    "Sigmar",
+    "Ulryk"
+   ],
+   "range": "6 metrów",
+   "target": "1",
+   "duration": "6 Rund",
+   "description": "Cel +10 do Siły.",
+   "source": "Podręcznik podstawowy",
+   "page": 221
+  },
+  {
+   "name": "Błogosławieństwo Sprytu",
+   "kind": "błogosławieństwo",
+   "gods": [
+    "Ranald",
+    "Verena"
+   ],
+   "range": "6 metrów",
+   "target": "1",
+   "duration": "6 Rund",
+   "description": "Cel +10 do Inicjatywy.",
+   "source": "Podręcznik podstawowy",
+   "page": 221
+  },
+  {
+   "name": "Błogosławieństwo Sumienia",
+   "kind": "błogosławieństwo",
+   "gods": [
+    "Myrmidia",
+    "Ranald",
+    "Rhya",
+    "Shallya",
+    "Taal",
+    "Verena"
+   ],
+   "range": "6 metrów",
+   "target": "1",
+   "duration": "6 Rund",
+   "description": "Akcja łamiąca przykazania twojego boga wymaga od celu Przeciętnego (+20) Testu Siły Woli; porażka = wstyd i brak Akcji.",
+   "source": "Podręcznik podstawowy",
+   "page": 221
+  },
+  {
+   "name": "Błogosławieństwo Szczęścia",
+   "kind": "błogosławieństwo",
+   "gods": [
+    "Morr",
+    "Myrmidia",
+    "Ranald",
+    "Verena",
+    "Pajęczy Bóg"
+   ],
+   "range": "6 metrów",
+   "target": "1",
+   "duration": "6 Rund",
+   "description": "Następny nieudany Test celu można powtórzyć (wiąże nowy wynik).",
+   "source": "Podręcznik podstawowy",
+   "page": 221
+  },
+  {
+   "name": "Błogosławieństwo Uzdrawiania",
+   "kind": "błogosławieństwo",
+   "gods": [
+    "Rhya",
+    "Shallya"
+   ],
+   "range": "Dotyk",
+   "target": "1",
+   "duration": "Natychmiast",
+   "description": "Leczy 1 Ranę celu.",
+   "source": "Podręcznik podstawowy",
+   "page": 221
+  },
+  {
+   "name": "Błogosławieństwo Wdzięku",
+   "kind": "błogosławieństwo",
+   "gods": [
+    "Rhya",
+    "Pajęczy Bóg"
+   ],
+   "range": "6 metrów",
+   "target": "1",
+   "duration": "6 Rund",
+   "description": "Cel +10 do Zwinności.",
+   "source": "Podręcznik podstawowy",
+   "page": 221
+  },
+  {
+   "name": "Błogosławieństwo Wytrzymałości",
+   "kind": "błogosławieństwo",
+   "gods": [
+    "Manann",
+    "Sigmar",
+    "Taal",
+    "Ulryk"
+   ],
+   "range": "6 metrów",
+   "target": "1",
+   "duration": "6 Rund",
+   "description": "Cel +10 do Wytrzymałości.",
+   "source": "Podręcznik podstawowy",
+   "page": 221
+  },
+  {
+   "name": "Błogosławieństwo Zdrowia",
+   "kind": "błogosławieństwo",
+   "gods": [
+    "Rhya",
+    "Shallya"
+   ],
+   "range": "Dotyk",
+   "target": "1",
+   "duration": "Natychmiast",
+   "description": "Skraca czas jednej choroby o 1 dzień; raz na daną chorobę danej osoby.",
+   "source": "Podręcznik podstawowy",
+   "page": 221
+  },
+  {
+   "name": "Chodzenie po wodzie",
+   "kind": "cud",
+   "gods": [
+    "Manann"
+   ],
+   "range": "Rzucający",
+   "target": "Rzucający",
+   "duration": "Liczba minut równa Bonusowi z Ogłady",
+   "description": "Chodzisz po otwartej wodzie jak po ziemi – tylko akweny o średnicy ≥10 m.",
+   "source": "Podręcznik podstawowy",
+   "page": 222
+  },
+  {
+   "name": "Chód marynarza",
+   "kind": "cud",
+   "gods": [
+    "Manann"
+   ],
+   "range": "Liczba metrów równa wartości Ogłady",
+   "target": "1",
+   "duration": "Liczba Rund równa Bonusowi z Ogłady",
+   "description": "Cele jak na pokładzie w sztorm: po 1 poziomie Oszołomienia, Oślepienia i Zmęczenia; Ruch tylko po Przeciętnym (+20) Teście Zwinności, porażka = Powalenie.",
+   "source": "Podręcznik podstawowy",
+   "page": 222
+  },
+  {
+   "name": "Cisza morska",
+   "kind": "cud",
+   "gods": [
+    "Manann"
+   ],
+   "range": "Liczba mil morskich równa Bonusowi z Inicjatywy",
+   "target": "1 jednostka żeglowna w zasięgu wzroku",
+   "duration": "1 godzina",
+   "description": "Odbierasz wiatr jednostce – stoi (nawet w sztorm wokół niej gładka woda w promieniu Inicjatywy metrów).",
+   "source": "Podręcznik podstawowy",
+   "page": 222
+  },
+  {
+   "name": "Skarb Mananna",
+   "kind": "cud",
+   "gods": [
+    "Manann"
+   ],
+   "range": "Dotyk",
+   "target": "1",
+   "duration": "Natychmiast",
+   "description": "Łapiesz ryby dla 1 osoby (na morzu – 2); +1 osoba za 2 PS.",
+   "source": "Podręcznik podstawowy",
+   "page": 222
+  },
+  {
+   "name": "Sprzyjający wiatr",
+   "kind": "cud",
+   "gods": [
+    "Manann"
+   ],
+   "range": "Liczba mil morskich równa Bonusowi z Inicjatywy",
+   "target": "1 jednostka żeglowna w zasięgu wzroku",
+   "duration": "1 godzina",
+   "description": "Statek płynie z maksymalną prędkością bez względu na wiatr i prądy; Testy sterowania +10.",
+   "source": "Podręcznik podstawowy",
+   "page": 222
+  },
+  {
+   "name": "Twarz topielca",
+   "kind": "cud",
+   "gods": [
+    "Manann"
+   ],
+   "range": "Liczba metrów równa wartości Ogłady",
+   "target": "1",
+   "duration": "Liczba Rund równa Bonusowi z Ogłady",
+   "description": "Płuca celu wypełnia woda: 1 Zmęczenie i zasady Utonięcia/Uduszenia (s. 181); na koniec Trudny (−20) Test Odporności, porażka = Powalenie.",
+   "source": "Podręcznik podstawowy",
+   "page": 223
+  },
+  {
+   "name": "Maska śmierci",
+   "kind": "cud",
+   "gods": [
+    "Morr"
+   ],
+   "range": "Rzucający",
+   "target": "Rzucający",
+   "duration": "Liczba Rund równa Bonusowi z Ogłady",
+   "description": "Wynędzniała twarz – wywołujesz Strach (1).",
+   "source": "Podręcznik podstawowy",
+   "page": 223
+  },
+  {
+   "name": "Próg życia",
+   "kind": "cud",
+   "gods": [
+    "Morr"
+   ],
+   "range": "Dotyk",
+   "target": "Obszarowy",
+   "duration": "Specjalny",
+   "description": "Linia 8 m: Ożywieńcy przechodzą tylko po Wymagającym (+0) Teście SW; Konstrukt + Ożywieniec – wcale. Do zmierzchu.",
+   "source": "Podręcznik podstawowy",
+   "page": 223
+  },
+  {
+   "name": "Wieczny odpoczynek",
+   "kind": "cud",
+   "gods": [
+    "Morr"
+   ],
+   "range": "1 metr",
+   "target": "1",
+   "duration": "Natychmiast",
+   "description": "Requiem nad zwłokami – dusza trafia do Morra, ciała nie da się ożywić nekromancją; cel Ożywieniec lub Konstrukt – zniszczony.",
+   "source": "Podręcznik podstawowy",
+   "page": 223
+  },
+  {
+   "name": "Wizja zagłady",
+   "kind": "cud",
+   "gods": [
+    "Morr"
+   ],
+   "range": "Dotyk",
+   "target": "1",
+   "duration": "Natychmiast",
+   "description": "Wizja losu celu (zwykle śmierci); raz na osobę. Potem cel może kupić Talent Wróżba Losu jak w Profesji.",
+   "source": "Podręcznik podstawowy",
+   "page": 223
+  },
+  {
+   "name": "Wstrzymanie dłoni Morra",
+   "kind": "cud",
+   "gods": [
+    "Morr"
+   ],
+   "range": "Dotyk",
+   "target": "1",
+   "duration": "Liczba godzin równa Bonusowi z Ogłady (Specjalny)",
+   "description": "Cel z 0 Żywotności (chętny): Utrata Przytomności, ale stan się nie pogarsza (choroby, Krytyki, trucizny wstrzymane) przez BOgd godzin. Potem leczenie albo ostatnia posługa (ciało bezpieczne od nekromancji).",
+   "source": "Podręcznik podstawowy",
+   "page": 223
+  },
+  {
+   "name": "Zniszczenie ożywieńca",
+   "kind": "cud",
+   "gods": [
+    "Morr"
+   ],
+   "range": "Rzucający",
+   "target": "Obszarowy",
+   "duration": "Natychmiast",
+   "description": "Okrąg czarnego ognia o promieniu BOgd m: każdy Ożywieniec 1k10 Obrażeń (ignoruje BWt i PP), zniszczonych nie da się wskrzesić; +BOgd m promienia za 2 PS.",
+   "source": "Podręcznik podstawowy",
+   "page": 223
+  },
+  {
+   "name": "Gorejące słońce",
+   "kind": "cud",
+   "gods": [
+    "Myrmidia"
+   ],
+   "range": "Rzucający",
+   "target": "Obszarowy",
+   "duration": "Natychmiast",
+   "description": "Rozbłysk: niewyznawcy Myrmidii patrzący na ciebie – 1 Oślepienie (+1 za 2 PS).",
+   "source": "Podręcznik podstawowy",
+   "page": 223
+  },
+  {
+   "name": "Waleczność",
+   "kind": "cud",
+   "gods": [
+    "Myrmidia"
+   ],
+   "range": "Liczba metrów równa wartości Ogłady",
+   "target": "Liczba sojuszników równa Bonusowi z Inteligencji",
+   "duration": "Liczba Rund równa Bonusowi z Ogłady",
+   "description": "BInt sojuszników zyskuje 1 poziom Talentu Musztra.",
+   "source": "Podręcznik podstawowy",
+   "page": 223
+  },
+  {
+   "name": "Tarcza Myrmidii",
+   "kind": "cud",
+   "gods": [
+    "Myrmidia"
+   ],
+   "range": "Liczba metrów równa wartości Ogłady",
+   "target": "Liczba sojuszników równa Bonusowi z Inteligencji",
+   "duration": "Liczba Rund równa Bonusowi z Ogłady",
+   "description": "BInt sojuszników: +1 PP na wszystkich lokacjach.",
+   "source": "Podręcznik podstawowy",
+   "page": 223
+  },
+  {
+   "name": "Włócznia Myrmidii",
+   "kind": "cud",
+   "gods": [
+    "Myrmidia"
+   ],
+   "range": "Rzucający",
+   "target": "Rzucający",
+   "duration": "Liczba rund równa Bonusowi z Ogłady",
+   "description": "Twoja włócznia: Zaleta Przebijająca i Magiczna.",
+   "source": "Podręcznik podstawowy",
+   "page": 224
+  },
+  {
+   "name": "Zew furii",
+   "kind": "cud",
+   "gods": [
+    "Myrmidia"
+   ],
+   "range": "Liczba metrów równa wartości Ogłady",
+   "target": "Liczba sojuszników równa Bonusowi z Inteligencji",
+   "duration": "Liczba Rund równa Bonusowi z Ogłady",
+   "description": "BInt sojuszników: Nienawiść wobec każdego, kto z nimi walczy.",
+   "source": "Podręcznik podstawowy",
+   "page": 224
+  },
+  {
+   "name": "Z lotu orła",
+   "kind": "cud",
+   "gods": [
+    "Myrmidia"
+   ],
+   "range": "Liczba metrów równa wartości Ogłady",
+   "target": "Rzucający",
+   "duration": "Liczba Rund równa Bonusowi z Ogłady",
+   "description": "Widmowy orzeł (Sługa boży, nietykalny) – patrzysz jego oczami i kierujesz lotem; w tym czasie jesteś ślepy.",
+   "source": "Podręcznik podstawowy",
+   "page": 224
+  },
+  {
+   "name": "Bogacz, biedak, żebrak, złodziej",
+   "kind": "cud",
+   "gods": [
+    "Ranald"
+   ],
+   "range": "1 metr",
+   "target": "1",
+   "duration": "Liczba minut równa Bonusowi z Ogłady",
+   "description": "Na każdy cel jeden efekt: pusta / pełna sakiewka, tani / bogaty strój, jeden cenny przedmiot niewidoczny; +1 efekt za 2 PS.",
+   "source": "Podręcznik podstawowy",
+   "page": 224
+  },
+  {
+   "name": "Koci wzrok",
+   "kind": "cud",
+   "gods": [
+    "Ranald"
+   ],
+   "range": "Liczba metrów równa wartości Ogłady",
+   "target": "Rzucający",
+   "duration": "Liczba Rund równa Bonusowi z Ogłady",
+   "description": "Sługa boży-kot (nietykalny): czujesz jego zmysłami i kierujesz nim; twoje zmysły w tym czasie nie działają.",
+   "source": "Podręcznik podstawowy",
+   "page": 224
+  },
+  {
+   "name": "Otwarcie",
+   "kind": "cud",
+   "gods": [
+    "Ranald"
+   ],
+   "range": "1 metr",
+   "target": "1",
+   "duration": "Natychmiast",
+   "description": "Otwiera jedno zamknięcie drzwi/okna/włazu (+1 za 2 PS).",
+   "source": "Podręcznik podstawowy",
+   "page": 224
+  },
+  {
+   "name": "Spryt Ranalda",
+   "kind": "cud",
+   "gods": [
+    "Ranald"
+   ],
+   "range": "Dotyk",
+   "target": "1",
+   "duration": "Liczba Rund równa Bonusowi ze Zwinności",
+   "description": "Cel +10 Zwinności, +10 Skradania i 1 poziom Talentu Na Cztery Łapy.",
+   "source": "Podręcznik podstawowy",
+   "page": 224
+  },
+  {
+   "name": "Nie widziałeś mnie, prawda?",
+   "kind": "cud",
+   "gods": [
+    "Ranald"
+   ],
+   "range": "Liczba metrów równa wartości Ogłady",
+   "target": "1",
+   "duration": "Liczba Rund równa Bonusowi z Ogłady",
+   "description": "Cel przechodzi niezauważony, dopóki nie zwraca uwagi (dotyk, atak, wołanie, czar, hałas). Tylko gdy nikt na ciebie nie patrzy.",
+   "source": "Podręcznik podstawowy",
+   "page": 224
+  },
+  {
+   "name": "Uśmiech losu",
+   "kind": "cud",
+   "gods": [
+    "Ranald"
+   ],
+   "range": "Rzucający",
+   "target": "Rzucający",
+   "duration": "Specjalny",
+   "description": "+1 Punkt Szczęścia (+1 za 2 PS, ponad limit). Tylko gdy masz 0 Szczęścia.",
+   "source": "Podręcznik podstawowy",
+   "page": 224
+  },
+  {
+   "name": "Dotyk Rhyi",
+   "kind": "cud",
+   "gods": [
+    "Rhya"
+   ],
+   "range": "Dotyk",
+   "target": "1",
+   "duration": "Specjalny",
+   "description": "Leczy BOgd Żywotności albo 1 naturalną chorobę; +1 efekt za 2 PS. Działa po ~10 minutach; przerwanie = koniec.",
+   "source": "Podręcznik podstawowy",
+   "page": 225
+  },
+  {
+   "name": "Dzieci Rhyi",
+   "kind": "cud",
+   "gods": [
+    "Rhya"
+   ],
+   "range": "Rzucający",
+   "target": "Obszarowy",
+   "duration": "Liczba Rund równa Bonusowi z Ogłady",
+   "description": "Tylko na zewnątrz: wyczuwasz wszystkie myślące istoty w promieniu Ogd metrów (+Ogd m za 2 PS).",
+   "source": "Podręcznik podstawowy",
+   "page": 225
+  },
+  {
+   "name": "Schronienie Rhyi",
+   "kind": "cud",
+   "gods": [
+    "Rhya"
+   ],
+   "range": "Rzucający",
+   "target": "Rzucający",
+   "duration": "Specjalny",
+   "description": "Tylko na zewnątrz: idealne naturalne schronienie na nocleg dla 1 osoby (+1 za 2 PS); znika po zwinięciu obozu.",
+   "source": "Podręcznik podstawowy",
+   "page": 225
+  },
+  {
+   "name": "Ukojenie Rhyi",
+   "kind": "cud",
+   "gods": [
+    "Rhya"
+   ],
+   "range": "Liczba metrów równa wartości Ogłady",
+   "target": "Liczba sojuszników równa Bonusowi z Ogłady",
+   "duration": "Natychmiast",
+   "description": "Cele (BOgd) usuwają 1 Stan; kto pozbył się wszystkich – +10 do Testów w następnej Turze.",
+   "source": "Podręcznik podstawowy",
+   "page": 225
+  },
+  {
+   "name": "Zjednoczenie Rhyi",
+   "kind": "cud",
+   "gods": [
+    "Rhya"
+   ],
+   "range": "Dotyk",
+   "target": "Specjalny",
+   "duration": "Liczba godzin równa Bonusowi z Ogłady",
+   "description": "Konsekracja związku – para, jeśli to możliwe, spłodzi dziecko.",
+   "source": "Podręcznik podstawowy",
+   "page": 225
+  },
+  {
+   "name": "Żniwa Rhyi",
+   "kind": "cud",
+   "gods": [
+    "Rhya"
+   ],
+   "range": "Dotyk",
+   "target": "Rzucający",
+   "duration": "1 Runda",
+   "description": "Z dotkniętych miejsc wyrasta jedzenie dla 1 osoby na Rundę.",
+   "source": "Podręcznik podstawowy",
+   "page": 225
+  },
+  {
+   "name": "Balsam na duszę",
+   "kind": "cud",
+   "gods": [
+    "Shallya"
+   ],
+   "range": "Dotyk",
+   "target": "1",
+   "duration": "Liczba minut równa Bonusowi z Ogłady",
+   "description": "Usuwa wszystkie efekty Psychologii; cele zasypiają do świtu (niechętni: Wymagający Test Opanowania).",
+   "source": "Podręcznik podstawowy",
+   "page": 225
+  },
+  {
+   "name": "Gorzkie oczyszczenie",
+   "kind": "cud",
+   "gods": [
+    "Shallya"
+   ],
+   "range": "Dotyk",
+   "target": "1",
+   "duration": "Natychmiast",
+   "description": "Przenosisz truciznę lub chorobę z celu na siebie (+1 za 2 PS); za każdą: 1k10 − BOgd Obrażeń dla ciebie (ignoruje BWt i PP).",
+   "source": "Podręcznik podstawowy",
+   "page": 225
+  },
+  {
+   "name": "Męczeństwo",
+   "kind": "cud",
+   "gods": [
+    "Shallya"
+   ],
+   "range": "Liczba metrów równa wartości Ogłady",
+   "target": "1",
+   "duration": "Liczba Rund równa Bonusowi z Ogłady",
+   "description": "Wszystkie Obrażenia celu otrzymujesz ty, z podwojonym BWt przy liczeniu Ran.",
+   "source": "Podręcznik podstawowy",
+   "page": 225
+  },
+  {
+   "name": "Niepokalana niewinność",
+   "kind": "cud",
+   "gods": [
+    "Shallya"
+   ],
+   "range": "Dotyk",
+   "target": "1",
+   "duration": "Natychmiast",
+   "description": "Cel traci 1 Punkt Zepsucia (+1 za 2 PS) – tylko do godziny od jego zdobycia. Pech = ty i cel +1k10 PZ.",
+   "source": "Podręcznik podstawowy",
+   "page": 225
+  },
+  {
+   "name": "Wytrwałość eremity",
+   "kind": "cud",
+   "gods": [
+    "Shallya"
+   ],
+   "range": "Liczba metrów równa wartości Ogłady",
+   "target": "1",
+   "duration": "Liczba Rund równa Bonusowi z Ogłady",
+   "description": "Cel nie czuje bólu i ignoruje efekty Stanów.",
+   "source": "Podręcznik podstawowy",
+   "page": 226
+  },
+  {
+   "name": "Złote łzy",
+   "kind": "cud",
+   "gods": [
+    "Shallya"
+   ],
+   "range": "Dotyk",
+   "target": "1",
+   "duration": "Specjalny",
+   "description": "Modlitwa przez 10 − BOgd Rund: leczy 1 Ranę Krytyczną (+1 za 2 PS); przerwanie = nic; nie przyrasta odciętych kończyn.",
+   "source": "Podręcznik podstawowy",
+   "page": 226
+  },
+  {
+   "name": "Aura odwagi",
+   "kind": "cud",
+   "gods": [
+    "Sigmar"
+   ],
+   "range": "Rzucający",
+   "target": "Obszarowy",
+   "duration": "Liczba Rund równa Bonusowi z Ogłady",
+   "description": "Sojusznicy w polu widzenia tracą Panikę i mają Talent Nieustraszony; zielonoskórzy – Strach (1).",
+   "source": "Podręcznik podstawowy",
+   "page": 226
+  },
+  {
+   "name": "Kometa Sigmara",
+   "kind": "cud",
+   "gods": [
+    "Sigmar"
+   ],
+   "range": "Liczba metrów równa wartości Ogłady",
+   "target": "Obszarowy",
+   "duration": "Natychmiast",
+   "description": "Kometa uderza w punkt (nie w budynku) – w promieniu BOgd m: 1k10 + PS Obrażeń (ignoruje BWt i PP) i 1 Podpalenie; tylko wrogowie Sigmara.",
+   "attack": {
+    "sl": true,
+    "ignoreTb": true
+   },
+   "source": "Podręcznik podstawowy",
+   "page": 226
+  },
+  {
+   "name": "Młot na czarownice",
+   "kind": "cud",
+   "gods": [
+    "Sigmar"
+   ],
+   "range": "Rzucający",
+   "target": "Obszarowy",
+   "duration": "Liczba Rund równa Bonusowi z Ogłady",
+   "description": "Czary celujące w cokolwiek w promieniu Ogd m: −20 do Języka (Magicznego) (kumuluje się).",
+   "source": "Podręcznik podstawowy",
+   "page": 226
+  },
+  {
+   "name": "Młot Sigmara",
+   "kind": "cud",
+   "gods": [
+    "Sigmar"
+   ],
+   "range": "Rzucający",
+   "target": "Rzucający",
+   "duration": "Liczba Rund równa Bonusowi z Ogłady",
+   "description": "Twój młot bojowy: Magiczny, Obrażenia +BOgd, trafieni – Powalenie i Podpalenie.",
+   "source": "Podręcznik podstawowy",
+   "page": 226
+  },
+  {
+   "name": "Płomień wiary",
+   "kind": "cud",
+   "gods": [
+    "Sigmar"
+   ],
+   "range": "Rzucający",
+   "target": "Obszarowy",
+   "duration": "Natychmiast",
+   "description": "Święty ogień w promieniu BOgd m: 1k10 Obrażeń (ignoruje BWt i PP); Demoniczni i Ożywieńcy – też Podpalenie. Za 2 PS: większy promień lub +2 Obrażeń przeciw zielonoskórym, nieumarłym, sługom Chaosu.",
+   "attack": {
+    "ignoreTb": true
+   },
+   "source": "Podręcznik podstawowy",
+   "page": 226
+  },
+  {
+   "name": "Pogrom",
+   "kind": "cud",
+   "gods": [
+    "Sigmar"
+   ],
+   "range": "Liczba metrów równa wartości Ogłady",
+   "target": "Liczba sojuszników równa Bonusowi z Ogłady",
+   "duration": "Liczba Rund równa Bonusowi z Ogłady",
+   "description": "BOgd sojuszników: Nienawiść wobec zielonoskórych, nieumarłych i sług Chaosu.",
+   "source": "Podręcznik podstawowy",
+   "page": 226
+  },
+  {
+   "name": "Kły i Pazury",
+   "kind": "cud",
+   "gods": [
+    "Taal"
+   ],
+   "range": "Rzucający",
+   "target": "Rzucający",
+   "duration": "Liczba Rund równa Bonusowi z Ogłady",
+   "description": "Zyskujesz Cechy Ugryzienie (BS+3) i Broń (BS+4) – ataki Magiczne.",
+   "source": "Podręcznik podstawowy",
+   "page": 227
+  },
+  {
+   "name": "Oplątanie",
+   "kind": "cud",
+   "gods": [
+    "Taal"
+   ],
+   "range": "Liczba metrów równa wartości Ogłady",
+   "target": "Obszarowy",
+   "duration": "Natychmiast",
+   "description": "Cele w promieniu BOgd m: 1 Pochwycenie (Siła oplątania = twoja SW); za 2 PS większy promień lub więcej poziomów.",
+   "source": "Podręcznik podstawowy",
+   "page": 227
+  },
+  {
+   "name": "Pan łowów",
+   "kind": "cud",
+   "gods": [
+    "Taal"
+   ],
+   "range": "Rzucający",
+   "target": "Rzucający",
+   "duration": "Liczba godzin równa Bonusowi z Ogłady",
+   "description": "Nie zgubisz tropu znanej zwierzyny lub osoby (ślad urywa się w zabudowie); +10 do Testów z nią związanych.",
+   "source": "Podręcznik podstawowy",
+   "page": 227
+  },
+  {
+   "name": "Rączy jeleń",
+   "kind": "cud",
+   "gods": [
+    "Taal"
+   ],
+   "range": "Rzucający",
+   "target": "Rzucający",
+   "duration": "Liczba Rund równa Bonusowi z Ogłady",
+   "description": "Szybkość +1, 1 poziom Silnych Nóg, Testy Atletyki zawsze min. 0 PS.",
+   "source": "Podręcznik podstawowy",
+   "page": 227
+  },
+  {
+   "name": "Władca zwierząt",
+   "kind": "cud",
+   "gods": [
+    "Taal"
+   ],
+   "range": "Liczba metrów równa wartości Ogłady",
+   "target": "1",
+   "duration": "Liczba Rund równa Bonusowi z Ogłady",
+   "description": "Przywołujesz dzikie zwierzę z okolicy, które słucha poleceń (Zwierzyniec Reiklandu, s. 314).",
+   "source": "Podręcznik podstawowy",
+   "page": 227
+  },
+  {
+   "name": "Zwierzęcy instynkt",
+   "kind": "cud",
+   "gods": [
+    "Taal"
+   ],
+   "range": "Dotyk",
+   "target": "1",
+   "duration": "Liczba godzin równa Bonusowi z Ogłady",
+   "description": "1 poziom Talentu Wyczulony Zmysł; budzisz się, gdy zagrożenie zbliży się na Inicjatywę metrów.",
+   "source": "Podręcznik podstawowy",
+   "page": 227
+  },
+  {
+   "name": "Dar Ulryka",
+   "kind": "cud",
+   "gods": [
+    "Ulryk"
+   ],
+   "range": "Liczba metrów równa wartości Ogłady",
+   "target": "1",
+   "duration": "Liczba Rund równa Bonusowi z Ogłady",
+   "description": "Cel wpada w Szał Bojowy.",
+   "source": "Podręcznik podstawowy",
+   "page": 227
+  },
+  {
+   "name": "Futro zimowego wilka",
+   "kind": "cud",
+   "gods": [
+    "Ulryk"
+   ],
+   "range": "Dotyk",
+   "target": "1",
+   "duration": "Liczba godzin równa Bonusowi z Ogłady",
+   "description": "Cele odczuwają zimno, ale nie odnoszą obrażeń od mrozu i zimowej pogody.",
+   "source": "Podręcznik podstawowy",
+   "page": 227
+  },
+  {
+   "name": "Odmrożenia",
+   "kind": "cud",
+   "gods": [
+    "Ulryk"
+   ],
+   "range": "Rzucający",
+   "target": "Rzucający",
+   "duration": "Liczba Rund równa Bonusowi z Ogłady",
+   "description": "Twój topór: Magiczny, Obrażenia +PS; trafieni Wymagający Test Odporności albo Oszołomienie; trafieni tracą Krwawienie i nie krwawią od twoich ciosów.",
+   "source": "Podręcznik podstawowy",
+   "page": 227
+  },
+  {
+   "name": "Prawo Śnieżnego Króla",
+   "kind": "cud",
+   "gods": [
+    "Ulryk"
+   ],
+   "range": "Liczba metrów równa wartości Ogłady",
+   "target": "1",
+   "duration": "Natychmiast",
+   "description": "Cel słaby, tchórzliwy lub oszukańczy: 1k10 Obrażeń (ignoruje BWt i PP); jeśli MG uzna, że nie jest – Obrażenia otrzymujesz ty.",
+   "source": "Podręcznik podstawowy",
+   "page": 227
+  },
+  {
+   "name": "Wilczy zew",
+   "kind": "cud",
+   "gods": [
+    "Ulryk"
+   ],
+   "range": "Liczba metrów równa wartości Ogłady",
+   "target": "Specjalny",
+   "duration": "Liczba Rund równa Bonusowi z Ogłady",
+   "description": "Sługa boży – Biały Wilk (wilk z s. 317 + Furia, Magiczny, Rozmiar Duży) walczy po twojej stronie.",
+   "source": "Podręcznik podstawowy",
+   "page": 227
+  },
+  {
+   "name": "Zimowy chłód",
+   "kind": "cud",
+   "gods": [
+    "Ulryk"
+   ],
+   "range": "Rzucający",
+   "target": "Obszarowy",
+   "duration": "Liczba Rund równa Bonusowi z Ogłady",
+   "description": "Wywołujesz Strach (1); wszyscy w promieniu Ogd m tracą 1 Przewagę na początku każdej Rundy.",
+   "source": "Podręcznik podstawowy",
+   "page": 228
+  },
+  {
+   "name": "Kajdany Vereny",
+   "kind": "cud",
+   "gods": [
+    "Verena"
+   ],
+   "range": "Liczba metrów równa wartości Ogłady",
+   "target": "1",
+   "duration": "Liczba Rund równa Bonusowi z Ogłady",
+   "description": "Winny, który zaprzecza: 1 Pochwycenie na czas Cudu. Fałszywe oskarżenie: 1 Punkt Grzechu i rzut na Gniew Bogów.",
+   "source": "Podręcznik podstawowy",
+   "page": 228
+  },
+  {
+   "name": "Mądrość sowy",
+   "kind": "cud",
+   "gods": [
+    "Verena"
+   ],
+   "range": "Rzucający",
+   "target": "Rzucający",
+   "duration": "Liczba Rund równa Bonusowi z Ogłady",
+   "description": "+20 do Testów Inteligencji, 1 poziom Groźny i Wyczulony Zmysł (wzrok).",
+   "source": "Podręcznik podstawowy",
+   "page": 228
+  },
+  {
+   "name": "Miecz sprawiedliwości",
+   "kind": "cud",
+   "gods": [
+    "Verena"
+   ],
+   "range": "Rzucający",
+   "target": "Rzucający",
+   "duration": "Liczba Rund równa Bonusowi z Ogłady",
+   "description": "Twój miecz ignoruje PP i jest Magiczny; trafiony przestępca: Przeciętny (+20) Test Odporności albo Utrata Przytomności (min. BOgd Rund). Przestępstwo na nieprzytomnym = Punkty Grzechu.",
+   "source": "Podręcznik podstawowy",
+   "page": 228
+  },
+  {
+   "name": "Prawdomówność",
+   "kind": "cud",
+   "gods": [
+    "Verena"
+   ],
+   "range": "Liczba metrów równa Bonusowi z Ogłady",
+   "target": "1",
+   "duration": "Natychmiast",
+   "description": "Jedno pytanie – cel odpowiada prawdę; opór: Przeciętny (+20) Test Opanowania z większą liczbą PS (odmowa; +2 PS – drobne pominięcia, +4 – zatajenie ważnego, +6 – kłamstwo).",
+   "source": "Podręcznik podstawowy",
+   "page": 228
+  },
+  {
+   "name": "Ślepa dziewica",
+   "kind": "cud",
+   "gods": [
+    "Verena"
+   ],
+   "range": "Rzucający",
+   "target": "Rzucający",
+   "duration": "Liczba Rund równa Bonusowi z Ogłady",
+   "description": "Wymagający Test Percepcji przenika iluzje czarów i cudów; Przeciętny (+20) Test Intuicji – czy rozmówca wierzy, że mówi prawdę.",
+   "source": "Podręcznik podstawowy",
+   "page": 228
+  },
+  {
+   "name": "Verena mi świadkiem",
+   "kind": "cud",
+   "gods": [
+    "Verena"
+   ],
+   "range": "Rzucający",
+   "target": "Rzucający",
+   "duration": "Liczba Rund równa Bonusowi z Ogłady",
+   "description": "Gdy mówisz prawdę, wszyscy słyszący wierzą ci (nie muszą się zgadzać).",
+   "source": "Podręcznik podstawowy",
+   "page": 228
+  },
+  {
+   "name": "Dowodzenie legionem",
+   "kind": "cud",
+   "gods": [
+    "Myrmidia"
+   ],
+   "range": "Patrz opis",
+   "target": "Dowolny sojusznik",
+   "duration": "Natychmiast",
+   "description": "Wydajesz rozkaz dowolnemu sojusznikowi w zasięgu wzroku (związany z walką lub strategią). Wynikające z niego Testy Dowodzenia mają +10.",
+   "source": "Pod Bronią",
+   "page": 79
+  },
+  {
+   "name": "Mściwy gniew",
+   "kind": "cud",
+   "gods": [
+    "Myrmidia"
+   ],
+   "range": "Rzucający",
+   "target": "Rzucający",
+   "duration": "6 Rund",
+   "description": "Musisz szarżować i atakować najbliższego nieskruszonego wroga; możesz przerzucać każdy Test Broni Białej.",
+   "source": "Pod Bronią",
+   "page": 79
+  },
+  {
+   "name": "Na zabójczej ziemi",
+   "kind": "cud",
+   "gods": [
+    "Myrmidia"
+   ],
+   "range": "Rzucający",
+   "target": "Obszarowy (metry = SW, tylko sojusznicy)",
+   "duration": "Rundy = Bonus z SW",
+   "description": "Sojusznicy w obszarze nie mogą dostać Stanu Panika.",
+   "source": "Pod Bronią",
+   "page": 79
+  },
+  {
+   "name": "Oddanie tarczowniczki",
+   "kind": "cud",
+   "gods": [
+    "Myrmidia"
+   ],
+   "range": "Rzucający",
+   "target": "Obszarowy (metry = SW, tylko sojusznicy)",
+   "duration": "4 Rundy",
+   "description": "Wszyscy myrmidianie w zasięgu: +1 wykupienie Talentu Nieustraszony (Wróg) – konkretna osoba albo rasa.",
+   "source": "Pod Bronią",
+   "page": 79
+  },
+  {
+   "name": "Przerażenie wroga",
+   "kind": "cud",
+   "gods": [
+    "Myrmidia"
+   ],
+   "range": "Rzucający",
+   "target": "Rzucający",
+   "duration": "1 Runda",
+   "description": "Zyskujesz Cechę Stworzenia Groza (1).",
+   "source": "Pod Bronią",
+   "page": 79
+  },
+  {
+   "name": "Szybki cios",
+   "kind": "cud",
+   "gods": [
+    "Myrmidia"
+   ],
+   "range": "Rzucający",
+   "target": "Rzucający",
+   "duration": "3 Rundy",
+   "description": "Na początku każdej Rundy Wymagający (+0) Test Inicjatywy – sukces: natychmiastowy darmowy atak poza kolejnością (bronią w dominującej ręce).",
+   "source": "Pod Bronią",
+   "page": 79
+  },
+  {
+   "name": "Umiejętności bojowe",
+   "kind": "cud",
+   "gods": [
+    "Myrmidia"
+   ],
+   "range": "Rzucający",
+   "target": "Obszarowy (metry = SW, tylko sojusznicy)",
+   "duration": "4 Rundy",
+   "description": "Sojusznicy w obszarze: +10 WW i US.",
+   "source": "Pod Bronią",
+   "page": 79
+  },
+  {
+   "name": "Z zachowaniem porządku",
+   "kind": "cud",
+   "gods": [
+    "Myrmidia"
+   ],
+   "range": "Rzucający",
+   "target": "Obszarowy (metry = SW, tylko sojusznicy)",
+   "duration": "Rundy = Bonus z SW",
+   "description": "Każdy sojusznik może wycofać się z walki bez dawania Przewagi i bez darmowego ataku wroga (Ucieczka, s. 165).",
+   "source": "Pod Bronią",
+   "page": 79
+  },
+  {
+   "name": "Znaj wroga swego",
+   "kind": "cud",
+   "gods": [
+    "Myrmidia"
+   ],
+   "range": "metry = SW",
+   "target": "1",
+   "duration": "Natychmiast",
+   "description": "MG pokazuje ci profil celu: Cechy, Umiejętności, Talenty.",
+   "source": "Pod Bronią",
+   "page": 79
+  },
+  {
+   "name": "Odległe Dźwięki",
+   "kind": "cud",
+   "gods": [
+    "Ranald"
+   ],
+   "aspect": "Nocny Włóczęga",
+   "range": "Liczba metrów równa wartości Ogłady",
+   "target": "1",
+   "duration": "Liczba minut równa Bonusowi z Ogłady",
+   "description": "Wyraźnie słyszysz rozmowę lub dźwięk z dowolnego miejsca w zasięgu (zza ściany, z odległej komnaty) – musisz mieć na myśli konkretny cel i wiedzieć, gdzie jest. Możesz też szeptem przekazać celowi słowa. W odróżnieniu od Kociego wzroku działa w szczelnie zamkniętych pomieszczeniach.",
+   "source": "Zwinne Stopy, Lekkie Palce",
+   "page": 18
+  },
+  {
+   "name": "Długi Zasięg",
+   "kind": "cud",
+   "gods": [
+    "Ranald"
+   ],
+   "aspect": "Nocny Włóczęga",
+   "range": "Liczba metrów równa Bonusowi z Ogłady",
+   "target": "Rzucający",
+   "duration": "Liczba Rund równa Bonusowi z Ogłady",
+   "description": "Twój zasięg wydłuża się o Zasięg Cudu – niewidzialne ramiona chwytają lub poruszają rzeczy, łapią drabinę czy występ, podnoszą przedmiot o Obc. 2 lub mniejszym; możesz wykonywać tak Testy Zwinnych Palców.",
+   "source": "Zwinne Stopy, Lekkie Palce",
+   "page": 18
+  },
+  {
+   "name": "Upłynnienie Łupu",
+   "kind": "cud",
+   "gods": [
+    "Ranald"
+   ],
+   "aspect": "Nocny Włóczęga",
+   "range": "Liczba mil równa Bonusowi z Ogłady",
+   "target": "Obszarowy",
+   "duration": "Liczba godzin równa Bonusowi z Ogłady",
+   "description": "Dotykasz nieuczciwie zdobytego dobra – silne przeczucie, komu i gdzie sprzedasz je za przyzwoitą cenę; w mieście lub miasteczku – gdzie jest najbliższy paser. Jego postawa zależy od MG, ale bez Punktów Grzechu powinien być skłonny ubić interes.",
+   "source": "Zwinne Stopy, Lekkie Palce",
+   "page": 18
+  },
+  {
+   "name": "Panuje Cisza",
+   "kind": "cud",
+   "gods": [
+    "Ranald"
+   ],
+   "aspect": "Nocny Włóczęga",
+   "range": "Liczba metrów równa Bonusowi ze Zwinności",
+   "target": "Obszarowy",
+   "duration": "Liczba Rund równa Bonusowi z Ogłady",
+   "description": "Każdy w obszarze słyszy tylko zwykły szum otoczenia – bez odgłosu kroków, ujadania psów ani innych nagłych dźwięków.",
+   "source": "Zwinne Stopy, Lekkie Palce",
+   "page": 18
+  },
+  {
+   "name": "Twarz Biedaka",
+   "kind": "cud",
+   "gods": [
+    "Ranald"
+   ],
+   "aspect": "Nocny Włóczęga",
+   "range": "Dotyk",
+   "target": "Rzucający",
+   "duration": "Liczba godzin równa PS (minimum 1)",
+   "description": "Ranald ukrywa wszystkie twoje kosztowności – przeszukujący znajdzie tylko okruchy chleba czy kamyk. Za każdą godzinę ukrycia 1% szans, że bóg upodoba sobie przedmiot i go zatrzyma.",
+   "source": "Zwinne Stopy, Lekkie Palce",
+   "page": 18
+  },
+  {
+   "name": "Wygadanie się z Opresji",
+   "kind": "cud",
+   "gods": [
+    "Ranald"
+   ],
+   "aspect": "Nocny Włóczęga",
+   "range": "Rzucający",
+   "target": "Rzucający",
+   "duration": "Liczba minut równa Bonusowi z Ogłady",
+   "description": "Jednorazowa premia +8 PS do Testu Charyzmy, gdy tłumaczysz się, choć złapano cię na gorącym uczynku.",
+   "source": "Zwinne Stopy, Lekkie Palce",
+   "page": 18
+  },
+  {
+   "name": "Po Sprawie",
+   "kind": "cud",
+   "gods": [
+    "Ranald"
+   ],
+   "aspect": "Nocny Włóczęga",
+   "range": "Rzucający",
+   "target": "Rzucający",
+   "duration": "Liczba godzin równa Bonusowi z Ogłady",
+   "description": "Po popełnieniu przestępstwa ludzie tracą tobą zainteresowanie: władze odwracają wzrok, świadkowie ledwie pamiętają; przy zasadach patroli straży −3 do każdego wyniku obecności straży. Kolejne przestępstwo kończy Cud. W tym czasie Testy oparte na Ogładzie mają −3 PS.",
+   "source": "Zwinne Stopy, Lekkie Palce",
+   "page": 18
+  },
+  {
+   "name": "Hojna Fortuna",
+   "kind": "cud",
+   "gods": [
+    "Ranald"
+   ],
+   "aspect": "Hazardzista",
+   "range": "Liczba metrów równa Bonusowi z Ogłady",
+   "target": "Liczba sojuszników równa Bonusowi z Ogłady",
+   "duration": "Liczba Rund równa Bonusowi z Ogłady",
+   "description": "Wskazani towarzysze przy najbliższym Teście mogą zamienić miejscami cyfry wyniku (82 → 28); niewykorzystany dar przepada po czasie trwania.",
+   "source": "Zwinne Stopy, Lekkie Palce",
+   "page": 19
+  },
+  {
+   "name": "Kryzys Pewności Siebie",
+   "kind": "cud",
+   "gods": [
+    "Ranald"
+   ],
+   "aspect": "Hazardzista",
+   "range": "Liczba metrów równa Bonusowi z Ogłady",
+   "target": "1",
+   "duration": "Natychmiast",
+   "description": "Cel zamierzający wykonać dobrowolny Test oparty na Ogładzie rezygnuje z niego; jeśli musi go wykonać – −20.",
+   "source": "Zwinne Stopy, Lekkie Palce",
+   "page": 19
+  },
+  {
+   "name": "Wymuszona Ręka Losu",
+   "kind": "cud",
+   "gods": [
+    "Ranald"
+   ],
+   "aspect": "Hazardzista",
+   "range": "Rzucający",
+   "target": "Rzucający",
+   "duration": "Natychmiast",
+   "description": "+1 PS do konkretnego Testu; możesz rzucać k10 – każde 6 lub mniej daje kolejny +1 PS, ale wynik 7+ odbiera wszystkie dodatkowe PS i Test wykonujesz z −1 PS.",
+   "source": "Zwinne Stopy, Lekkie Palce",
+   "page": 19
+  },
+  {
+   "name": "Doskonała Empatia",
+   "kind": "cud",
+   "gods": [
+    "Ranald"
+   ],
+   "aspect": "Hazardzista",
+   "range": "Liczba metrów równa Bonusowi z Ogłady",
+   "target": "1",
+   "duration": "Liczba minut równa Bonusowi z Ogłady",
+   "description": "Doskonale rozumiesz rozmówcę – bez względu na język znasz sens jego słów, zamiary i to, co ma na myśli.",
+   "source": "Zwinne Stopy, Lekkie Palce",
+   "page": 19
+  },
+  {
+   "name": "Mistrz Gier",
+   "kind": "cud",
+   "gods": [
+    "Ranald"
+   ],
+   "aspect": "Hazardzista",
+   "range": "Rzucający",
+   "target": "Rzucający",
+   "duration": "Liczba godzin równa Bonusowi z Ogłady",
+   "description": "Obserwując grę, zawody lub rozrywkę, znasz jej zasady i najlepsze strategie; w grach wymagających sprawności umysłowej (nie czystego przypadku czy sprawności fizycznej) Testy mają +4 PS. Po Cudzie pamiętasz tylko zasady.",
+   "source": "Zwinne Stopy, Lekkie Palce",
+   "page": 19
+  },
+  {
+   "name": "Podbij Stawkę",
+   "kind": "cud",
+   "gods": [
+    "Ranald"
+   ],
+   "aspect": "Hazardzista",
+   "range": "Liczba metrów równa Bonusowi z Ogłady",
+   "target": "1",
+   "duration": "Natychmiast",
+   "description": "Następny Test: sukces staje się automatycznie Zdumiewającym Sukcesem, porażka – Imponującą Porażką.",
+   "source": "Zwinne Stopy, Lekkie Palce",
+   "page": 19
+  },
+  {
+   "name": "Odpowiedni Naiwniak",
+   "kind": "cud",
+   "gods": [
+    "Ranald"
+   ],
+   "aspect": "Zwodziciel",
+   "range": "Rzucający",
+   "target": "Rzucający",
+   "duration": "Liczba Rund równa Bonusowi z Ogłady",
+   "description": "Możesz przerzucić dowolny wynik w Tabeli Zawartości Sakiewki i Tabeli Dziwactw Ofiary (obowiązuje drugi wynik).",
+   "source": "Zwinne Stopy, Lekkie Palce",
+   "page": 24
+  },
+  {
+   "name": "Zamydlenie Oczu",
+   "kind": "cud",
+   "gods": [
+    "Ranald"
+   ],
+   "aspect": "Zwodziciel",
+   "range": "24 metry",
+   "target": "1",
+   "duration": "1 Runda",
+   "description": "Jedno stworzenie wielkości człowieka, które nie zda Trudnego (−20) Testu Opanowania, w następnej Rundzie robi, co ustalisz – o ile nie zrani się tym bezpośrednio. Nie działa na Ożywieńców ani Demoniczne.",
+   "source": "Zwinne Stopy, Lekkie Palce",
+   "page": 24
+  },
+  {
+   "name": "Jedno Wszechmocne Kłamstwo",
+   "kind": "cud",
+   "gods": [
+    "Ranald"
+   ],
+   "aspect": "Zwodziciel",
+   "range": "Rzucający",
+   "target": "Rzucający",
+   "duration": "Natychmiast",
+   "description": "Odegraj najbardziej niedorzeczne kłamstwo i wykonaj Test Modlitwy; sukces: k10 + PS z Modlitwy jako +PS do Testu Charyzmy. MG może dodać PS za szczególnie zabawne (nie wiarygodne!) kłamstwo.",
+   "source": "Zwinne Stopy, Lekkie Palce",
+   "page": 24
+  },
+  {
+   "name": "Psota Ranalda",
+   "kind": "cud",
+   "gods": [
+    "Ranald"
+   ],
+   "aspect": "Zwodziciel",
+   "range": "12 metrów",
+   "target": "1",
+   "duration": "Liczba Rund równa Bonusowi z Ogłady",
+   "description": "Dwie twoje Cechy zrównują się z Cechami przeciwnika w Testach Przeciwstawnych z nim. Rzuć dwa razy k10 (powtórki przerzuć): 1–2 WW, 3–4 Int, 5–6 Ogd, 7–8 I, 9–0 dowolna Cecha.",
+   "source": "Zwinne Stopy, Lekkie Palce",
+   "page": 24
+  },
+  {
+   "name": "Niezapamiętana Twarz",
+   "kind": "cud",
+   "gods": [
+    "Ranald"
+   ],
+   "aspect": "Zwodziciel",
+   "range": "Rzucający",
+   "target": "Rzucający",
+   "duration": "Liczba godzin równa Bonusowi z Ogłady",
+   "description": "Każde napotkane stworzenie musi zdać Trudny (−20) Test Opanowania, by zapamiętać więcej niż dwa szczegóły twojego wyglądu – a ty wybierasz, które (stąd charakterystyczne, łatwe do zdjęcia elementy stroju).",
+   "source": "Zwinne Stopy, Lekkie Palce",
+   "page": 24
+  },
+  {
+   "name": "Oddam z Nawiązką",
+   "kind": "cud",
+   "gods": [
+    "Ranald"
+   ],
+   "aspect": "Opiekun",
+   "range": "24 metry",
+   "target": "1",
+   "duration": "Liczba Rund równa Bonusowi z Ogłady",
+   "description": "Na walkę, w której nie bierzesz udziału: słabszy uczestnik (niższe wartości w 2+ z S, Wt, WW) przy następnym zadaniu Obrażeń dolicza Rany, które silniejszy zadał mu w pojedynczym ataku.",
+   "source": "Zwinne Stopy, Lekkie Palce",
+   "page": 25
+  },
+  {
+   "name": "Wojna Klas",
+   "kind": "cud",
+   "gods": [
+    "Ranald"
+   ],
+   "aspect": "Opiekun",
+   "range": "24 metry",
+   "target": "1 (Status Złota)",
+   "duration": "Liczba dni równa poziomowi Złota + PS",
+   "description": "Cel o Statusie Złota dostaje klątwę jak Klątwa pecha na 1 dzień za każdy poziom Złota + 1 dzień za każdy PS z Modlitwy. Nie działa, jeśli cel na co dzień przestrzega przykazań Ranalda.",
+   "source": "Zwinne Stopy, Lekkie Palce",
+   "page": 25
+  },
+  {
+   "name": "Uwolnij Umysł",
+   "kind": "cud",
+   "gods": [
+    "Ranald"
+   ],
+   "aspect": "Opiekun",
+   "range": "24 metry",
+   "target": "1",
+   "duration": "Liczba godzin równa Bonusowi z Ogłady",
+   "description": "Ty lub cel automatycznie opieracie się każdemu Testowi Charyzmy lub Dowodzenia wykonanemu przez postać o wyższym Statusie niż cel.",
+   "source": "Zwinne Stopy, Lekkie Palce",
+   "page": 25
+  },
+  {
+   "name": "Chwila Jasności",
+   "kind": "cud",
+   "gods": [
+    "Ranald"
+   ],
+   "aspect": "Opiekun",
+   "range": "Rzucający",
+   "target": "Rzucający",
+   "duration": "Liczba Rund równa Bonusowi z Ogłady",
+   "description": "Widzisz absurd życia – zyskujesz Cechę Niewrażliwość na Psychologię.",
+   "source": "Zwinne Stopy, Lekkie Palce",
+   "page": 25
+  },
+  {
+   "name": "Trzymajmy się Razem",
+   "kind": "cud",
+   "gods": [
+    "Ranald"
+   ],
+   "aspect": "Opiekun",
+   "range": "Rzucający",
+   "target": "Obszarowy (liczba metrów równa Ogładzie)",
+   "duration": "Liczba Rund równa Bonusowi z Ogłady",
+   "description": "Sprzymierzeńcy w obszarze: +2 PS do Testów Odporności i Opanowania, +1 PS za każde 10 osób w tłumie. Nie działa na postacie o Statusie Srebra lub Złota.",
+   "source": "Zwinne Stopy, Lekkie Palce",
+   "page": 25
+  },
+  {
+   "name": "Pod Moją Opieką",
+   "kind": "cud",
+   "gods": [
+    "Ranald"
+   ],
+   "aspect": "Opiekun",
+   "range": "Wzrok",
+   "target": "1",
+   "duration": "Liczba miesięcy równa Bonusowi z Ogłady",
+   "description": "Cel, który groził wybranej ofierze lub ją prześladował (tyran, haracznik, uprzedzony kapłan), od następnego snu ma koszmary; co rano Wymagający (+0) Test Opanowania, porażka: Stan Zmęczenie. Sny ustają, gdy zacznie traktować ofiary życzliwie lub zadośćuczyni.",
+   "source": "Zwinne Stopy, Lekkie Palce",
+   "page": 25
+  },
+  {
+   "name": "Serce Tura",
+   "kind": "cud",
+   "gods": [
+    "Taal"
+   ],
+   "range": "Dotyk",
+   "target": "1",
+   "duration": "Liczba Rund równa Bonusowi z Ogłady +3",
+   "description": "Cel otrzymuje premię +PS równą Bonusowi z Ogłady do wszystkich Testów Wytrzymałości do końca trwania Cudu.",
+   "source": "Zwinne Stopy, Lekkie Palce",
+   "page": 88
+  },
+  {
+   "name": "Drżenie Ziemi",
+   "kind": "cud",
+   "gods": [
+    "Taal"
+   ],
+   "range": "Liczba metrów równa wartości Ogłady",
+   "target": "Obszarowy",
+   "duration": "Liczba Rund równa Bonusowi z Ogłady",
+   "description": "Trzykrotnie wykrzykujesz imię Taala; grzmot i wstrząs ziemi. Wszystkie cele w promieniu tylu metrów od wskazanego punktu, ile wynosi twój Bonus z Ogłady, muszą zdać Problematyczny (−10) Test Atletyki, inaczej otrzymują Stan Powalenie. Sztuczne budowle w obszarze otrzymują 1k10 + PS Obrażeń.",
+   "source": "Zwinne Stopy, Lekkie Palce",
+   "page": 88
+  },
+  {
+   "name": "Uczta Natury",
+   "kind": "cud",
+   "gods": [
+    "Taal"
+   ],
+   "range": "Dotyk",
+   "target": "Specjalny",
+   "duration": "Stały",
+   "description": "Wymaga pożywienia zebranego lub upolowanego w dziczy. Dotknięte jedzenie staje się bardziej sycące: każdy, kto je zje, przez cztery dni obywa się bez Testów Odporności z powodu głodu. Do sześciu posiłków; ilość jedzenia się nie zwiększa.",
+   "source": "Zwinne Stopy, Lekkie Palce",
+   "page": 88
+  },
+  {
+   "name": "Pokój Taala",
+   "kind": "cud",
+   "gods": [
+    "Taal"
+   ],
+   "range": "Liczba metrów równa wartości Ogłady",
+   "target": "Obszarowy",
+   "duration": "Liczba Rund równa Bonusowi z Ogłady",
+   "description": "Wszystkie zwykłe zwierzęta (Int 25 lub niższa) w obszarze uspokajają się – nie zaatakują nikogo, także zdobyczy ani siebie nawzajem. Nie działa na istoty dwunożne ani stworzenia wypaczone przez Chaos. Atak na zwierzęta kończy działanie wobec nich.",
+   "source": "Zwinne Stopy, Lekkie Palce",
+   "page": 88
+  },
+  {
+   "name": "Rozszarpująca Łapa",
+   "kind": "cud",
+   "gods": [
+    "Taal"
+   ],
+   "range": "Liczba metrów równa Bonusowi z Ogłady",
+   "target": "1",
+   "duration": "Liczba Rund równa Bonusowi z Ogłady",
+   "description": "Ty lub sojusznik otrzymujecie +20 do Siły do końca trwania Cudu. (W profilu ojca Pedragara Cud nazwano „Rozdzierająca Łapa”.)",
+   "source": "Zwinne Stopy, Lekkie Palce",
+   "page": 88
+  },
+  {
+   "name": "Błogosławieństwo Rzeki",
+   "kind": "cud",
+   "gods": [
+    "Taal"
+   ],
+   "range": "Rzucający",
+   "target": "Rzucający",
+   "duration": "Liczba Rund równa wartości Ogłady",
+   "description": "+4 PS do wszystkich Testów Pływania; w wodzie poruszasz się z pełną Szybkością zamiast połową. Nie działa w słonej wodzie.",
+   "source": "Zwinne Stopy, Lekkie Palce",
+   "page": 88
+  },
+  {
+   "name": "Dziki Wiatr",
+   "kind": "cud",
+   "gods": [
+    "Taal"
+   ],
+   "range": "Rzucający",
+   "target": "Obszarowy",
+   "duration": "Liczba Rund równa Bonusowi z Ogłady",
+   "description": "Wirujący wicher wokół ciebie (ciebie nie dotyka). Cele w obszarze: −2 PS do Testów Walki Wręcz i Zwinności, co Rundę Problematyczny (−10) Test Wytrzymałości albo Stan Powalenie. W obszarze nie można prowadzić ataków dystansowych, a cele w nim można atakować tylko z broni prochowej lub artylerii.",
+   "source": "Zwinne Stopy, Lekkie Palce",
+   "page": 88
+  },
+  {
+   "name": "Ścieżka Dziczy",
+   "kind": "cud",
+   "gods": [
+    "Taal"
+   ],
+   "range": "Rzucający",
+   "target": "Rzucający",
+   "duration": "Patrz opis",
+   "description": "Odprawiany przed podróżą wg zasad rozdziału Szlaki i bezdroża (ZSLP). Zapisz PS z Testu Modlitwy – każdy pozwala przerzucić wynik dowolnego Zajęcia Planowanie, Podróż lub Obozowisko w kolejnym odcinku podróży. Spotkanie przerywające podróż kasuje pozostałe przerzuty; przed następnym etapem można ponowić Cud.",
+   "source": "Zwinne Stopy, Lekkie Palce",
+   "page": 88
+  },
+  {
+   "name": "Całus Czarnego Dołu",
+   "kind": "cud",
+   "gods": [
+    "Pajęczy Bóg"
+   ],
+   "range": "Liczba metrów równa wartości Ogłady",
+   "target": "Obszarowy (liczba metrów równa Bonusowi z Ogłady)",
+   "duration": "Natychmiast",
+   "description": "Cele w obszarze otrzymują 1k10 + PS Obrażeń (ignoruje PP) i 1 poziom Zatrucia.",
+   "attack": {
+    "sl": true,
+    "poison": true
+   },
+   "source": "Imperialny Zwierzyniec",
+   "page": 15
+  },
+  {
+   "name": "Plaga przemykania",
+   "kind": "cud",
+   "gods": [
+    "Pajęczy Bóg"
+   ],
+   "range": "Rzucający",
+   "target": "Obszarowy (liczba metrów równa Bonusowi z Ogłady)",
+   "duration": "Liczba Rund równa Bonusowi z Ogłady",
+   "description": "Obszar wokół szamana roi się od pająków: każdy w nim otrzymuje 1 Ranę (ignoruje BWt i PP), +1 za każde +2 PS, i ma −10 do wszystkich Testów.",
+   "source": "Imperialny Zwierzyniec",
+   "page": 15
+  },
+  {
+   "name": "Fajno ich splątaj",
+   "kind": "cud",
+   "gods": [
+    "Pajęczy Bóg"
+   ],
+   "range": "Liczba metrów równa wartości Ogłady",
+   "target": "Obszarowy",
+   "duration": "Natychmiast",
+   "description": "Jak Cud Taala Oplątanie, ale zamiast roślin cele chwytają srebrzyste sieci: w promieniu Bonusu z Ogłady metrów 1 Pochwycenie (Siła oplątania równa Sile Woli rzucającego); za 2 PS większy promień lub więcej poziomów.",
+   "source": "Imperialny Zwierzyniec",
+   "page": 15
+  }
+ ]
+}

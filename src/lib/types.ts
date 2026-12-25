@@ -306,6 +306,28 @@ export interface SpellDef {
   winds?: string[];
 }
 
+/** Modlitwa: Blogoslawienstwo albo Cud (prayers.json). */
+export interface PrayerDef {
+  name: string;
+  kind: "błogosławieństwo" | "cud";
+  gods: string[];
+  /** Aspekt boga, ktorego kaplani znaja ten Cud (Ranald: Nocny Włóczęga...). */
+  aspect?: string;
+  range: string;
+  target: string;
+  duration: string;
+  description: string;
+  /** Cud liczony w symulatorze walk: 1k10 (+ PS) Obrazen w obszarze, bez BWt, z Zatruciem. */
+  attack?: { sl?: boolean; ignoreTb?: boolean; poison?: boolean };
+  source: string;
+  page: number;
+}
+
+export interface PrayersData {
+  gods: string[];
+  prayers: PrayerDef[];
+}
+
 export interface SpellsData {
   /** rule = regula tradycji z podrecznika (np. Ognia: +1 poziom Podpalenia). */
   lores: Record<string, { label: string; wind: string | null; rule?: string }>;
@@ -983,6 +1005,8 @@ export interface EncounterUnit {
   race?: string;
   /** Obecna profesja (jedna losowana z listy), np. ["Doker"]. */
   professions?: string[];
+  /** Najnizszy poziom profesji (Nekromanta zna Nekromancje dopiero od 2.). */
+  careerLevel?: number;
   /** Stworzenie rozumne bez profesji (jak bestia). */
   noArchetype?: boolean;
   /** Dodatkowe Cechy Stworzen, np. ["Rzucanie Czarów (Nekromancji)"]. */
@@ -1170,6 +1194,8 @@ export interface Npc {
   magicItems?: NpcMagicItem[];
   /** Zaklecia (nazwy z spells.json). */
   spells: string[];
+  /** Modlitwy (nazwy z prayers.json); brak w starych zapisach - wtedy z talentow i cech. */
+  prayers?: string[];
   mutations: NpcMutation[];
   /** Osobowosc i wyglad (personality.json); brak u bestii. */
   persona?: NpcPersona;

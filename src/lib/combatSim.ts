@@ -109,6 +109,8 @@ export interface Fighter {
   fearless?: boolean;
   /** Pocisk magiczny: test Rzucania, PZ, Obrazenia. */
   spell?: { cast: number; channel: number; cn: number; damage: number };
+  /** Cud zadajacy Obrazenia w obszarze: Test Modlitwy, 1k10 (+ PS). */
+  miracle?: { pray: number; sl?: boolean; ignoreTb?: boolean; poison?: boolean };
   /** Szansa (0-1), ze atak w danej Turze jest ognisty (pochodnia, olej, czar). */
   fire?: number;
   /** Osaczony albo broni mlodych: Zwierzecy nie ucieka, tylko wpada w Szal Bojowy. */
@@ -204,6 +206,13 @@ function missile(view: NpcView): Fighter["spell"] {
   const best = spells[0];
   if (!best) return undefined;
   return { cast: view.casting.cast.value, channel: view.casting.channel.value, cn: Math.max(0, best.s.cn + view.casting.cnMod), damage: best.dmg };
+}
+
+/** Cud z Obrazeniami; kaplan siega po niego, gdy modli sie nie gorzej (do 20), niz walczy. */
+function miracleOf(view: NpcView, meleeSkill: number): Fighter["miracle"] {
+  const pray = view.skills.find((s) => s.name === "Modlitwa")?.total;
+  const attack = view.prayers.find((p) => p.attack)?.attack;
+  return attack && pray && pray + 20 >= meleeSkill ? { pray, ...attack } : undefined;
 }
 
 /** Darmowe ataki z Cech Stworzen: Ugryzienie, Atak Ogonem i Jezykiem (1 Przewaga), Macki, Staje Deba, Rogi. */
@@ -335,7 +344,8 @@ export function npcFighter(npc: Npc, view: NpcView = computeNpc(npc)): Fighter {
     // Tylko z profilu ksiazki - wylosowana opcjonalna cecha Roj nie zmienia profilu, wiec nie robi z BN roju.
     swarm: has(view.creatureTraits, /^Rój( \(wliczony\))?$/) ? Math.max(1, size - AVERAGE + 1) : 0,
     fearless: has(traits, /^Niewrażliwość na Psychologię/) || has(view.creatureTraits, /^Rój( \(wliczony\))?$/),
-    spell: missile(view)
+    spell: missile(view),
+    miracle: miracleOf(view, melee?.skill ?? 0)
   };
 }
 
@@ -720,6 +730,21 @@ function castMissile(a: State, d: State, rng: Rng, bonus: number): boolean {
   return true;
 }
 
+/** Cud w obszarze: cel i kazdy inny wrog obok z szansa 50%; Pancerz nie chroni, BWt - zaleznie od Cudu. */
+function castMiracle(a: State, d: State, foes: State[], rng: Rng, bonus: number): boolean {
+  const m = a.f.miracle;
+  if (!m) return false;
+  const t = test(m.pray + bonus - penalty(a, d), rng);
+  if (!t.ok) return true;
+  a.side.pool++;
+  for (const x of foes) {
+    if (x !== d && randInt(1, 2, rng) === 1) continue;
+    const hit: Hit = { damage: randInt(1, 10, rng), magical: true, ranged: true, ignoreAp: true, ignoreTb: m.ignoreTb, sl: m.sl ? t.sl : 0, roll: t.roll };
+    apply(a, x, wounds(a, x, hit, rng), rng, { venom: m.poison });
+  }
+  return true;
+}
+
 /** Zioniecie / Wymiot: jeden Test Umiejetnosci Strzeleckich przeciw Unikowi kazdego celu; foes[0] - glowny cel. */
 function breathe(a: State, foes: State[], rng: Rng): void {
   const b = a.f.breath!;
@@ -981,7 +1006,7 @@ export function fight(sideA: Fighter[], sideB: Fighter[], rng: Rng, maxRounds = 
         }
         const target = chooseTarget(s, foes, rng)!;
         if (shooting) shoot(s, target, rng, bonus);
-        else if (!castMissile(s, target, rng, bonus)) melee(s, target, rng, bonus, gain, undefined, fireOn(target));
+        else if (!castMiracle(s, target, targets, rng, bonus) && !castMissile(s, target, rng, bonus)) melee(s, target, rng, bonus, gain, undefined, fireOn(target));
       };
       // Dystans: Ruch przed Akcja. Strzelec strzela, a zwiazany walka odchodzi za 2 Przewagi (Ucieczka
       // przed zagrozeniem, PB 134); pozostali ida do celu: Ruch (2 x Sz) i atak, Szarza do Biegu (4 x Sz, +10),

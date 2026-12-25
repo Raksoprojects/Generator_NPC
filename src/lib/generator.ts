@@ -24,6 +24,7 @@ import { arrangeRolls } from "./charRolls";
 import { equipNpc } from "./equipment";
 import * as gd from "./gameData";
 import { addCasterSkills, pickSpells, resolveTraitChoice, rollExtraLores } from "./magic";
+import { pickPrayers } from "./prayers";
 import { rollChaosGifts, rollNpcMutations } from "./mutations";
 import {
   archetypeForCareer,
@@ -1303,12 +1304,13 @@ function applyTurning(npc: Npc, rng: Rng, deterministic: boolean): void {
 
 /**
  * Po cechach i skarbach: Splatanie i Jezyk (Magiczny) stworzen czarujacych z cechy,
- * pancerz Strigoi (tylko magiczny od heroicznego), na koniec zaklecia.
+ * pancerz Strigoi (tylko magiczny od heroicznego), na koniec zaklecia i modlitwy.
  */
 function finish(npc: Npc, rng: Rng, deterministic: boolean): void {
   addCasterSkills(npc, rng, deterministic);
   stripVampireArmour(npc);
   npc.spells = pickSpells(npc, rng, deterministic);
+  npc.prayers = pickPrayers(npc, deterministic ? undefined : rng);
 }
 
 /** Sekcja "cechyStworzen": cechy opcjonalne (15/5/1%), cechy poziomu bestii, mutacje. */

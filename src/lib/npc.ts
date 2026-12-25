@@ -15,8 +15,9 @@ import { describeMagicItem, magicEffects, materialApBonus, materialOf } from "./
 import { mutationEffects, mutationEffectText, mutationLabel, mutationRow } from "./mutations";
 import { findBloodline } from "./vampires";
 import { personaLines } from "./persona";
+import { prayersOf } from "./prayers";
 import { ATTRIBUTES, characteristicBonus, computeWounds, type Attribute } from "./rules";
-import type { Npc, NpcMutation, Sex, SpellDef } from "./types";
+import type { Npc, NpcMutation, PrayerDef, Sex, SpellDef } from "./types";
 
 export interface CharView {
   code: Attribute;
@@ -115,6 +116,8 @@ export interface NpcView {
   spells: SpellDef[];
   /** Najdrozsze zaklecia spoza Magii Prostej - pokazywane na gorze, przy czarowaniu. */
   keySpells: SpellDef[];
+  /** Cuda i Blogoslawienstwa. */
+  prayers: PrayerDef[];
   mutations: { label: string; effect: string; kind: NpcMutation["kind"] }[];
   /** Cechy ksiazkowe stworzenia (bez zmian w statystykach). */
   creatureTraits: string[];
@@ -559,6 +562,7 @@ export function computeNpc(input: Npc): NpcView {
     magicItems,
     spells,
     keySpells,
+    prayers: prayersOf(npc),
     mutations,
     creatureTraits: rankChampion(bookTraits.map((t) => gd.resolvedBookTrait(npc.specChoices, t))),
     rolledTraits: rankChampion(npc.traits),
@@ -670,6 +674,10 @@ export function npcToText(input: Npc, view: NpcView = computeNpc(input)): string
   const otherSpells = view.spells.filter((s) => !view.keySpells.includes(s));
   if (view.keySpells.length) lines.push("Najważniejsze zaklęcia: " + spellText(view.keySpells));
   if (otherSpells.length) lines.push((view.keySpells.length ? "Pozostałe zaklęcia: " : "Zaklęcia: ") + spellText(otherSpells));
+  for (const [kind, label] of [["cud", "Cuda"], ["błogosławieństwo", "Błogosławieństwa"]] as const) {
+    const list = view.prayers.filter((p) => p.kind === kind).map((p) => (kind === "cud" ? p.name : p.name.replace(/^Błogosławieństwo /, "")));
+    if (list.length) lines.push(`${label}: ${list.join(", ")}`);
+  }
   const traits = [...view.creatureTraits, ...npc.traits, ...view.heroTraits];
   if (traits.length) lines.push("Cechy Stworzeń: " + traits.join(", "));
   if (view.abilities.length) lines.push("Zdolności: " + view.abilities.map((a) => `${a.name} — ${a.description}`).join(" "));

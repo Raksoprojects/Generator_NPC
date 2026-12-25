@@ -65,6 +65,14 @@
   /** Opis zaklecia z dolnej listy pokazujemy pod nia, nie w srodku karty. */
   let bottomInfo = $derived(!!openInfo?.startsWith("s|") && otherSpells.some((s) => `s|${s.name}` === openInfo));
 
+  /** Opis modlitwy - tez pod swoja lista. */
+  let prayerInfo = $derived(!!openInfo?.startsWith("b|"));
+  let prayerSkill = $derived(view.skills.find((s) => s.name === "Modlitwa")?.total);
+  const PRAYER_GROUPS = [
+    ["cud", "Cuda"],
+    ["błogosławieństwo", "Błogosławieństwa"]
+  ] as const;
+
   function spellCn(s: SpellDef): string {
     const cn = effectiveCn(s, view.casting);
     return cn !== s.cn ? `${cn} (z ${s.cn})` : `${cn}`;
@@ -241,6 +249,7 @@
   let newWeapon = $state("");
   let newArmour = $state("");
   let newSpell = $state("");
+  let newPrayer = $state("");
   let newMutation = $state("");
 
   const weaponNames = allWeaponNames();
@@ -248,6 +257,9 @@
   const spellNames = gd.getSpellsData().spells.map((s) => s.name);
   /** Tradycja zaklecia - do wyszukiwania po grupie. */
   const spellGroups = Object.fromEntries(gd.getSpellsData().spells.map((s) => [s.name, s.lore]));
+  const prayerNames = gd.getPrayers().prayers.map((p) => p.name);
+  /** Bogowie modlitwy - do wyszukiwania po bogu. */
+  const prayerGroups = Object.fromEntries(gd.getPrayers().prayers.map((p) => [p.name, p.gods.join(", ")]));
   const KIND_LABEL = { physical: "Fizyczne", mental: "Psychiczne" } as const;
   const SEVERITY_LABEL = { trivial: "błahe", minor: "pomniejsze", major: "poważne" } as const;
   const mutationGroups = (["physical", "mental"] as const).flatMap((kind) =>
@@ -282,6 +294,18 @@
     if (!name || npc.talents.some((t) => t.name === name)) return;
     npc.talents.push({ name, level: 1 });
     newTalent = "";
+  }
+
+  /** Zmiana recznie: od teraz liczy sie lista zapisana przy BN. */
+  function setPrayers(names: string[]) {
+    npc.prayers = [...new Set(names)];
+  }
+
+  function addPrayer() {
+    const name = newPrayer.trim();
+    if (!gd.getPrayer(name)) return;
+    setPrayers([...view.prayers.map((p) => p.name), name]);
+    newPrayer = "";
   }
 
   function addTo(list: "weapons" | "armour" | "spells", value: string, reset: () => void) {
@@ -507,6 +531,13 @@
     if (kind === "s") {
       const s = gd.getSpell(name);
       return s ? { meta: spellMeta(s), text: s.description, source: where(s.source, s.page) } : { text: "" };
+    }
+    if (kind === "b") {
+      const p = gd.getPrayer(name);
+      if (!p) return { text: "" };
+      const meta: [string, string][] = [["Zasięg", p.range], ["Cel", p.target], ["Czas trwania", p.duration], ["Bóg", p.gods.join(", ")]];
+      if (p.aspect) meta.push(["Aspekt", p.aspect]);
+      return { meta, text: p.description, source: where(p.source, p.page) };
     }
     return { text: "" };
   }
@@ -810,7 +841,7 @@
       </section>
     {/if}
 
-    {#if openInfo && !bottomInfo}
+    {#if openInfo && !bottomInfo && !prayerInfo}
       {@render infoPanel(openInfo)}
     {/if}
 
@@ -834,6 +865,26 @@
         {/if}
       </section>
       {#if openInfo && bottomInfo}
+        {@render infoPanel(openInfo)}
+      {/if}
+    {/if}
+
+    {#if view.prayers.length}
+      <section class="block">
+        <h4>Modlitwy{prayerSkill ? ` — Test ${prayerSkill}` : ""}</h4>
+        {#each PRAYER_GROUPS as [kind, label] (kind)}
+          {@const list = view.prayers.filter((p) => p.kind === kind)}
+          {#if list.length}
+            <p class="list">
+              <span class="text-dim">{label}:</span>
+              {#each list as p (p.name)}
+                <button class="item tap" onclick={() => toggleInfo(`b|${p.name}`)}>{kind === "cud" ? p.name : p.name.replace(/^Błogosławieństwo /, "")}</button>
+              {/each}
+            </p>
+          {/if}
+        {/each}
+      </section>
+      {#if openInfo && prayerInfo}
         {@render infoPanel(openInfo)}
       {/if}
     {/if}
@@ -1154,6 +1205,22 @@
       <div class="edit-row">
         <Autocomplete bind:value={newSpell} options={spellNames} groups={spellGroups} max={12} placeholder="Dodaj zaklęcie (nazwa albo tradycja)…" />
         <button class="btn-sm" onclick={() => addTo("spells", newSpell, () => (newSpell = ""))}>Dodaj</button>
+      </div>
+    </section>
+
+    <section class="block">
+      <h4>Modlitwy</h4>
+      <div class="edit-list">
+        {#each view.prayers as p (p.name)}
+          <div class="edit-row">
+            <span class="grow">{p.name} <span class="text-dim">{p.kind === "cud" ? "Cud" : "Błogosławieństwo"}</span></span>
+            <button class="btn-sm ghost" aria-label="Usuń modlitwę" onclick={() => setPrayers(view.prayers.map((x) => x.name).filter((n) => n !== p.name))}>✕</button>
+          </div>
+        {/each}
+      </div>
+      <div class="edit-row">
+        <Autocomplete bind:value={newPrayer} options={prayerNames} groups={prayerGroups} max={12} placeholder="Dodaj modlitwę (nazwa albo bóg)…" />
+        <button class="btn-sm" onclick={addPrayer}>Dodaj</button>
       </div>
     </section>
 
