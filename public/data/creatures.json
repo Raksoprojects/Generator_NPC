@@ -289,10 +289,6 @@
     {
      "name": "Nie Do Końca Obecny",
      "description": "Szaman postrzega świat przez toksyczną mgłę wywołaną ukąszeniami pająków i halucynogenami. Zaatakowany nie ma problemu z koncentracją; w innych sytuacjach musi zdać Łatwy (+40) Test Siły Woli na początku Rundy albo traci swój Ruch i Akcję w tej Turze."
-    },
-    {
-     "name": "Błogosławieństwa Pajęczego Boga",
-     "description": "Bitwy, Dzikości, Łowów, Odwagi, Szczęścia, Wdzięku"
     }
    ],
    "trappings": [],
@@ -3640,6 +3636,242 @@
    "group": "Skaveny",
    "family": "Skaven",
    "minTier": "doswiadczony"
+  },
+  {
+   "name": "Czciciel Zarazy klanu Pestilens",
+   "source": "Bestiariusz Starego Świata (konwersja z 2 ed.)",
+   "page": 100,
+   "stats": {
+    "Sz": 5,
+    "WW": 34,
+    "US": 25,
+    "S": 30,
+    "Wt": 41,
+    "I": 30,
+    "Zw": 40,
+    "Zr": 35,
+    "Int": 25,
+    "SW": 29,
+    "Ogd": 20,
+    "Żyw": 13
+   },
+   "skills": [],
+   "talents": [
+    "Nieustraszony",
+    "Odporny na (Choroby)",
+    "Szczur Tunelowy"
+   ],
+   "traits": [
+    "Broń +7",
+    "Szał Bojowy",
+    "Widzenie w Ciemności"
+   ],
+   "optional": [],
+   "abilities": [],
+   "trappings": [
+    "2 bronie jednoręczne",
+    "bandaże przesiąknięte ropą"
+   ],
+   "group": "Skaveny",
+   "family": "Skaven",
+   "minTier": "sredni"
+  },
+  {
+   "name": "Mnich Zarazy",
+   "source": "Under Empire (nieoficjalny)",
+   "page": 34,
+   "stats": {
+    "Sz": 5,
+    "WW": 40,
+    "US": 30,
+    "S": 40,
+    "Wt": 50,
+    "I": 40,
+    "Zw": 35,
+    "Zr": 30,
+    "Int": 30,
+    "SW": 40,
+    "Ogd": 20,
+    "Żyw": 23
+   },
+   "skills": [
+    {
+     "name": "Atletyka",
+     "value": 45
+    },
+    {
+     "name": "Broń Biała (Korbacz)",
+     "value": 55
+    },
+    {
+     "name": "Broń Biała (Podstawowa)",
+     "value": 55
+    },
+    {
+     "name": "Intuicja",
+     "value": 50
+    },
+    {
+     "name": "Odporność",
+     "value": 60
+    },
+    {
+     "name": "Opanowanie",
+     "value": 50
+    },
+    {
+     "name": "Unik",
+     "value": 45
+    },
+    {
+     "name": "Zastraszanie",
+     "value": 50
+    }
+   ],
+   "talents": [
+    "Berserkerska Szarża",
+    "Biczownik",
+    "Czytanie/Pisanie",
+    "Dwie Bronie",
+    "Nieustępliwy",
+    "Nieustraszony (Heretycy)"
+   ],
+   "traits": [
+    "Atak Ogonem +4",
+    "Broń +9",
+    "Dekoncentrujący",
+    "Nosiciel Zarazy (Szczurza Gorączka)",
+    "Pancerz (1)",
+    "Szał Bojowy",
+    "Twardziel",
+    "Ugryzienie +6",
+    "Widzenie w Ciemności",
+    "Zakażony"
+   ],
+   "optional": [
+    "Czempion",
+    "Mutacja",
+    "Nie Czuje Bólu",
+    "Nie do Zdarcia",
+    "Płochliwy",
+    "Skryty",
+    "Tropiciel"
+   ],
+   "abilities": [],
+   "trappings": [
+    "brudne szaty",
+    "bandaże",
+    "księga (choroby)"
+   ],
+   "group": "Skaveny",
+   "family": "Skaven",
+   "minTier": "doswiadczony"
+  },
+  {
+   "name": "Kapłan Zarazy",
+   "source": "Grimuar (nieoficjalny)",
+   "page": 41,
+   "stats": {
+    "Sz": 5,
+    "WW": 50,
+    "US": 40,
+    "S": 45,
+    "Wt": 50,
+    "I": 60,
+    "Zw": 55,
+    "Zr": 40,
+    "Int": 40,
+    "SW": 45,
+    "Ogd": 35,
+    "Żyw": 18
+   },
+   "skills": [
+    {
+     "name": "Język (Magiczny)",
+     "value": 55
+    },
+    {
+     "name": "Splatanie Magii (Dhar)",
+     "value": 55
+    }
+   ],
+   "talents": [
+    "Percepcja Magiczna"
+   ],
+   "traits": [
+    "Broń +8",
+    "Choroba (Szczurza Gorączka)",
+    "Rzucanie Czarów (Spaczenie)",
+    "Spaczenie (Drobne)",
+    "Widzenie w Ciemności",
+    "Zaraza"
+   ],
+   "optional": [],
+   "abilities": [
+    {
+     "name": "Piskoczar (1)",
+     "description": "Przed Testem Splatania Magii lub Języka (Magicznego) może wezwać Rogatego Szczura: udany Test dostaje +1 PS. Rzuca wtedy dodatkową 1k10 bez premii, która liczy się przy sprawdzaniu Manifestacji."
+    }
+   ],
+   "trappings": [
+    "szaty",
+    "broń ręczna",
+    "kostur",
+    "1k10 żetonów kamienia spaczenia"
+   ],
+   "group": "Skaveny",
+   "family": "Skaven",
+   "minTier": "weteran"
+  },
+  {
+   "name": "Szczur zarazy",
+   "source": "Dzieci Rogatego Szczura (konwersja z 2 ed.)",
+   "page": 128,
+   "stats": {
+    "Sz": 6,
+    "WW": 28,
+    "US": null,
+    "S": 36,
+    "Wt": 30,
+    "I": 38,
+    "Zw": 48,
+    "Zr": 43,
+    "Int": 18,
+    "SW": 21,
+    "Ogd": 12,
+    "Żyw": 8
+   },
+   "skills": [
+    {
+     "name": "Percepcja",
+     "value": 43
+    },
+    {
+     "name": "Pływanie",
+     "value": 41
+    },
+    {
+     "name": "Skradanie",
+     "value": 53
+    }
+   ],
+   "talents": [],
+   "traits": [
+    "Broń +7",
+    "Choroba (Zgnilizna Nurgla)",
+    "Rozmiar (Mały)",
+    "Widzenie w Ciemności"
+   ],
+   "optional": [],
+   "abilities": [
+    {
+     "name": "Nosiciel",
+     "description": "Po ugryzieniu, które zabrało Żywotność, ofiara zdaje Problematyczny (−10) Test Odporności albo zapada na chorobę."
+    }
+   ],
+   "trappings": [],
+   "group": "Skaveny",
+   "family": "Gryzoń"
   },
   {
    "name": "Pies",
