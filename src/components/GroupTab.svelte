@@ -36,6 +36,7 @@
     if (!p) return;
     rows = structuredClone(p.rows);
     groupName = presetName;
+    untouched = rowsKey();
   }
 
   /** Stworzenia wg grup i podgrup ("Chaos › Zwierzoludzie"), w kolejnosci drzewa grup. */
@@ -164,7 +165,7 @@
   /** Wszystko, co zmienia sile BN w walce; imie, etykieta i notatki nie uniewazniaja prognozy. */
   function strengthOf(list: Npc[]): string {
     return JSON.stringify(
-      list.map((n) => [n.id, n.tier, n.careerPath, n.rolls, n.charAdvances, n.skills, n.talents, n.traits, n.heroProfiles, n.weapons, n.armour, n.craft, n.magicItems, n.spells, n.mutations])
+      list.map((n) => [n.id, n.tier, n.careerPath, n.rolls, n.charAdvances, n.skills, n.talents, n.traits, n.heroProfiles, n.weapons, n.armour, n.craft, n.magicItems, n.spells, n.prayers, n.mutations])
     );
   }
   let stale = $derived(!!drawn && strengthOf(members) !== drawn.strength);
@@ -173,9 +174,30 @@
   const needsDetails = (r: GroupRow) =>
     !!(r.path?.some((s) => s.profession) || r.sex || r.xp != null || r.bloodline || r.heroProfile || r.traits?.length || r.randomTraits === false);
 
+  type OwnGroup = { groupName: string; rows: GroupRow[]; members: Npc[]; savedId?: string };
+  /** Wiersze bez pustych pol, ktore dopisuja kontrolki formularza. */
+  const keyOf = (list: GroupRow[]) => JSON.stringify(list.map((r) => Object.entries(r).filter(([k, v]) => v != null && v !== "" && (v !== false || k === "randomTraits")).sort(([x], [y]) => x.localeCompare(y))));
+  const rowsKey = () => keyOf(rows);
+  /** Wiersze z gotowej grupy albo spotkania, bez recznych zmian. */
+  let untouched = keyOf(presets[presetNames[0]]?.rows ?? []);
+  /** Wlasna grupa sprzed losowania spotkania - do przywrocenia. */
+  let own = $state.raw<OwnGroup | null>(null);
+
+  function restoreOwn() {
+    if (!own) return;
+    ({ groupName, rows, members, savedId } = own);
+    collapsed = Object.fromEntries(members.map((m) => [m.id, true]));
+    untouched = "";
+    drawn = null;
+    own = null;
+  }
+
   function acceptEncounter(encounter: Encounter, spec: EncounterSpec) {
+    // Reczne wiersze, wygenerowana grupa albo poprawione spotkanie nie przepadaja bez sladu.
+    if (rowsKey() !== untouched || (members.length && (!drawn || stale))) own = $state.snapshot({ groupName, rows, members, savedId }) as OwnGroup;
     groupName = encounter.theme;
     rows = structuredClone(encounter.rows);
+    untouched = rowsKey();
     members = encounter.members.map((m) => normalizeNpc({ ...m, group: encounter.theme }));
     collapsed = Object.fromEntries(members.map((m) => [m.id, true]));
     savedId = undefined;
@@ -288,6 +310,14 @@
       </div>
       <span class="text-dim hint">{quick ? "Podaj drużynę i trudność — program dobierze tematyczną grupę." : "Sam ustalasz, kto i na jakim poziomie; tu też dostroisz wylosowane spotkanie."}</span>
     </div>
+
+    {#if own}
+      <div class="preset-row own">
+        <span>Spotkanie zastąpiło Twój skład „{own.groupName || "Grupa"}”.</span>
+        <button class="btn-sm" onclick={restoreOwn}>↩ Przywróć mój skład</button>
+        <button class="btn-sm ghost" aria-label="Odrzuć poprzedni skład" onclick={() => (own = null)}>✕</button>
+      </div>
+    {/if}
 
     <div class="mode" hidden={!quick}>
       <EncounterPanel onresult={acceptEncounter} />
