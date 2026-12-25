@@ -156,7 +156,7 @@
         "count": 4,
         "archetype": "",
         "creature": "Ork",
-        "tier": "slaby"
+        "tier": "obyty"
       },
       {
         "count": 3,
@@ -168,7 +168,7 @@
         "count": 1,
         "archetype": "Wojownik",
         "creature": "Ork",
-        "tier": "zaawansowany",
+        "tier": "weteran",
         "commander": true,
         "label": "Herszt"
       }
@@ -205,13 +205,13 @@
         "count": 3,
         "archetype": "",
         "creature": "Gor",
-        "tier": "sredni"
+        "tier": "zaawansowany"
       },
       {
         "count": 1,
         "archetype": "",
         "creature": "Szaman rykowców",
-        "tier": "zaawansowany",
+        "tier": "doswiadczony",
         "label": "Szaman"
       }
     ]
@@ -235,7 +235,7 @@
         "count": 1,
         "archetype": "",
         "creature": "Widmo z kurhanu",
-        "tier": "zaawansowany",
+        "tier": "doswiadczony",
         "label": "Pan kurhanu"
       }
     ]
@@ -253,7 +253,7 @@
         "count": 1,
         "archetype": "Wojownik",
         "creature": "Szturmoszczur",
-        "tier": "sredni",
+        "tier": "doswiadczony",
         "commander": true,
         "label": "Kieł"
       }
@@ -266,26 +266,26 @@
         "count": 4,
         "archetype": "",
         "creature": "Maruder Chaosu",
-        "tier": "sredni"
+        "tier": "weteran"
       },
       {
         "count": 1,
         "archetype": "",
         "creature": "Maruder Berserker",
-        "tier": "sredni"
+        "tier": "wybitny"
       },
       {
         "count": 1,
         "archetype": "",
         "creature": "Czempion Maruderów",
-        "tier": "zaawansowany",
+        "tier": "heroiczny",
         "commander": true
       },
       {
         "count": 1,
         "archetype": "",
         "creature": "Wojownik Chaosu z Pustkowi",
-        "tier": "zaawansowany"
+        "tier": "mistrz"
       }
     ]
   }
