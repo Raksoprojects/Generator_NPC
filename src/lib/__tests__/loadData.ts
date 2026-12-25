@@ -25,6 +25,7 @@ export function loadTestGameData(): void {
     specializations: readJson("specializations.json"),
     names: readJson("names.json"),
     groupPresets: readJson("group_presets.json"),
+    encounters: readJson("encounter_themes.json"),
     spells: readJson("spells.json"),
     weapons: readJson("weapons.json"),
     creatures: readJson("creatures.json"),

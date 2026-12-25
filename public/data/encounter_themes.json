@@ -1,0 +1,2718 @@
+{
+ "places": ["Trakt", "Las", "Wieś", "Miasto", "Port i rzeka", "Kanały", "Góry", "Bagna", "Ruiny", "Cmentarz", "Podziemia", "Obóz wojskowy", "Dwór", "Morze i wybrzeże", "Pustkowia"],
+ "categories": ["Ludzie", "Inne rasy", "Zielonoskórzy", "Skaveny", "Nieumarli", "Wampiry", "Chaos", "Zwierzęta", "Potwory"],
+ "themes": [
+  {
+   "name": "Rozbójnicy",
+   "category": "Ludzie",
+   "places": ["Trakt", "Las", "Góry", "Ruiny"],
+   "description": "Banda czyhająca na podróżnych.",
+   "weight": 2,
+   "variants": [
+    {
+     "name": "Zbóje",
+     "leader": 0.5,
+     "size": [2, 14],
+     "units": [
+      { "role": "trzon", "archetype": "Oprych", "race": "Człowiek", "professions": ["Banita"], "tiers": [0, 5] },
+      { "role": "lider", "archetype": "Oprych", "race": "Człowiek", "professions": ["Banita"], "label": "Herszt" }
+     ]
+    },
+    {
+     "name": "Banda z łucznikami",
+     "weight": 2,
+     "leader": 0.7,
+     "size": [3, 14],
+     "units": [
+      { "role": "trzon", "archetype": "Oprych", "race": "Człowiek", "professions": ["Banita", "Oprych"], "tiers": [0, 5] },
+      { "role": "strzelec", "archetype": "Strzelec", "race": "Człowiek", "professions": ["Banita", "Łuczniczka"], "tiers": [0, 5], "must": true },
+      { "role": "wsparcie", "archetype": "Zwiadowca", "race": "Człowiek", "professions": ["Banita"], "max": 2, "tiers": [0, 4] },
+      { "role": "lider", "archetype": "Oprych", "race": "Człowiek", "professions": ["Banita"], "label": "Herszt" }
+     ]
+    },
+    {
+     "name": "Zasadzka strzelców",
+     "leader": 0.5,
+     "size": [2, 10],
+     "units": [
+      { "role": "trzon", "archetype": "Strzelec", "race": "Człowiek", "professions": ["Banita"], "tiers": [0, 5] },
+      { "role": "wsparcie", "archetype": "Oprych", "race": "Człowiek", "professions": ["Banita"], "tiers": [0, 4] },
+      { "role": "lider", "archetype": "Strzelec", "race": "Człowiek", "professions": ["Banita"], "label": "Herszt" }
+     ]
+    },
+    {
+     "name": "Banda z ogrem",
+     "weight": 0.5,
+     "leader": 0.6,
+     "size": [3, 12],
+     "units": [
+      { "role": "trzon", "archetype": "Oprych", "race": "Człowiek", "professions": ["Banita", "Oprych"], "tiers": [0, 5] },
+      { "role": "wsparcie", "creature": "Ogr", "archetype": "Oprych", "professions": ["Banita"], "max": 1, "tiers": [-2, 3], "must": true },
+      { "role": "strzelec", "archetype": "Strzelec", "race": "Człowiek", "professions": ["Banita"], "tiers": [0, 4] },
+      { "role": "lider", "archetype": "Oprych", "race": "Człowiek", "professions": ["Banita"], "label": "Herszt" }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Zbiry",
+   "category": "Ludzie",
+   "places": ["Miasto", "Port i rzeka", "Kanały"],
+   "description": "Uliczni oprychy, ściągacze długów i łamacze kości.",
+   "weight": 2,
+   "variants": [
+    {
+     "name": "Oprychy z zaułka",
+     "weight": 2,
+     "leader": 0.4,
+     "size": [2, 12],
+     "units": [
+      { "role": "trzon", "archetype": "Oprych", "race": "Człowiek", "professions": ["Oprych"], "tiers": [0, 5] },
+      { "role": "lider", "archetype": "Oprych", "race": "Człowiek", "professions": ["Oprych"], "label": "Szef zbirów" }
+     ]
+    },
+    {
+     "name": "Ludzie rekietiera",
+     "leader": 1,
+     "size": [3, 12],
+     "units": [
+      { "role": "trzon", "archetype": "Oprych", "race": "Człowiek", "professions": ["Oprych", "Rekietierka"], "tiers": [0, 5] },
+      { "role": "wsparcie", "archetype": "Wojownik", "race": "Człowiek", "professions": ["Gladiator"], "max": 2, "tiers": [0, 5] },
+      { "role": "lider", "archetype": "Oprych", "race": "Człowiek", "professions": ["Rekietierka"], "label": "Rekietier" }
+     ]
+    },
+    {
+     "name": "Zbiry z ogrem",
+     "weight": 0.5,
+     "leader": 0.5,
+     "size": [3, 10],
+     "units": [
+      { "role": "trzon", "archetype": "Oprych", "race": "Człowiek", "professions": ["Oprych"], "tiers": [0, 5] },
+      { "role": "wsparcie", "creature": "Ogr", "archetype": "Oprych", "professions": ["Oprych"], "max": 1, "tiers": [-2, 3], "must": true },
+      { "role": "lider", "archetype": "Oprych", "race": "Człowiek", "professions": ["Rekietierka"], "label": "Rekietier" }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Bijatyka w karczmie",
+   "category": "Ludzie",
+   "places": ["Miasto", "Wieś", "Trakt", "Port i rzeka"],
+   "description": "Podpici goście szukający zaczepki.",
+   "variants": [
+    {
+     "name": "Miejscowi pijacy",
+     "weight": 2,
+     "leader": 0.3,
+     "size": [2, 10],
+     "units": [
+      { "role": "trzon", "archetype": "Chłop", "race": "Człowiek", "professions": ["Chłopka", "Rzemieślniczka"] },
+      { "role": "wsparcie", "archetype": "Oprych", "race": "Człowiek", "professions": ["Oprych"], "max": 2, "tiers": [0, 4] },
+      { "role": "lider", "archetype": "Oprych", "race": "Człowiek", "professions": ["Oprych"], "tiers": [1, 4], "label": "Zabijaka" }
+     ]
+    },
+    {
+     "name": "Flisacy i dokerzy",
+     "leader": 0.3,
+     "size": [2, 10],
+     "units": [
+      { "role": "trzon", "archetype": "Wodniak", "race": "Człowiek", "professions": ["Flisak", "Doker"], "tiers": [0, 4] },
+      { "role": "wsparcie", "archetype": "Chłop", "race": "Człowiek", "professions": ["Doker"], "tiers": [0, 4], "must": true },
+      { "role": "lider", "archetype": "Wodniak", "race": "Człowiek", "professions": ["Flisak"], "tiers": [1, 5], "label": "Osiłek" }
+     ]
+    },
+    {
+     "name": "Żołnierze na przepustce",
+     "leader": 0.3,
+     "size": [2, 8],
+     "units": [
+      { "role": "trzon", "archetype": "Wojownik", "race": "Człowiek", "professions": ["Żołnierz"], "tiers": [0, 5] },
+      { "role": "lider", "archetype": "Wojownik", "race": "Człowiek", "professions": ["Żołnierz"], "tiers": [1, 5], "label": "Sierżant" }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Dokerzy",
+   "category": "Ludzie",
+   "places": ["Port i rzeka", "Miasto"],
+   "description": "Robotnicy portowi, którym lepiej nie wchodzić w drogę.",
+   "variants": [
+    {
+     "name": "Brygada dokerów",
+     "weight": 2,
+     "leader": 0.5,
+     "size": [2, 14],
+     "units": [
+      { "role": "trzon", "archetype": "Chłop", "race": "Człowiek", "professions": ["Doker"], "tiers": [0, 5] },
+      { "role": "lider", "archetype": "Chłop", "race": "Człowiek", "professions": ["Doker"], "label": "Brygadzista" }
+     ]
+    },
+    {
+     "name": "Dokerzy i flisacy",
+     "leader": 0.5,
+     "size": [3, 14],
+     "units": [
+      { "role": "trzon", "archetype": "Chłop", "race": "Człowiek", "professions": ["Doker"], "tiers": [0, 5] },
+      { "role": "wsparcie", "archetype": "Wodniak", "race": "Człowiek", "professions": ["Flisak", "Przewoźnik"], "tiers": [0, 5], "must": true },
+      { "role": "wsparcie", "archetype": "Chłop", "race": "Krasnolud", "professions": ["Doker"], "weight": 0.4, "max": 2, "tiers": [0, 5] },
+      { "role": "lider", "archetype": "Wodniak", "race": "Człowiek", "professions": ["Doker"], "label": "Brygadzista" }
+     ]
+    },
+    {
+     "name": "Portowa szajka",
+     "leader": 0.7,
+     "size": [3, 14],
+     "units": [
+      { "role": "trzon", "archetype": "Chłop", "race": "Człowiek", "professions": ["Doker"], "tiers": [0, 4] },
+      { "role": "wsparcie", "archetype": "Oprych", "race": "Człowiek", "professions": ["Oprych"], "tiers": [0, 5] },
+      { "role": "wsparcie", "archetype": "Złodziej", "race": "Człowiek", "professions": ["Przemytniczka"], "max": 2, "tiers": [0, 4] },
+      { "role": "lider", "archetype": "Oprych", "race": "Człowiek", "professions": ["Rekietierka"], "label": "Szef doków" }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Wzburzeni wieśniacy",
+   "category": "Ludzie",
+   "places": ["Wieś", "Las", "Bagna"],
+   "description": "Chłopi z widłami i cepami, nieufni wobec obcych.",
+   "variants": [
+    {
+     "name": "Chłopi z widłami",
+     "weight": 2,
+     "leader": 0.4,
+     "size": [3, 16],
+     "units": [
+      { "role": "trzon", "archetype": "Chłop", "race": "Człowiek", "professions": ["Chłopka"], "tiers": [0, 4] },
+      { "role": "lider", "archetype": "Chłop", "race": "Człowiek", "professions": ["Chłopka"], "tiers": [1, 5], "label": "Sołtys" }
+     ]
+    },
+    {
+     "name": "Straż wiejska",
+     "leader": 0.5,
+     "size": [3, 16],
+     "units": [
+      { "role": "trzon", "archetype": "Chłop", "race": "Człowiek", "professions": ["Chłopka"], "tiers": [0, 4] },
+      { "role": "strzelec", "archetype": "Strzelec", "race": "Człowiek", "professions": ["Łowczyni"], "max": 3, "tiers": [0, 4] },
+      { "role": "wsparcie", "archetype": "Strażnik", "race": "Człowiek", "professions": ["Strażnik"], "max": 2, "tiers": [0, 4] },
+      { "role": "bestia", "creature": "Pies", "max": 3 },
+      { "role": "lider", "archetype": "Strażnik", "race": "Człowiek", "professions": ["Strażnik"], "tiers": [1, 5], "label": "Dowódca straży wiejskiej" }
+     ]
+    },
+    {
+     "name": "Wieś pod wodzą guślarza",
+     "weight": 0.5,
+     "leader": 0.3,
+     "size": [3, 14],
+     "units": [
+      { "role": "trzon", "archetype": "Chłop", "race": "Człowiek", "professions": ["Chłopka", "Zielarka"], "tiers": [0, 4] },
+      { "role": "magia", "archetype": "Czarownik", "race": "Człowiek", "professions": ["Guślarz"], "max": 1, "tiers": [0, 5], "label": "Guślarz", "must": true },
+      { "role": "lider", "archetype": "Chłop", "race": "Człowiek", "professions": ["Chłopka"], "tiers": [1, 5], "label": "Sołtys" }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Rozjuszony tłum",
+   "category": "Ludzie",
+   "places": ["Miasto", "Port i rzeka"],
+   "description": "Mieszczanie na ulicach: chleba, sprawiedliwości albo krwi.",
+   "variants": [
+    {
+     "name": "Motłoch",
+     "weight": 2,
+     "leader": 0.5,
+     "size": [4, 16],
+     "units": [
+      { "role": "trzon", "archetype": "Chłop", "race": "Człowiek", "professions": ["Rzemieślniczka", "Służąca", "Żebrak"] },
+      { "role": "trzon", "archetype": "Kupiec", "race": "Człowiek", "professions": ["Mieszczka"], "weight": 0.5 },
+      { "role": "lider", "archetype": "Kupiec", "race": "Człowiek", "professions": ["Mieszczka"], "tiers": [1, 5], "label": "Podżegacz" }
+     ]
+    },
+    {
+     "name": "Tłum z prowokatorami",
+     "leader": 0.6,
+     "size": [4, 16],
+     "units": [
+      { "role": "trzon", "archetype": "Chłop", "race": "Człowiek", "professions": ["Rzemieślniczka", "Służąca", "Żebrak"] },
+      { "role": "wsparcie", "archetype": "Oprych", "race": "Człowiek", "professions": ["Oprych", "Rekietierka"], "tiers": [0, 5], "must": true },
+      { "role": "lider", "archetype": "Oprych", "race": "Człowiek", "professions": ["Rekietierka"], "label": "Prowokator" }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Straż miejska",
+   "category": "Ludzie",
+   "places": ["Miasto", "Port i rzeka", "Kanały"],
+   "description": "Patrol pilnujący porządku i własnej sakiewki.",
+   "weight": 1.5,
+   "variants": [
+    {
+     "name": "Patrol",
+     "weight": 2,
+     "leader": 0.7,
+     "size": [2, 12],
+     "units": [
+      { "role": "trzon", "archetype": "Strażnik", "race": "Człowiek", "professions": ["Strażnik", "Halabardnik"], "tiers": [0, 5] },
+      { "role": "lider", "archetype": "Strażnik", "race": "Człowiek", "professions": ["Strażnik"], "label": "Sierżant straży" }
+     ]
+    },
+    {
+     "name": "Obława",
+     "leader": 0.8,
+     "size": [4, 14],
+     "units": [
+      { "role": "trzon", "archetype": "Strażnik", "race": "Człowiek", "professions": ["Strażnik", "Halabardnik"], "tiers": [0, 5] },
+      { "role": "strzelec", "archetype": "Strzelec", "race": "Człowiek", "professions": ["Strzelec"], "tiers": [0, 5] },
+      { "role": "bestia", "creature": "Pies", "max": 3 },
+      { "role": "lider", "archetype": "Strażnik", "race": "Człowiek", "professions": ["Strażnik"], "label": "Kapitan straży" }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Strażnicy dróg",
+   "category": "Ludzie",
+   "places": ["Trakt", "Wieś", "Las"],
+   "description": "Konni strażnicy cesarskich traktów i rogatek.",
+   "variants": [
+    {
+     "name": "Patrol na trakcie",
+     "leader": 0.6,
+     "size": [2, 10],
+     "units": [
+      { "role": "trzon", "archetype": "Strażnik", "race": "Człowiek", "professions": ["Strażniczka Dróg"], "tiers": [0, 6] },
+      { "role": "strzelec", "archetype": "Strzelec", "race": "Człowiek", "professions": ["Strażniczka Dróg"], "tiers": [0, 6] },
+      { "role": "lider", "archetype": "Strażnik", "race": "Człowiek", "professions": ["Strażniczka Dróg"], "label": "Sierżant" }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Straż rzeczna",
+   "category": "Ludzie",
+   "places": ["Port i rzeka", "Bagna"],
+   "description": "Załoga łodzi patrolowej tropiąca przemytników i piratów.",
+   "variants": [
+    {
+     "name": "Załoga łodzi patrolowej",
+     "leader": 0.7,
+     "size": [2, 12],
+     "units": [
+      { "role": "trzon", "archetype": "Strażnik", "race": "Człowiek", "professions": ["Strażnik Rzeczny"], "tiers": [0, 6] },
+      { "role": "wsparcie", "archetype": "Wodniak", "race": "Człowiek", "professions": ["Strażnik Rzeczny", "Pilotka Rzeczna"], "tiers": [0, 5] },
+      { "role": "strzelec", "archetype": "Strzelec", "race": "Człowiek", "professions": ["Strzelec"], "tiers": [0, 5] },
+      { "role": "lider", "archetype": "Strażnik", "race": "Człowiek", "professions": ["Strażnik Rzeczny"], "label": "Sierżant" }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Żołnierze",
+   "category": "Ludzie",
+   "places": ["Obóz wojskowy", "Trakt", "Wieś", "Pustkowia"],
+   "description": "Regularne oddziały prowincji Imperium.",
+   "weight": 1.5,
+   "variants": [
+    {
+     "name": "Piechota",
+     "weight": 2,
+     "leader": 0.7,
+     "size": [3, 14],
+     "units": [
+      { "role": "trzon", "archetype": "Wojownik", "race": "Człowiek", "professions": ["Żołnierz", "Halabardnik"], "tiers": [0, 7] },
+      { "role": "lider", "archetype": "Wojownik", "race": "Człowiek", "professions": ["Żołnierz"], "tiers": [1, 8], "label": "Sierżant" }
+     ]
+    },
+    {
+     "name": "Piechota i strzelcy",
+     "weight": 2,
+     "leader": 0.8,
+     "size": [4, 16],
+     "units": [
+      { "role": "trzon", "archetype": "Wojownik", "race": "Człowiek", "professions": ["Żołnierz", "Halabardnik", "Pikinier"], "tiers": [0, 7] },
+      { "role": "strzelec", "archetype": "Strzelec", "race": "Człowiek", "professions": ["Strzelec", "Łuczniczka"], "tiers": [0, 7], "must": true },
+      { "role": "lider", "archetype": "Wojownik", "race": "Człowiek", "professions": ["Żołnierz"], "tiers": [1, 8], "label": "Kapitan" }
+     ]
+    },
+    {
+     "name": "Gwardia elektorska",
+     "weight": 0.7,
+     "leader": 0.7,
+     "size": [3, 12],
+     "units": [
+      { "role": "trzon", "archetype": "Wojownik", "race": "Człowiek", "professions": ["Gwardzista Elektorski"], "tiers": [1, 8] },
+      { "role": "wsparcie", "archetype": "Wojownik", "race": "Człowiek", "professions": ["Halabardnik"], "tiers": [0, 6] },
+      { "role": "magia", "archetype": "Czarodziej", "race": "Człowiek", "professions": ["Piromanta", "Astromanta", "Hierofant"], "weight": 0.5, "max": 1, "tiers": [1, 6], "label": "Mag bitewny" },
+      { "role": "lider", "archetype": "Wojownik", "race": "Człowiek", "professions": ["Gwardzista Elektorski"], "tiers": [2, 9], "label": "Kapitan gwardii" }
+     ]
+    },
+    {
+     "name": "Podjazd",
+     "leader": 0.6,
+     "size": [2, 10],
+     "units": [
+      { "role": "trzon", "archetype": "Zwiadowca", "race": "Człowiek", "professions": ["Lekki Kawalerzysta"], "tiers": [0, 6] },
+      { "role": "wsparcie", "archetype": "Wojownik", "race": "Człowiek", "professions": ["Kawalerzysta"], "tiers": [0, 7] },
+      { "role": "lider", "archetype": "Wojownik", "race": "Człowiek", "professions": ["Kawalerzysta"], "tiers": [1, 8], "label": "Rotmistrz" }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Dezerterzy",
+   "category": "Ludzie",
+   "places": ["Trakt", "Las", "Wieś", "Ruiny", "Obóz wojskowy"],
+   "description": "Zbiegowie z wojska żyjący z rabunku.",
+   "variants": [
+    {
+     "name": "Maruderzy z rozbitego oddziału",
+     "weight": 2,
+     "leader": 0.6,
+     "size": [2, 12],
+     "units": [
+      { "role": "trzon", "archetype": "Wojownik", "race": "Człowiek", "professions": ["Żołnierz", "Halabardnik"], "tiers": [0, 5] },
+      { "role": "strzelec", "archetype": "Strzelec", "race": "Człowiek", "professions": ["Żołnierz", "Strzelec"], "tiers": [0, 5] },
+      { "role": "lider", "archetype": "Wojownik", "race": "Człowiek", "professions": ["Żołnierz"], "label": "Samozwańczy kapitan" }
+     ]
+    },
+    {
+     "name": "Dezerterzy i banici",
+     "leader": 0.6,
+     "size": [3, 14],
+     "units": [
+      { "role": "trzon", "archetype": "Wojownik", "race": "Człowiek", "professions": ["Żołnierz"], "tiers": [0, 5] },
+      { "role": "wsparcie", "archetype": "Oprych", "race": "Człowiek", "professions": ["Banita"], "tiers": [0, 5], "must": true },
+      { "role": "strzelec", "archetype": "Strzelec", "race": "Człowiek", "professions": ["Banita"], "tiers": [0, 5] },
+      { "role": "lider", "archetype": "Wojownik", "race": "Człowiek", "professions": ["Żołnierz"], "label": "Herszt" }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Najemnicy",
+   "category": "Ludzie",
+   "places": ["Trakt", "Obóz wojskowy", "Miasto", "Dwór", "Góry", "Pustkowia"],
+   "description": "Miecze do wynajęcia — dziś po drugiej stronie.",
+   "weight": 1.5,
+   "variants": [
+    {
+     "name": "Wolna kompania",
+     "weight": 2,
+     "leader": 0.7,
+     "size": [3, 14],
+     "units": [
+      { "role": "trzon", "archetype": "Wojownik", "race": "Człowiek", "professions": ["Żołnierz", "Pikinier", "Ochroniarz"], "tiers": [0, 7] },
+      { "role": "strzelec", "archetype": "Strzelec", "race": "Człowiek", "professions": ["Strzelec", "Łuczniczka"], "tiers": [0, 7] },
+      { "role": "lider", "archetype": "Wojownik", "race": "Człowiek", "professions": ["Żołnierz", "Rycerz Najemny"], "tiers": [1, 8], "label": "Kapitan najemników" }
+     ]
+    },
+    {
+     "name": "Zbieranina",
+     "leader": 0.6,
+     "size": [3, 12],
+     "units": [
+      { "role": "trzon", "archetype": "Wojownik", "race": "Człowiek", "professions": ["Żołnierz", "Ochroniarz", "Gladiator"], "tiers": [0, 7] },
+      { "role": "wsparcie", "archetype": "Wojownik", "race": "Krasnolud", "professions": ["Żołnierz", "Ochroniarz"], "tiers": [0, 7] },
+      { "role": "wsparcie", "creature": "Ogr", "archetype": "Wojownik", "professions": ["Żołnierz", "Ochroniarz"], "weight": 0.5, "max": 2, "tiers": [-2, 5] },
+      { "role": "strzelec", "archetype": "Strzelec", "race": "Człowiek", "professions": ["Strzelec"], "tiers": [0, 6] },
+      { "role": "lider", "archetype": "Wojownik", "race": "Człowiek", "professions": ["Żołnierz"], "tiers": [1, 8], "label": "Kapitan najemników" }
+     ]
+    },
+    {
+     "name": "Ochrona karawany",
+     "weight": 0.7,
+     "leader": 0.6,
+     "size": [3, 12],
+     "units": [
+      { "role": "trzon", "archetype": "Strażnik", "race": "Człowiek", "professions": ["Ochroniarz"], "tiers": [0, 6] },
+      { "role": "strzelec", "archetype": "Strzelec", "race": "Człowiek", "professions": ["Strzelec", "Strażniczka Dróg"], "tiers": [0, 6] },
+      { "role": "wsparcie", "archetype": "Kupiec", "race": "Człowiek", "professions": ["Kupiec", "Domokrążca"], "max": 1, "label": "Kupiec" },
+      { "role": "lider", "archetype": "Wojownik", "race": "Człowiek", "professions": ["Ochroniarz"], "tiers": [1, 7], "label": "Szef ochrony" }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Rycerze",
+   "category": "Ludzie",
+   "places": ["Dwór", "Obóz wojskowy", "Trakt"],
+   "description": "Zbrojna szlachta z pocztem.",
+   "variants": [
+    {
+     "name": "Rycerz z pocztem",
+     "weight": 1.5,
+     "leader": 1,
+     "size": [2, 10],
+     "units": [
+      { "role": "trzon", "archetype": "Wojownik", "race": "Człowiek", "professions": ["Żołnierz"], "tiers": [0, 6] },
+      { "role": "strzelec", "archetype": "Strzelec", "race": "Człowiek", "professions": ["Łuczniczka"], "tiers": [0, 5] },
+      { "role": "lider", "archetype": "Wojownik", "race": "Człowiek", "professions": ["Rycerz"], "tiers": [2, 9], "label": "Rycerz" }
+     ]
+    },
+    {
+     "name": "Rycerze",
+     "leader": 0.5,
+     "size": [2, 8],
+     "units": [
+      { "role": "trzon", "archetype": "Wojownik", "race": "Człowiek", "professions": ["Rycerz", "Kawalerzysta"], "tiers": [0, 9] },
+      { "role": "lider", "archetype": "Wojownik", "race": "Człowiek", "professions": ["Rycerz"], "tiers": [2, 10], "label": "Dowódca chorągwi" }
+     ]
+    },
+    {
+     "name": "Rycerze bez pana",
+     "weight": 0.8,
+     "leader": 0.6,
+     "size": [2, 10],
+     "units": [
+      { "role": "trzon", "archetype": "Wojownik", "race": "Człowiek", "professions": ["Rycerz Najemny"], "tiers": [0, 8] },
+      { "role": "wsparcie", "archetype": "Wojownik", "race": "Człowiek", "professions": ["Żołnierz", "Ochroniarz"], "tiers": [0, 5] },
+      { "role": "lider", "archetype": "Wojownik", "race": "Człowiek", "professions": ["Rycerz Najemny"], "tiers": [2, 9], "label": "Raubritter" }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Szlachcic i jego ludzie",
+   "category": "Ludzie",
+   "places": ["Dwór", "Miasto", "Trakt"],
+   "description": "Obraza honoru, zatarg albo rozkaz jaśnie pana.",
+   "variants": [
+    {
+     "name": "Straż dworska",
+     "weight": 2,
+     "leader": 0.7,
+     "size": [2, 12],
+     "units": [
+      { "role": "trzon", "archetype": "Strażnik", "race": "Człowiek", "professions": ["Ochroniarz", "Halabardnik"], "tiers": [0, 6] },
+      { "role": "strzelec", "archetype": "Strzelec", "race": "Człowiek", "professions": ["Strzelec", "Łuczniczka"], "tiers": [0, 6] },
+      { "role": "lider", "archetype": "Wojownik", "race": "Człowiek", "professions": ["Ochroniarz"], "tiers": [1, 8], "label": "Kapitan straży" }
+     ]
+    },
+    {
+     "name": "Złota młodzież",
+     "leader": 0.5,
+     "size": [2, 8],
+     "units": [
+      { "role": "trzon", "archetype": "Szlachcic", "race": "Człowiek", "professions": ["Szlachcic", "Zwadźca"], "tiers": [0, 6] },
+      { "role": "wsparcie", "archetype": "Wojownik", "race": "Człowiek", "professions": ["Ochroniarz"], "max": 3, "tiers": [0, 5] },
+      { "role": "lider", "archetype": "Szlachcic", "race": "Człowiek", "professions": ["Zwadźca"], "tiers": [1, 7], "label": "Zwadźca" }
+     ]
+    },
+    {
+     "name": "Jaśnie pan z obstawą",
+     "leader": 1,
+     "size": [2, 10],
+     "units": [
+      { "role": "trzon", "archetype": "Wojownik", "race": "Człowiek", "professions": ["Ochroniarz"], "tiers": [0, 6] },
+      { "role": "wsparcie", "archetype": "Szlachcic", "race": "Człowiek", "professions": ["Zwadźca"], "max": 2, "tiers": [0, 6] },
+      { "role": "magia", "archetype": "Czarodziej", "race": "Człowiek", "professions": ["Iluzjonista", "Alchemik", "Hierofant"], "weight": 0.4, "max": 1, "tiers": [0, 5], "label": "Nadworny czarodziej" },
+      { "role": "lider", "archetype": "Szlachcic", "race": "Człowiek", "professions": ["Szlachcic"], "tiers": [1, 7], "label": "Szlachcic" }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Złodziejska szajka",
+   "category": "Ludzie",
+   "places": ["Miasto", "Kanały", "Port i rzeka", "Dwór"],
+   "description": "Włamywacze, kieszonkowcy i ich ochrona.",
+   "weight": 1.5,
+   "variants": [
+    {
+     "name": "Włamywacze",
+     "leader": 0.5,
+     "size": [2, 8],
+     "units": [
+      { "role": "trzon", "archetype": "Złodziej", "race": "Człowiek", "professions": ["Złodziej"], "tiers": [0, 6] },
+      { "role": "lider", "archetype": "Złodziej", "race": "Człowiek", "professions": ["Złodziej"], "label": "Szef szajki" }
+     ]
+    },
+    {
+     "name": "Szajka z obstawą",
+     "weight": 2,
+     "leader": 0.6,
+     "size": [3, 12],
+     "units": [
+      { "role": "trzon", "archetype": "Złodziej", "race": "Człowiek", "professions": ["Złodziej", "Szarlatan"], "tiers": [0, 5] },
+      { "role": "wsparcie", "archetype": "Oprych", "race": "Człowiek", "professions": ["Oprych", "Rekietierka"], "tiers": [0, 5], "must": true },
+      { "role": "wsparcie", "archetype": "Złodziej", "race": "Człowiek", "professions": ["Paser"], "weight": 0.3, "max": 1 },
+      { "role": "lider", "archetype": "Złodziej", "race": "Człowiek", "professions": ["Złodziej"], "label": "Szef szajki" }
+     ]
+    },
+    {
+     "name": "Bractwo żebraków",
+     "weight": 0.7,
+     "leader": 0.5,
+     "size": [3, 16],
+     "units": [
+      { "role": "trzon", "archetype": "Złodziej", "race": "Człowiek", "professions": ["Żebrak"], "tiers": [0, 4] },
+      { "role": "wsparcie", "archetype": "Złodziej", "race": "Człowiek", "professions": ["Złodziej"], "tiers": [0, 5] },
+      { "role": "wsparcie", "archetype": "Oprych", "race": "Człowiek", "professions": ["Oprych"], "max": 3, "tiers": [0, 5] },
+      { "role": "lider", "archetype": "Złodziej", "race": "Człowiek", "professions": ["Żebrak"], "tiers": [2, 7], "label": "Król żebraków" }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Przemytnicy",
+   "category": "Ludzie",
+   "places": ["Port i rzeka", "Kanały", "Bagna", "Morze i wybrzeże"],
+   "description": "Nocny przeładunek, którego nikt nie miał widzieć.",
+   "variants": [
+    {
+     "name": "Przemytnicy i tragarze",
+     "leader": 0.6,
+     "size": [2, 12],
+     "units": [
+      { "role": "trzon", "archetype": "Złodziej", "race": "Człowiek", "professions": ["Przemytniczka"], "tiers": [0, 5] },
+      { "role": "wsparcie", "archetype": "Wodniak", "race": "Człowiek", "professions": ["Przewoźnik", "Żeglarz", "Doker"], "tiers": [0, 5], "must": true },
+      { "role": "lider", "archetype": "Złodziej", "race": "Człowiek", "professions": ["Przemytniczka"], "label": "Szef przemytników" }
+     ]
+    },
+    {
+     "name": "Przemytnicy z obstawą",
+     "leader": 0.7,
+     "size": [3, 14],
+     "units": [
+      { "role": "trzon", "archetype": "Złodziej", "race": "Człowiek", "professions": ["Przemytniczka"], "tiers": [0, 5] },
+      { "role": "wsparcie", "archetype": "Oprych", "race": "Człowiek", "professions": ["Oprych", "Pirat Rzeczny"], "tiers": [0, 6], "must": true },
+      { "role": "strzelec", "archetype": "Strzelec", "race": "Człowiek", "professions": ["Banita", "Strzelec"], "max": 3, "tiers": [0, 5] },
+      { "role": "lider", "archetype": "Złodziej", "race": "Człowiek", "professions": ["Przemytniczka"], "label": "Szef przemytników" }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Piraci rzeczni",
+   "category": "Ludzie",
+   "places": ["Port i rzeka", "Bagna"],
+   "description": "Rabusie z rzek i kanałów Imperium.",
+   "variants": [
+    {
+     "name": "Załoga rzecznych piratów",
+     "weight": 2,
+     "leader": 0.7,
+     "size": [3, 14],
+     "units": [
+      { "role": "trzon", "archetype": "Oprych", "race": "Człowiek", "professions": ["Pirat Rzeczny"], "tiers": [0, 6] },
+      { "role": "wsparcie", "archetype": "Wodniak", "race": "Człowiek", "professions": ["Pirat Rzeczny"], "tiers": [0, 5] },
+      { "role": "lider", "archetype": "Wodniak", "race": "Człowiek", "professions": ["Pirat Rzeczny"], "tiers": [1, 7], "label": "Kapitan piratów" }
+     ]
+    },
+    {
+     "name": "Piraci ze strzelcami",
+     "leader": 0.7,
+     "size": [3, 14],
+     "units": [
+      { "role": "trzon", "archetype": "Oprych", "race": "Człowiek", "professions": ["Pirat Rzeczny"], "tiers": [0, 6] },
+      { "role": "strzelec", "archetype": "Strzelec", "race": "Człowiek", "professions": ["Banita", "Strzelec"], "tiers": [0, 5], "must": true },
+      { "role": "lider", "archetype": "Oprych", "race": "Człowiek", "professions": ["Pirat Rzeczny"], "tiers": [1, 7], "label": "Kapitan piratów" }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Piraci morscy",
+   "category": "Ludzie",
+   "places": ["Morze i wybrzeże"],
+   "description": "Załoga pirackiego okrętu na abordażu albo na lądzie.",
+   "variants": [
+    {
+     "name": "Oddział abordażowy",
+     "weight": 2,
+     "leader": 0.7,
+     "size": [3, 16],
+     "units": [
+      { "role": "trzon", "archetype": "Wodniak", "race": "Człowiek", "professions": ["Żeglarz"], "tiers": [0, 6] },
+      { "role": "wsparcie", "archetype": "Oprych", "race": "Człowiek", "professions": ["Oprych", "Banita"], "tiers": [0, 6] },
+      { "role": "lider", "archetype": "Wodniak", "race": "Człowiek", "professions": ["Żeglarz"], "tiers": [1, 8], "label": "Kapitan piratów" }
+     ]
+    },
+    {
+     "name": "Zbójecka załoga",
+     "leader": 0.7,
+     "size": [4, 16],
+     "units": [
+      { "role": "trzon", "archetype": "Wodniak", "race": "Człowiek", "professions": ["Żeglarz"], "tiers": [0, 6] },
+      { "role": "strzelec", "archetype": "Strzelec", "race": "Człowiek", "professions": ["Strzelec", "Artylerzysta"], "tiers": [0, 5] },
+      { "role": "wsparcie", "archetype": "Wodniak", "race": "Krasnolud", "professions": ["Żeglarz"], "weight": 0.5, "max": 2, "tiers": [0, 6] },
+      { "role": "wsparcie", "creature": "Ogr", "archetype": "Oprych", "professions": ["Oprych"], "weight": 0.5, "max": 1, "tiers": [-2, 4] },
+      { "role": "lider", "archetype": "Wodniak", "race": "Człowiek", "professions": ["Żeglarz"], "tiers": [1, 8], "label": "Kapitan piratów" }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Kłusownicy",
+   "category": "Ludzie",
+   "places": ["Las", "Wieś", "Bagna"],
+   "description": "Łowią w cudzym lesie i nie chcą świadków.",
+   "variants": [
+    {
+     "name": "Kłusownicy z łukami",
+     "leader": 0.4,
+     "size": [2, 8],
+     "units": [
+      { "role": "trzon", "archetype": "Strzelec", "race": "Człowiek", "professions": ["Łowczyni"], "tiers": [0, 6] },
+      { "role": "lider", "archetype": "Zwiadowca", "race": "Człowiek", "professions": ["Łowczyni"], "label": "Stary kłusownik" }
+     ]
+    },
+    {
+     "name": "Kłusownicy z psami",
+     "leader": 0.4,
+     "size": [3, 12],
+     "units": [
+      { "role": "trzon", "archetype": "Zwiadowca", "race": "Człowiek", "professions": ["Łowczyni"], "tiers": [0, 5] },
+      { "role": "strzelec", "archetype": "Strzelec", "race": "Człowiek", "professions": ["Łowczyni", "Banita"], "tiers": [0, 5] },
+      { "role": "bestia", "creature": "Pies", "max": 5, "must": true },
+      { "role": "lider", "archetype": "Zwiadowca", "race": "Człowiek", "professions": ["Łowczyni"], "label": "Stary kłusownik" }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Łowcy nagród",
+   "category": "Ludzie",
+   "places": ["Trakt", "Miasto", "Las", "Pustkowia"],
+   "description": "Ktoś wyznaczył cenę — za kogoś z drużyny?",
+   "variants": [
+    {
+     "name": "Łowcy głów",
+     "leader": 0.5,
+     "size": [2, 8],
+     "units": [
+      { "role": "trzon", "archetype": "Wojownik", "race": "Człowiek", "professions": ["Łowczyni Nagród"], "tiers": [0, 7] },
+      { "role": "wsparcie", "archetype": "Zwiadowca", "race": "Człowiek", "professions": ["Łowczyni Nagród"], "tiers": [0, 6] },
+      { "role": "lider", "archetype": "Wojownik", "race": "Człowiek", "professions": ["Łowczyni Nagród"], "tiers": [1, 8], "label": "Łowca nagród" }
+     ]
+    },
+    {
+     "name": "Łowcy z najętymi zbirami",
+     "leader": 1,
+     "size": [3, 12],
+     "units": [
+      { "role": "trzon", "archetype": "Oprych", "race": "Człowiek", "professions": ["Oprych", "Banita"], "tiers": [0, 5] },
+      { "role": "wsparcie", "archetype": "Zwiadowca", "race": "Człowiek", "professions": ["Łowczyni Nagród"], "tiers": [0, 6] },
+      { "role": "bestia", "creature": "Pies", "max": 3 },
+      { "role": "lider", "archetype": "Oprych", "race": "Człowiek", "professions": ["Łowczyni Nagród"], "tiers": [1, 8], "label": "Łowca nagród" }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Łowcy czarownic",
+   "category": "Ludzie",
+   "places": ["Miasto", "Wieś", "Trakt", "Cmentarz"],
+   "description": "Fanatyczni tropiciele herezji, mutacji i czarnej magii.",
+   "variants": [
+    {
+     "name": "Łowca z obstawą",
+     "weight": 2,
+     "leader": 1,
+     "size": [2, 10],
+     "units": [
+      { "role": "trzon", "archetype": "Wojownik", "race": "Człowiek", "professions": ["Żołnierz", "Ochroniarz"], "tiers": [0, 6] },
+      { "role": "strzelec", "archetype": "Strzelec", "race": "Człowiek", "professions": ["Strzelec"], "tiers": [0, 5] },
+      { "role": "lider", "archetype": "Wojownik", "race": "Człowiek", "professions": ["Łowca Czarownic"], "tiers": [2, 8], "label": "Łowca czarownic" }
+     ]
+    },
+    {
+     "name": "Łowca i kapłani bitewni",
+     "leader": 1,
+     "size": [3, 12],
+     "units": [
+      { "role": "trzon", "archetype": "Wojownik", "race": "Człowiek", "professions": ["Żołnierz", "Ochroniarz"], "tiers": [0, 6] },
+      { "role": "magia", "archetype": "Kapłan", "race": "Człowiek", "professions": ["Kapłan Bitewny"], "max": 2, "tiers": [0, 7], "label": "Kapłan bitewny", "must": true },
+      { "role": "wsparcie", "archetype": "Kapłan", "race": "Człowiek", "professions": ["Biczownik"], "tiers": [0, 5] },
+      { "role": "lider", "archetype": "Wojownik", "race": "Człowiek", "professions": ["Łowca Czarownic"], "tiers": [2, 8], "label": "Łowca czarownic" }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Biczownicy",
+   "category": "Ludzie",
+   "places": ["Trakt", "Wieś", "Miasto", "Cmentarz"],
+   "description": "Obłąkani wieszcze końca świata i ich trzoda.",
+   "variants": [
+    {
+     "name": "Pochód biczowników",
+     "weight": 2,
+     "leader": 0.7,
+     "size": [3, 14],
+     "units": [
+      { "role": "trzon", "archetype": "Kapłan", "race": "Człowiek", "professions": ["Biczownik"], "tiers": [0, 6] },
+      { "role": "lider", "archetype": "Kapłan", "race": "Człowiek", "professions": ["Biczownik"], "tiers": [1, 7], "label": "Prorok zagłady" }
+     ]
+    },
+    {
+     "name": "Prorok i trzoda",
+     "leader": 1,
+     "size": [4, 16],
+     "units": [
+      { "role": "trzon", "archetype": "Chłop", "race": "Człowiek", "professions": ["Chłopka", "Żebrak"] },
+      { "role": "wsparcie", "archetype": "Kapłan", "race": "Człowiek", "professions": ["Biczownik"], "tiers": [0, 6] },
+      { "role": "lider", "archetype": "Kapłan", "race": "Człowiek", "professions": ["Biczownik"], "tiers": [1, 7], "label": "Prorok zagłady" }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Hieny cmentarne",
+   "category": "Ludzie",
+   "places": ["Cmentarz", "Miasto", "Ruiny", "Kanały"],
+   "description": "Rabusie grobów z łopatami i ładnym towarem.",
+   "variants": [
+    {
+     "name": "Rabusie grobów",
+     "leader": 0.4,
+     "size": [2, 8],
+     "units": [
+      { "role": "trzon", "archetype": "Złodziej", "race": "Człowiek", "professions": ["Hiena Cmentarna"], "tiers": [0, 5] },
+      { "role": "lider", "archetype": "Złodziej", "race": "Człowiek", "professions": ["Hiena Cmentarna"], "label": "Szef hien" }
+     ]
+    },
+    {
+     "name": "Hieny z obstawą",
+     "leader": 0.5,
+     "size": [3, 10],
+     "units": [
+      { "role": "trzon", "archetype": "Złodziej", "race": "Człowiek", "professions": ["Hiena Cmentarna"], "tiers": [0, 5] },
+      { "role": "wsparcie", "archetype": "Oprych", "race": "Człowiek", "professions": ["Oprych"], "tiers": [0, 5], "must": true },
+      { "role": "wsparcie", "archetype": "Uczony", "race": "Człowiek", "professions": ["Medyczka"], "weight": 0.4, "max": 1, "tiers": [0, 4], "label": "Medyk-zleceniodawca" },
+      { "role": "lider", "archetype": "Złodziej", "race": "Człowiek", "professions": ["Hiena Cmentarna"], "label": "Szef hien" }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Poszukiwacze skarbów",
+   "category": "Ludzie",
+   "places": ["Ruiny", "Podziemia", "Góry", "Cmentarz", "Morze i wybrzeże"],
+   "description": "Konkurencyjna drużyna z tym samym celem.",
+   "variants": [
+    {
+     "name": "Konkurencyjna drużyna",
+     "weight": 2,
+     "leader": 0.5,
+     "size": [2, 8],
+     "units": [
+      { "role": "trzon", "archetype": "Wojownik", "race": "Człowiek", "professions": ["Żołnierz", "Ochroniarz", "Gladiator"], "tiers": [0, 7] },
+      { "role": "wsparcie", "archetype": "Złodziej", "race": "Człowiek", "professions": ["Złodziej", "Hiena Cmentarna"], "max": 2, "tiers": [0, 6] },
+      { "role": "wsparcie", "archetype": "Wojownik", "race": "Krasnolud", "professions": ["Żołnierz", "Zabójca"], "max": 2, "tiers": [0, 7] },
+      { "role": "strzelec", "archetype": "Zwiadowca", "race": "Człowiek", "professions": ["Zwiadowca", "Łowczyni"], "max": 2, "tiers": [0, 6] },
+      { "role": "magia", "archetype": "Czarodziej", "race": "Człowiek", "professions": ["Piromanta", "Astromanta", "Iluzjonista"], "max": 1, "tiers": [0, 6], "label": "Czarodziej" },
+      { "role": "lider", "archetype": "Wojownik", "race": "Człowiek", "professions": ["Żołnierz", "Rycerz Najemny"], "tiers": [1, 7], "label": "Przywódca wyprawy" }
+     ]
+    },
+    {
+     "name": "Wyprawa uczonego",
+     "leader": 1,
+     "size": [3, 10],
+     "units": [
+      { "role": "trzon", "archetype": "Wojownik", "race": "Człowiek", "professions": ["Ochroniarz"], "tiers": [0, 6] },
+      { "role": "wsparcie", "archetype": "Chłop", "race": "Człowiek", "professions": ["Górnik"], "max": 4, "tiers": [0, 4] },
+      { "role": "strzelec", "archetype": "Zwiadowca", "race": "Człowiek", "professions": ["Zwiadowca"], "max": 2, "tiers": [0, 5] },
+      { "role": "lider", "archetype": "Uczony", "race": "Człowiek", "professions": ["Uczony"], "label": "Uczony" }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Czarownice i guślarze",
+   "category": "Ludzie",
+   "places": ["Las", "Bagna", "Wieś", "Ruiny"],
+   "description": "Nielegalna magia z dala od oczu łowców czarownic.",
+   "variants": [
+    {
+     "name": "Wiedźma i jej sługi",
+     "weight": 2,
+     "leader": 1,
+     "size": [2, 10],
+     "units": [
+      { "role": "trzon", "archetype": "Oprych", "race": "Człowiek", "professions": ["Banita", "Oprych"], "tiers": [0, 5] },
+      { "role": "magia", "archetype": "Czarownik", "race": "Człowiek", "professions": ["Czarownica"], "max": 1, "tiers": [0, 5], "label": "Uczennica" },
+      { "role": "bestia", "creature": "Wilk", "max": 3 },
+      { "role": "lider", "archetype": "Czarownik", "race": "Człowiek", "professions": ["Czarownica"], "tiers": [1, 7], "label": "Czarownica" }
+     ]
+    },
+    {
+     "name": "Lud starej wiary",
+     "leader": 0.7,
+     "size": [3, 12],
+     "units": [
+      { "role": "trzon", "archetype": "Chłop", "race": "Człowiek", "professions": ["Chłopka", "Zielarka"], "tiers": [0, 4] },
+      { "role": "strzelec", "archetype": "Strzelec", "race": "Człowiek", "professions": ["Łowczyni"], "tiers": [0, 4] },
+      { "role": "magia", "archetype": "Czarownik", "race": "Człowiek", "professions": ["Guślarz"], "max": 1, "tiers": [0, 5], "label": "Guślarz" },
+      { "role": "lider", "archetype": "Czarownik", "race": "Człowiek", "professions": ["Kapłan Druidzki"], "tiers": [1, 7], "label": "Kapłan druidzki" }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Krasnoludy",
+   "category": "Inne rasy",
+   "places": ["Góry", "Podziemia", "Trakt", "Ruiny"],
+   "description": "Wyprawa z twierdzy: uraza, kruszec albo zemsta.",
+   "weight": 0.7,
+   "variants": [
+    {
+     "name": "Krasnoludzcy wojownicy",
+     "weight": 2,
+     "leader": 0.6,
+     "size": [2, 12],
+     "units": [
+      { "role": "trzon", "archetype": "Wojownik", "race": "Krasnolud", "professions": ["Żołnierz", "Halabardnik"], "tiers": [0, 7] },
+      { "role": "strzelec", "archetype": "Strzelec", "race": "Krasnolud", "professions": ["Strzelec", "Żołnierz"], "tiers": [0, 7] },
+      { "role": "lider", "archetype": "Wojownik", "race": "Krasnolud", "professions": ["Żołnierz"], "tiers": [1, 8], "label": "Dowódca" }
+     ]
+    },
+    {
+     "name": "Górnicy",
+     "leader": 0.6,
+     "size": [3, 12],
+     "units": [
+      { "role": "trzon", "archetype": "Chłop", "race": "Krasnolud", "professions": ["Górnik"], "tiers": [0, 5] },
+      { "role": "wsparcie", "archetype": "Wojownik", "race": "Krasnolud", "professions": ["Żołnierz"], "tiers": [0, 6] },
+      { "role": "wsparcie", "archetype": "Uczony", "race": "Krasnolud", "professions": ["Inżynier"], "weight": 0.5, "max": 1, "tiers": [0, 5] },
+      { "role": "lider", "archetype": "Chłop", "race": "Krasnolud", "professions": ["Górnik"], "tiers": [1, 7], "label": "Sztygar" }
+     ]
+    },
+    {
+     "name": "Zabójcy",
+     "weight": 0.5,
+     "leader": 0.3,
+     "size": [1, 5],
+     "units": [
+      { "role": "trzon", "archetype": "Wojownik", "race": "Krasnolud", "professions": ["Zabójca"], "tiers": [0, 9] },
+      { "role": "lider", "archetype": "Wojownik", "race": "Krasnolud", "professions": ["Zabójca"], "tiers": [2, 10], "label": "Stary zabójca" }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Leśne elfy",
+   "category": "Inne rasy",
+   "places": ["Las"],
+   "description": "Strażnicy lasu, którzy ostrzegają tylko raz.",
+   "weight": 0.7,
+   "variants": [
+    {
+     "name": "Strażnicy lasu",
+     "weight": 2,
+     "leader": 0.5,
+     "size": [2, 10],
+     "units": [
+      { "role": "trzon", "archetype": "Strzelec", "race": "Leśny elf", "professions": ["Łuczniczka", "Łowczyni"], "tiers": [0, 8] },
+      { "role": "wsparcie", "archetype": "Zwiadowca", "race": "Leśny elf", "professions": ["Zwiadowca", "Łowczyni"], "tiers": [0, 7] },
+      { "role": "lider", "archetype": "Strzelec", "race": "Leśny elf", "professions": ["Łuczniczka"], "tiers": [1, 9], "label": "Dowódca zwiadu" }
+     ]
+    },
+    {
+     "name": "Zbrojna drużyna",
+     "leader": 0.6,
+     "size": [3, 10],
+     "units": [
+      { "role": "trzon", "archetype": "Wojownik", "race": "Leśny elf", "professions": ["Żołnierz"], "tiers": [0, 8] },
+      { "role": "strzelec", "archetype": "Strzelec", "race": "Leśny elf", "professions": ["Łuczniczka", "Łowczyni"], "tiers": [0, 8] },
+      { "role": "magia", "archetype": "Czarodziej", "race": "Leśny elf", "professions": ["Elementalista"], "weight": 0.5, "max": 1, "tiers": [0, 7], "label": "Czarodziej" },
+      { "role": "lider", "archetype": "Wojownik", "race": "Leśny elf", "professions": ["Rycerz", "Żołnierz"], "tiers": [1, 9], "label": "Dowódca" }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Wysokie elfy",
+   "category": "Inne rasy",
+   "places": ["Morze i wybrzeże", "Port i rzeka", "Dwór"],
+   "description": "Dumni przybysze z Ulthuanu.",
+   "weight": 0.5,
+   "variants": [
+    {
+     "name": "Straż Morska",
+     "weight": 2,
+     "leader": 0.6,
+     "size": [2, 10],
+     "units": [
+      { "role": "trzon", "archetype": "Wojownik", "race": "Wysoki elf", "professions": ["Straż Morska"], "tiers": [0, 8] },
+      { "role": "strzelec", "archetype": "Strzelec", "race": "Wysoki elf", "professions": ["Straż Morska"], "tiers": [0, 8] },
+      { "role": "lider", "archetype": "Wojownik", "race": "Wysoki elf", "professions": ["Straż Morska"], "tiers": [1, 9], "label": "Dowódca okrętu" }
+     ]
+    },
+    {
+     "name": "Poselstwo",
+     "leader": 1,
+     "size": [3, 8],
+     "units": [
+      { "role": "trzon", "archetype": "Wojownik", "race": "Wysoki elf", "professions": ["Straż Morska", "Ochroniarz"], "tiers": [0, 8] },
+      { "role": "wsparcie", "archetype": "Wojownik", "race": "Wysoki elf", "professions": ["Mistrz Miecza"], "max": 2, "tiers": [1, 9] },
+      { "role": "magia", "archetype": "Czarodziej", "race": "Wysoki elf", "professions": ["Mag"], "max": 1, "tiers": [0, 8], "label": "Mag" },
+      { "role": "lider", "archetype": "Szlachcic", "race": "Wysoki elf", "professions": ["Szlachcic", "Poseł"], "tiers": [1, 7], "label": "Poseł" }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Niziołki",
+   "category": "Inne rasy",
+   "places": ["Wieś", "Trakt", "Miasto"],
+   "description": "Mali, sprytni i liczniejsi, niż się wydaje.",
+   "weight": 0.5,
+   "variants": [
+    {
+     "name": "Straż niziołków",
+     "leader": 0.5,
+     "size": [3, 14],
+     "units": [
+      { "role": "trzon", "archetype": "Strażnik", "race": "Niziołek", "professions": ["Strażnik", "Strażniczka Dróg"], "tiers": [0, 5] },
+      { "role": "strzelec", "archetype": "Strzelec", "race": "Niziołek", "professions": ["Łuczniczka", "Łowczyni"], "tiers": [0, 6] },
+      { "role": "lider", "archetype": "Strażnik", "race": "Niziołek", "professions": ["Strażnik"], "tiers": [1, 7], "label": "Dowódca" }
+     ]
+    },
+    {
+     "name": "Rodzinny interes",
+     "leader": 0.7,
+     "size": [3, 12],
+     "units": [
+      { "role": "trzon", "archetype": "Złodziej", "race": "Niziołek", "professions": ["Złodziej", "Przemytniczka"], "tiers": [0, 6] },
+      { "role": "wsparcie", "archetype": "Oprych", "race": "Niziołek", "professions": ["Rekietierka", "Banita"], "tiers": [0, 6] },
+      { "role": "wsparcie", "creature": "Ogr", "archetype": "Oprych", "professions": ["Oprych"], "weight": 0.6, "max": 1, "tiers": [-2, 4], "label": "Ochroniarz ogr" },
+      { "role": "lider", "archetype": "Złodziej", "race": "Niziołek", "professions": ["Paser"], "label": "Głowa rodziny" }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Ogry",
+   "category": "Inne rasy",
+   "places": ["Trakt", "Góry", "Obóz wojskowy", "Pustkowia"],
+   "description": "Wielcy, głodni i zwykle do wynajęcia.",
+   "weight": 0.7,
+   "variants": [
+    {
+     "name": "Ogrzy najemnicy",
+     "weight": 2,
+     "leader": 0.4,
+     "size": [1, 6],
+     "units": [
+      { "role": "trzon", "creature": "Ogr", "archetype": "Wojownik", "professions": ["Żołnierz", "Ochroniarz", "Gladiator"], "tiers": [-2, 6] },
+      { "role": "lider", "creature": "Ogr", "archetype": "Wojownik", "professions": ["Żołnierz"], "tiers": [1, 7], "label": "Kapitan ogrów" }
+     ]
+    },
+    {
+     "name": "Ogry i ludzka zbieranina",
+     "leader": 0.7,
+     "size": [3, 12],
+     "units": [
+      { "role": "trzon", "archetype": "Oprych", "race": "Człowiek", "professions": ["Banita", "Oprych"], "tiers": [0, 5] },
+      { "role": "wsparcie", "creature": "Ogr", "archetype": "Oprych", "professions": ["Oprych", "Banita"], "max": 3, "tiers": [-2, 4], "must": true },
+      { "role": "lider", "creature": "Ogr", "archetype": "Oprych", "professions": ["Oprych"], "tiers": [0, 6], "label": "Herszt ogr" }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Orkowie",
+   "category": "Zielonoskórzy",
+   "places": ["Trakt", "Las", "Wieś", "Góry", "Ruiny", "Pustkowia"],
+   "description": "Banda orków szukająca porządnej bitki.",
+   "weight": 1.5,
+   "variants": [
+    {
+     "name": "Sami orkowie",
+     "weight": 2,
+     "leader": 0.7,
+     "size": [1, 10],
+     "units": [
+      { "role": "trzon", "creature": "Ork", "noArchetype": true, "tiers": [-2, 3] },
+      { "role": "lider", "creature": "Ork", "archetype": "Wojownik", "professions": ["Żołnierz", "Gladiator"], "tiers": [0, 7], "label": "Herszt" }
+     ]
+    },
+    {
+     "name": "Orkowie i gobliny",
+     "weight": 2,
+     "leader": 0.8,
+     "size": [3, 16],
+     "units": [
+      { "role": "trzon", "creature": "Goblin", "noArchetype": true },
+      { "role": "wsparcie", "creature": "Ork", "noArchetype": true, "tiers": [-2, 3], "must": true },
+      { "role": "strzelec", "creature": "Goblin", "archetype": "Strzelec", "professions": ["Banita"], "tiers": [0, 4], "label": "Łucznik" },
+      { "role": "lider", "creature": "Ork", "archetype": "Wojownik", "professions": ["Żołnierz", "Gladiator"], "tiers": [0, 7], "label": "Herszt" }
+     ]
+    },
+    {
+     "name": "Orkowie z szamanem",
+     "leader": 0.7,
+     "size": [3, 14],
+     "units": [
+      { "role": "trzon", "creature": "Ork", "noArchetype": true, "tiers": [-2, 3] },
+      { "role": "wsparcie", "creature": "Goblin", "noArchetype": true },
+      { "role": "magia", "creature": "Ork", "noArchetype": true, "max": 1, "label": "Szaman", "traits": ["Rzucanie Czarów (Wielkiego Waaagh!)"], "must": true },
+      { "role": "lider", "creature": "Ork", "archetype": "Wojownik", "professions": ["Żołnierz", "Gladiator"], "tiers": [0, 7], "label": "Herszt" }
+     ]
+    },
+    {
+     "name": "Orkowie z łukami",
+     "weight": 0.7,
+     "leader": 0.6,
+     "size": [2, 12],
+     "units": [
+      { "role": "trzon", "creature": "Ork", "noArchetype": true, "tiers": [-2, 3] },
+      { "role": "strzelec", "creature": "Ork", "archetype": "Strzelec", "professions": ["Banita", "Strzelec"], "tiers": [-2, 4], "label": "Łucznik", "must": true },
+      { "role": "bestia", "creature": "Dzik", "max": 3 },
+      { "role": "lider", "creature": "Ork", "archetype": "Oprych", "professions": ["Oprych", "Banita"], "tiers": [0, 7], "label": "Herszt" }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Gobliny",
+   "category": "Zielonoskórzy",
+   "places": ["Trakt", "Las", "Góry", "Ruiny", "Podziemia"],
+   "description": "Tchórzliwe w pojedynkę, bezczelne w kupie.",
+   "weight": 1.5,
+   "variants": [
+    {
+     "name": "Same gobliny",
+     "weight": 2,
+     "leader": 0.5,
+     "size": [3, 16],
+     "units": [
+      { "role": "trzon", "creature": "Goblin", "noArchetype": true },
+      { "role": "lider", "creature": "Goblin", "archetype": "Oprych", "professions": ["Oprych", "Banita"], "tiers": [1, 7], "label": "Szef goblinów" }
+     ]
+    },
+    {
+     "name": "Gobliny i łucznicy",
+     "weight": 1.5,
+     "leader": 0.6,
+     "size": [3, 16],
+     "units": [
+      { "role": "trzon", "creature": "Goblin", "noArchetype": true },
+      { "role": "strzelec", "creature": "Goblin", "archetype": "Strzelec", "professions": ["Banita"], "tiers": [0, 5], "label": "Łucznik", "must": true },
+      { "role": "bestia", "creature": "Wilk", "max": 4 },
+      { "role": "lider", "creature": "Goblin", "archetype": "Oprych", "professions": ["Oprych", "Banita"], "tiers": [1, 7], "label": "Szef goblinów" }
+     ]
+    },
+    {
+     "name": "Gobliny i snotlingi",
+     "leader": 0.5,
+     "size": [4, 16],
+     "units": [
+      { "role": "trzon", "creature": "Goblin", "noArchetype": true },
+      { "role": "trzon", "creature": "Snotling", "must": true },
+      { "role": "lider", "creature": "Goblin", "archetype": "Oprych", "professions": ["Oprych"], "label": "Szef goblinów" }
+     ]
+    },
+    {
+     "name": "Gobliny z szamanem",
+     "leader": 0.6,
+     "size": [3, 16],
+     "units": [
+      { "role": "trzon", "creature": "Goblin", "noArchetype": true },
+      { "role": "wsparcie", "creature": "Snotling" },
+      { "role": "magia", "creature": "Goblin", "noArchetype": true, "max": 1, "label": "Szaman", "traits": ["Rzucanie Czarów (Najmniejszego Waaagh!)"], "must": true },
+      { "role": "lider", "creature": "Goblin", "archetype": "Oprych", "professions": ["Oprych", "Banita"], "tiers": [1, 7], "label": "Szef goblinów" }
+     ]
+    },
+    {
+     "name": "Gobliny z trollem",
+     "weight": 0.7,
+     "leader": 0.6,
+     "size": [3, 14],
+     "units": [
+      { "role": "trzon", "creature": "Goblin", "noArchetype": true },
+      { "role": "wsparcie", "creature": "Troll", "max": 2, "tiers": [-2, 3], "must": true },
+      { "role": "lider", "creature": "Goblin", "archetype": "Oprych", "professions": ["Oprych", "Banita"], "tiers": [1, 7], "label": "Szef goblinów" }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Leśne gobliny",
+   "category": "Zielonoskórzy",
+   "places": ["Las", "Bagna"],
+   "description": "Wyznawcy Pajęczego Boga i ich ośmionogie bóstwa.",
+   "variants": [
+    {
+     "name": "Same leśne gobliny",
+     "leader": 0.4,
+     "size": [3, 16],
+     "units": [
+      { "role": "trzon", "creature": "Leśny goblin", "noArchetype": true },
+      { "role": "lider", "creature": "Leśny goblin", "archetype": "Zwiadowca", "professions": ["Zwiadowca", "Banita"], "tiers": [1, 7], "label": "Wódz" }
+     ]
+    },
+    {
+     "name": "Gobliny z pająkami",
+     "weight": 2,
+     "leader": 0.5,
+     "size": [3, 16],
+     "units": [
+      { "role": "trzon", "creature": "Leśny goblin", "noArchetype": true },
+      { "role": "bestia", "creature": "Olbrzymi pająk", "must": true },
+      { "role": "magia", "creature": "Leśny goblin szaman", "noArchetype": true, "max": 1, "tiers": [-2, 3], "label": "Szaman" },
+      { "role": "lider", "creature": "Leśny goblin", "archetype": "Zwiadowca", "professions": ["Zwiadowca", "Banita"], "tiers": [1, 7], "label": "Wódz" }
+     ]
+    },
+    {
+     "name": "Szaman i człekołapy",
+     "leader": 1,
+     "size": [3, 14],
+     "units": [
+      { "role": "trzon", "creature": "Leśny goblin", "noArchetype": true },
+      { "role": "bestia", "creature": "Drakwaldzki człekołap (olbrzymi pająk)", "max": 4, "tiers": [-2, 3], "must": true },
+      { "role": "lider", "creature": "Leśny goblin szaman", "noArchetype": true, "tiers": [0, 3], "label": "Szaman" }
+     ]
+    },
+    {
+     "name": "Święty arachnarok",
+     "weight": 0.15,
+     "leader": 0.8,
+     "size": [3, 14],
+     "units": [
+      { "role": "trzon", "creature": "Leśny goblin", "noArchetype": true },
+      { "role": "bestia", "creature": "Pająk arachnarok", "max": 1, "tiers": [-2, 0], "must": true },
+      { "role": "lider", "creature": "Leśny goblin szaman", "noArchetype": true, "tiers": [0, 3], "label": "Szaman" }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Nocne gobliny",
+   "category": "Zielonoskórzy",
+   "places": ["Podziemia", "Góry", "Ruiny"],
+   "description": "Zakapturzona hałastra z jaskiń i jej zębacze.",
+   "variants": [
+    {
+     "name": "Same nocne gobliny",
+     "leader": 0.5,
+     "size": [3, 16],
+     "units": [
+      { "role": "trzon", "creature": "Nocny goblin", "noArchetype": true },
+      { "role": "lider", "creature": "Nocny goblin", "archetype": "Oprych", "professions": ["Oprych", "Banita"], "tiers": [1, 7], "label": "Szef nocnych goblinów" }
+     ]
+    },
+    {
+     "name": "Gobliny z zębaczami",
+     "weight": 2,
+     "leader": 0.6,
+     "size": [3, 16],
+     "units": [
+      { "role": "trzon", "creature": "Nocny goblin", "noArchetype": true },
+      { "role": "bestia", "creature": "Zębacz jaskiniowy", "must": true },
+      { "role": "lider", "creature": "Nocny goblin", "archetype": "Oprych", "professions": ["Oprych", "Banita"], "tiers": [1, 7], "label": "Poganiacz zębaczy" }
+     ]
+    },
+    {
+     "name": "Wielkie squigi",
+     "weight": 0.6,
+     "leader": 0.6,
+     "size": [3, 14],
+     "units": [
+      { "role": "trzon", "creature": "Nocny goblin", "noArchetype": true },
+      { "role": "bestia", "creature": "Zębacz jaskiniowy" },
+      { "role": "bestia", "creature": "Wielki squig jaskiniowy", "max": 2, "tiers": [-2, 3], "must": true },
+      { "role": "bestia", "creature": "Squig miażdżyciel", "max": 1, "tiers": [-2, 3] },
+      { "role": "lider", "creature": "Nocny goblin", "archetype": "Oprych", "professions": ["Oprych"], "tiers": [1, 7], "label": "Poganiacz zębaczy" }
+     ]
+    },
+    {
+     "name": "Nocne gobliny z trollem",
+     "weight": 0.7,
+     "leader": 0.6,
+     "size": [3, 14],
+     "units": [
+      { "role": "trzon", "creature": "Nocny goblin", "noArchetype": true },
+      { "role": "wsparcie", "creature": "Troll", "max": 2, "tiers": [-2, 3], "must": true },
+      { "role": "lider", "creature": "Nocny goblin", "archetype": "Oprych", "professions": ["Oprych"], "tiers": [1, 7], "label": "Szef nocnych goblinów" }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Skaveńscy klanbracia",
+   "category": "Skaveny",
+   "places": ["Kanały", "Podziemia", "Ruiny", "Góry"],
+   "description": "Szczuroludzie jednego z klanów wojowników.",
+   "variants": [
+    {
+     "name": "Sami klanbracia",
+     "weight": 2,
+     "leader": 0.6,
+     "size": [3, 16],
+     "units": [
+      { "role": "trzon", "creature": "Klanbrat", "noArchetype": true },
+      { "role": "lider", "creature": "Klanbrat", "archetype": "Wojownik", "professions": ["Żołnierz"], "tiers": [1, 7], "label": "Kieł" }
+     ]
+    },
+    {
+     "name": "Klanbracia i szturmoszczury",
+     "weight": 2,
+     "leader": 0.7,
+     "size": [3, 16],
+     "units": [
+      { "role": "trzon", "creature": "Klanbrat", "noArchetype": true },
+      { "role": "wsparcie", "creature": "Szturmoszczur", "noArchetype": true, "tiers": [-2, 3], "must": true },
+      { "role": "lider", "creature": "Szturmoszczur", "archetype": "Wojownik", "professions": ["Żołnierz"], "tiers": [0, 6], "label": "Kieł" }
+     ]
+    },
+    {
+     "name": "Klanbracia ze szczurogrem",
+     "leader": 0.6,
+     "size": [4, 16],
+     "units": [
+      { "role": "trzon", "creature": "Klanbrat", "noArchetype": true },
+      { "role": "bestia", "creature": "Szczurogr", "max": 2, "tiers": [-2, 3], "must": true },
+      { "role": "bestia", "creature": "Olbrzymi szczur", "weight": 0.6 },
+      { "role": "lider", "creature": "Klanbrat", "archetype": "Wojownik", "professions": ["Żołnierz"], "tiers": [1, 7], "label": "Kieł" }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Klan Skryre",
+   "category": "Skaveny",
+   "places": ["Kanały", "Podziemia", "Ruiny"],
+   "description": "Szaleni inżynierowie spaczenia i ich wynalazki.",
+   "weight": 0.8,
+   "variants": [
+    {
+     "name": "Inżynier z obstawą",
+     "weight": 2,
+     "leader": 1,
+     "size": [3, 14],
+     "units": [
+      { "role": "trzon", "creature": "Klanbrat", "noArchetype": true },
+      { "role": "strzelec", "creature": "Klanbrat", "archetype": "Strzelec", "professions": ["Strzelec"], "max": 4, "tiers": [0, 5], "label": "Strzelec klanu Skryre" },
+      { "role": "lider", "creature": "Inżynier spaczenia klanu Skryre", "noArchetype": true, "tiers": [0, 3], "label": "Inżynier spaczenia" }
+     ]
+    },
+    {
+     "name": "Inżynierowie i burzogr",
+     "weight": 0.8,
+     "leader": 0.7,
+     "size": [3, 12],
+     "units": [
+      { "role": "trzon", "creature": "Klanbrat", "noArchetype": true },
+      { "role": "strzelec", "creature": "Inżynier spaczenia klanu Skryre", "noArchetype": true, "max": 2, "tiers": [-1, 3], "must": true },
+      { "role": "bestia", "creature": "Burzogr", "noArchetype": true, "max": 1, "tiers": [-2, 3], "must": true },
+      { "role": "lider", "creature": "Inżynier spaczenia klanu Skryre", "archetype": "Uczony", "professions": ["Inżynier"], "tiers": [1, 7], "label": "Mistrz inżynier" }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Klan Moulder",
+   "category": "Skaveny",
+   "places": ["Kanały", "Podziemia", "Ruiny"],
+   "description": "Hodowcy potworów i ich wściekłe stado.",
+   "weight": 0.8,
+   "variants": [
+    {
+     "name": "Poganiacz ze stadem",
+     "weight": 2,
+     "leader": 1,
+     "size": [3, 16],
+     "units": [
+      { "role": "trzon", "creature": "Olbrzymi szczur" },
+      { "role": "trzon", "creature": "Szczurowilk" },
+      { "role": "lider", "creature": "Poganiacz klanu Moulder", "noArchetype": true, "tiers": [-2, 3], "label": "Poganiacz" }
+     ]
+    },
+    {
+     "name": "Szczurogry",
+     "leader": 0.7,
+     "size": [3, 12],
+     "units": [
+      { "role": "trzon", "creature": "Szczurowilk" },
+      { "role": "wsparcie", "creature": "Poganiacz klanu Moulder", "noArchetype": true, "max": 2, "tiers": [-2, 3] },
+      { "role": "bestia", "creature": "Szczurogr", "max": 4, "tiers": [-2, 3], "must": true },
+      { "role": "lider", "creature": "Poganiacz klanu Moulder", "noArchetype": true, "tiers": [0, 3], "label": "Starszy poganiacz" }
+     ]
+    },
+    {
+     "name": "Szczurogr łamignat",
+     "weight": 0.3,
+     "leader": 0.8,
+     "size": [3, 12],
+     "units": [
+      { "role": "trzon", "creature": "Klanbrat", "noArchetype": true },
+      { "role": "bestia", "creature": "Szczurogr łamignat", "max": 1, "tiers": [-2, 3], "must": true },
+      { "role": "bestia", "creature": "Szczurowilk" },
+      { "role": "lider", "creature": "Poganiacz klanu Moulder", "noArchetype": true, "tiers": [0, 3], "label": "Poganiacz" }
+     ]
+    },
+    {
+     "name": "Unikatowy eksperyment",
+     "weight": 0.15,
+     "size": [2, 10],
+     "units": [
+      { "role": "trzon", "creature": "Olbrzymi szczur" },
+      { "role": "wsparcie", "creature": "Poganiacz klanu Moulder", "noArchetype": true, "max": 2, "tiers": [-2, 3] },
+      { "role": "bestia", "creature": "Unikatowy eksperyment klanu Moulder", "max": 1, "tiers": [-2, 2], "must": true }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Klan Eshin",
+   "category": "Skaveny",
+   "places": ["Kanały", "Miasto", "Dwór", "Port i rzeka"],
+   "description": "Skrytobójcy i szpiedzy, w których nikt nie wierzy.",
+   "weight": 0.7,
+   "variants": [
+    {
+     "name": "Skrytobójcy",
+     "leader": 0.5,
+     "size": [1, 8],
+     "units": [
+      { "role": "trzon", "creature": "Klanbrat", "archetype": "Złodziej", "professions": ["Złodziej", "Szpieg"], "tiers": [0, 7], "label": "Skrytobójca" },
+      { "role": "lider", "creature": "Klanbrat", "archetype": "Złodziej", "professions": ["Złodziej", "Szpieg"], "tiers": [2, 9], "label": "Mistrz skrytobójców" }
+     ]
+    },
+    {
+     "name": "Nocni zwiadowcy",
+     "leader": 0.5,
+     "size": [2, 10],
+     "units": [
+      { "role": "trzon", "creature": "Klanbrat", "archetype": "Zwiadowca", "professions": ["Zwiadowca"], "tiers": [0, 6], "label": "Zwiadowca klanu Eshin" },
+      { "role": "wsparcie", "creature": "Klanbrat", "archetype": "Złodziej", "professions": ["Złodziej"], "max": 2, "tiers": [0, 7], "label": "Skrytobójca" },
+      { "role": "bestia", "creature": "Olbrzymi szczur", "weight": 0.6 },
+      { "role": "lider", "creature": "Klanbrat", "archetype": "Zwiadowca", "professions": ["Zwiadowca"], "tiers": [1, 8], "label": "Przywódca zwiadu" }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Szkielety",
+   "category": "Nieumarli",
+   "places": ["Cmentarz", "Ruiny", "Podziemia", "Pustkowia"],
+   "description": "Klekoczące szeregi dawno poległych.",
+   "weight": 1.5,
+   "variants": [
+    {
+     "name": "Same szkielety",
+     "weight": 2,
+     "leader": 0.2,
+     "size": [2, 16],
+     "units": [
+      { "role": "trzon", "creature": "Szkielet", "tiers": [0, 2] },
+      { "role": "lider", "creature": "Szkielet", "tiers": [1, 2], "label": "Dowódca szkieletów" }
+     ]
+    },
+    {
+     "name": "Szkielety z czempionem",
+     "leader": 1,
+     "size": [2, 16],
+     "units": [
+      { "role": "trzon", "creature": "Szkielet", "tiers": [0, 2] },
+      { "role": "lider", "creature": "Szkieletowy czempion", "weight": 0.6, "tiers": [0, 3] }
+     ]
+    },
+    {
+     "name": "Szkielety i wilki",
+     "leader": 0.4,
+     "size": [3, 14],
+     "units": [
+      { "role": "trzon", "creature": "Szkielet", "tiers": [0, 2] },
+      { "role": "bestia", "creature": "Upiorny wilk", "tiers": [-2, 3], "must": true },
+      { "role": "lider", "creature": "Szkieletowy czempion", "weight": 0.6, "tiers": [0, 3] }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Zombi",
+   "category": "Nieumarli",
+   "places": ["Cmentarz", "Wieś", "Bagna", "Ruiny", "Podziemia"],
+   "description": "Powolne, gnijące i zawsze jest ich więcej.",
+   "weight": 1.5,
+   "variants": [
+    {
+     "name": "Same zombi",
+     "weight": 2,
+     "size": [2, 16],
+     "units": [
+      { "role": "trzon", "creature": "Zombi" }
+     ]
+    },
+    {
+     "name": "Zombi i zszywańcy",
+     "size": [3, 16],
+     "units": [
+      { "role": "trzon", "creature": "Zombi" },
+      { "role": "wsparcie", "creature": "Zszywańcy", "must": true }
+     ]
+    },
+    {
+     "name": "Zombi i szkielety",
+     "leader": 0.2,
+     "size": [3, 16],
+     "units": [
+      { "role": "trzon", "creature": "Zombi", "must": true },
+      { "role": "trzon", "creature": "Szkielet", "tiers": [0, 2], "must": true },
+      { "role": "lider", "creature": "Szkieletowy czempion", "weight": 0.6, "tiers": [0, 3] }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Ghule",
+   "category": "Nieumarli",
+   "places": ["Cmentarz", "Podziemia", "Ruiny", "Kanały"],
+   "description": "Zdziczali ludożercy z krypt.",
+   "variants": [
+    {
+     "name": "Stado ghuli",
+     "weight": 2,
+     "leader": 0.3,
+     "size": [2, 14],
+     "units": [
+      { "role": "trzon", "creature": "Ghul z krypt" },
+      { "role": "lider", "creature": "Ghul z krypt", "tiers": [1, 3], "label": "Przewodnik stada" }
+     ]
+    },
+    {
+     "name": "Ghule i Groza Krypt",
+     "weight": 0.4,
+     "leader": 1,
+     "size": [3, 14],
+     "units": [
+      { "role": "trzon", "creature": "Ghul z krypt" },
+      { "role": "lider", "creature": "Groza Krypt", "tiers": [-2, 3], "label": "Groza Krypt" }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Strażnicy kurhanu",
+   "category": "Nieumarli",
+   "places": ["Cmentarz", "Ruiny", "Pustkowia"],
+   "description": "Pradawni władcy budzeni przez rabusiów.",
+   "variants": [
+    {
+     "name": "Widmo i szkielety",
+     "weight": 2,
+     "leader": 1,
+     "size": [2, 14],
+     "units": [
+      { "role": "trzon", "creature": "Szkielet", "tiers": [0, 2] },
+      { "role": "lider", "creature": "Widmo z kurhanu", "tiers": [-2, 3], "label": "Pan kurhanu" }
+     ]
+    },
+    {
+     "name": "Upiory z kurhanu",
+     "leader": 0.7,
+     "size": [3, 12],
+     "units": [
+      { "role": "trzon", "creature": "Szkielet", "tiers": [0, 2] },
+      { "role": "wsparcie", "creature": "Upiór", "tiers": [-2, 3], "must": true },
+      { "role": "bestia", "creature": "Zmora", "weight": 0.5, "max": 2, "tiers": [-2, 3] },
+      { "role": "lider", "creature": "Widmo z kurhanu", "tiers": [-1, 3], "label": "Pan kurhanu" }
+     ]
+    },
+    {
+     "name": "Nieumarli rycerze",
+     "weight": 0.5,
+     "leader": 0.6,
+     "size": [2, 12],
+     "units": [
+      { "role": "trzon", "creature": "Szkielet", "tiers": [0, 2] },
+      { "role": "wsparcie", "creature": "Nieumarły rycerz (upiór)", "max": 4, "tiers": [-2, 3], "must": true },
+      { "role": "bestia", "creature": "Zmora", "max": 3, "tiers": [-2, 3] },
+      { "role": "lider", "creature": "Nieumarły rycerz (upiór)", "tiers": [0, 3], "label": "Władca upiornych rycerzy" }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Nekromanta i ożywieńcy",
+   "category": "Nieumarli",
+   "places": ["Cmentarz", "Ruiny", "Podziemia", "Wieś", "Bagna"],
+   "description": "Ktoś tu budzi umarłych.",
+   "weight": 1.5,
+   "variants": [
+    {
+     "name": "Nekromanta i zombi",
+     "weight": 2,
+     "leader": 1,
+     "size": [3, 16],
+     "units": [
+      { "role": "trzon", "creature": "Zombi" },
+      { "role": "wsparcie", "creature": "Szkielet", "tiers": [0, 2] },
+      { "role": "lider", "archetype": "Czarodziej", "race": "Człowiek", "professions": ["Spirytysta"], "tiers": [2, 7], "label": "Nekromanta", "traits": ["Rzucanie Czarów (Nekromancji)"] }
+     ]
+    },
+    {
+     "name": "Nekromanta i szkielety",
+     "weight": 2,
+     "leader": 1,
+     "size": [3, 16],
+     "units": [
+      { "role": "trzon", "creature": "Szkielet", "tiers": [0, 2] },
+      { "role": "bestia", "creature": "Upiorny wilk", "max": 3, "tiers": [-2, 3] },
+      { "role": "lider", "archetype": "Czarodziej", "race": "Człowiek", "professions": ["Spirytysta"], "tiers": [2, 7], "label": "Nekromanta", "traits": ["Rzucanie Czarów (Nekromancji)"] }
+     ]
+    },
+    {
+     "name": "Uczniowie nekromanty",
+     "leader": 1,
+     "size": [3, 14],
+     "units": [
+      { "role": "trzon", "creature": "Zombi" },
+      { "role": "wsparcie", "creature": "Zszywańcy" },
+      { "role": "wsparcie", "archetype": "Złodziej", "race": "Człowiek", "professions": ["Hiena Cmentarna"], "max": 2, "tiers": [0, 4] },
+      { "role": "magia", "archetype": "Czarodziej", "race": "Człowiek", "professions": ["Spirytysta"], "max": 1, "tiers": [0, 4], "label": "Uczeń nekromanty", "traits": ["Rzucanie Czarów (Nekromancji)"], "must": true },
+      { "role": "lider", "archetype": "Czarodziej", "race": "Człowiek", "professions": ["Spirytysta"], "tiers": [2, 7], "label": "Nekromanta", "traits": ["Rzucanie Czarów (Nekromancji)"] }
+     ]
+    },
+    {
+     "name": "Nekromanta i simulakrum",
+     "weight": 0.5,
+     "leader": 1,
+     "size": [2, 12],
+     "units": [
+      { "role": "trzon", "creature": "Szkielet", "tiers": [0, 2] },
+      { "role": "wsparcie", "creature": "Simulakrum", "max": 2, "tiers": [-2, 3], "must": true },
+      { "role": "wsparcie", "creature": "Zszywańcy" },
+      { "role": "lider", "archetype": "Czarodziej", "race": "Człowiek", "professions": ["Spirytysta"], "tiers": [2, 7], "label": "Nekromanta", "traits": ["Rzucanie Czarów (Nekromancji)"] }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Duchy",
+   "category": "Nieumarli",
+   "places": ["Cmentarz", "Ruiny", "Dwór", "Bagna"],
+   "description": "Niespokojne dusze uwięzione przez krzywdę.",
+   "variants": [
+    {
+     "name": "Błąkające się duchy",
+     "weight": 2,
+     "leader": 0.3,
+     "size": [1, 10],
+     "units": [
+      { "role": "trzon", "creature": "Duch" },
+      { "role": "lider", "creature": "Duch", "tiers": [1, 3], "label": "Mściwy duch" }
+     ]
+    },
+    {
+     "name": "Duchy i płaczka",
+     "leader": 1,
+     "size": [2, 10],
+     "units": [
+      { "role": "trzon", "creature": "Duch" },
+      { "role": "lider", "creature": "Upiorna płaczka", "tiers": [-2, 3], "label": "Upiorna płaczka" }
+     ]
+    },
+    {
+     "name": "Klątwiec i duchy",
+     "weight": 0.5,
+     "leader": 1,
+     "size": [2, 10],
+     "units": [
+      { "role": "trzon", "creature": "Duch" },
+      { "role": "wsparcie", "creature": "Zastęp Duchów", "weight": 0.5, "max": 1, "tiers": [-2, 3] },
+      { "role": "wsparcie", "creature": "Widmowy Rumak", "weight": 0.5, "max": 2, "tiers": [-2, 3] },
+      { "role": "lider", "creature": "Klątwiec", "tiers": [-2, 3], "label": "Klątwiec" }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Wampir i jego dwór",
+   "category": "Wampiry",
+   "places": ["Dwór", "Ruiny", "Cmentarz", "Miasto"],
+   "description": "Arystokrata nocy, śmiertelni słudzy i umarła straż.",
+   "weight": 0.8,
+   "variants": [
+    {
+     "name": "Słudzy wampira",
+     "leader": 0.7,
+     "size": [2, 12],
+     "units": [
+      { "role": "trzon", "archetype": "Oprych", "race": "Człowiek", "professions": ["Oprych", "Rekietierka"], "tiers": [0, 5] },
+      { "role": "trzon", "archetype": "Strażnik", "race": "Człowiek", "professions": ["Ochroniarz"], "weight": 0.7, "tiers": [0, 5] },
+      { "role": "wsparcie", "creature": "Wielbiciel albo Dziewica", "noArchetype": true, "weight": 0.5, "max": 2, "tiers": [-2, 3] },
+      { "role": "lider", "creature": "Wampir", "tiers": [-1, 6], "label": "Wampir" }
+     ]
+    },
+    {
+     "name": "Wampir i szkielety",
+     "weight": 1.5,
+     "leader": 1,
+     "size": [2, 14],
+     "units": [
+      { "role": "trzon", "creature": "Szkielet", "tiers": [0, 2] },
+      { "role": "wsparcie", "creature": "Szkieletowy czempion", "weight": 0.5, "max": 2 },
+      { "role": "bestia", "creature": "Upiorny wilk", "max": 3, "tiers": [-2, 3] },
+      { "role": "lider", "creature": "Wampir", "tiers": [-1, 6], "label": "Wampir" }
+     ]
+    },
+    {
+     "name": "Sylwańska straż",
+     "weight": 0.8,
+     "leader": 0.8,
+     "size": [2, 14],
+     "units": [
+      { "role": "trzon", "creature": "Zombi" },
+      { "role": "wsparcie", "creature": "Sylwański Pospolitak", "noArchetype": true, "tiers": [-2, 3], "must": true },
+      { "role": "bestia", "creature": "Wilk Zagłady", "max": 3, "tiers": [-2, 3] },
+      { "role": "lider", "creature": "Wampir", "tiers": [-1, 6], "label": "Wampir" }
+     ]
+    },
+    {
+     "name": "Wampiry",
+     "weight": 0.3,
+     "size": [1, 4],
+     "units": [
+      { "role": "trzon", "creature": "Wampir", "tiers": [-1, 6] }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Władca ghuli",
+   "category": "Wampiry",
+   "places": ["Cmentarz", "Podziemia", "Ruiny", "Kanały"],
+   "description": "Zdziczały krwiopijca na czele stada z krypt.",
+   "weight": 0.6,
+   "variants": [
+    {
+     "name": "Wampir i ghule",
+     "weight": 2,
+     "leader": 1,
+     "size": [3, 14],
+     "units": [
+      { "role": "trzon", "creature": "Ghul z krypt" },
+      { "role": "wsparcie", "creature": "Groza Krypt", "weight": 0.4, "max": 1, "tiers": [-2, 3] },
+      { "role": "lider", "creature": "Wampir", "archetype": "Oprych", "tiers": [-1, 6], "label": "Władca ghuli" }
+     ]
+    },
+    {
+     "name": "Bestie nocy",
+     "weight": 0.4,
+     "leader": 0.4,
+     "size": [2, 12],
+     "units": [
+      { "role": "trzon", "creature": "Ghul z krypt" },
+      { "role": "bestia", "creature": "Vargheist", "max": 2, "tiers": [-2, 3] },
+      { "role": "bestia", "creature": "Varghulf", "max": 1, "tiers": [-2, 3] },
+      { "role": "lider", "creature": "Wampir", "archetype": "Oprych", "tiers": [-1, 6], "label": "Władca ghuli" }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Zwierzoludzie",
+   "category": "Chaos",
+   "places": ["Las", "Trakt", "Wieś", "Ruiny", "Bagna"],
+   "description": "Rogata horda z serca puszczy.",
+   "weight": 1.5,
+   "variants": [
+    {
+     "name": "Ungory",
+     "weight": 1.5,
+     "leader": 0.5,
+     "size": [3, 14],
+     "units": [
+      { "role": "trzon", "creature": "Ungor", "noArchetype": true },
+      { "role": "strzelec", "creature": "Ungor Najeźdźca", "noArchetype": true, "tiers": [-2, 3] },
+      { "role": "lider", "creature": "Ungor", "archetype": "Zwiadowca", "professions": ["Najeźdźca Ungorów"], "tiers": [1, 8], "label": "Przywódca ungorów" }
+     ]
+    },
+    {
+     "name": "Ungory i gory",
+     "weight": 2,
+     "leader": 0.7,
+     "size": [3, 16],
+     "units": [
+      { "role": "trzon", "creature": "Ungor", "noArchetype": true },
+      { "role": "wsparcie", "creature": "Gor", "noArchetype": true, "tiers": [-2, 3], "must": true },
+      { "role": "strzelec", "creature": "Ungor Najeźdźca", "noArchetype": true, "weight": 0.6, "tiers": [-2, 3] },
+      { "role": "lider", "creature": "Gor", "archetype": "Wojownik", "professions": ["Bestigor"], "tiers": [0, 7], "label": "Przywódca stada" }
+     ]
+    },
+    {
+     "name": "Stado szamana",
+     "leader": 0.5,
+     "size": [3, 16],
+     "units": [
+      { "role": "trzon", "creature": "Ungor", "noArchetype": true },
+      { "role": "wsparcie", "creature": "Gor", "noArchetype": true, "tiers": [-2, 3] },
+      { "role": "magia", "creature": "Szaman rykowców", "noArchetype": true, "max": 1, "tiers": [-2, 3], "label": "Szaman", "must": true },
+      { "role": "wsparcie", "creature": "Centigor", "noArchetype": true, "weight": 0.5, "max": 2, "tiers": [-2, 3] },
+      { "role": "lider", "creature": "Bestigor", "noArchetype": true, "tiers": [-2, 3], "label": "Przywódca stada" }
+     ]
+    },
+    {
+     "name": "Minotaury",
+     "weight": 0.5,
+     "leader": 0.2,
+     "size": [2, 12],
+     "units": [
+      { "role": "trzon", "creature": "Ungor", "noArchetype": true },
+      { "role": "wsparcie", "creature": "Minotaur", "max": 4, "tiers": [-2, 3], "must": true },
+      { "role": "lider", "creature": "Krwawokopyty", "noArchetype": true, "tiers": [-2, 3], "label": "Krwawokopyty" }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Starsze stado",
+   "category": "Chaos",
+   "places": ["Las", "Pustkowia"],
+   "description": "Wojenna horda najgroźniejszych zwierzoludzi.",
+   "weight": 0.5,
+   "variants": [
+    {
+     "name": "Bestigory",
+     "weight": 2,
+     "leader": 0.7,
+     "size": [3, 14],
+     "units": [
+      { "role": "trzon", "creature": "Gor", "noArchetype": true, "tiers": [-2, 3] },
+      { "role": "wsparcie", "creature": "Bestigor", "noArchetype": true, "tiers": [-2, 3], "must": true },
+      { "role": "magia", "creature": "Wielki Szaman Rykowców", "noArchetype": true, "max": 1, "tiers": [-2, 3], "label": "Wielki szaman" },
+      { "role": "lider", "creature": "Wargor", "noArchetype": true, "tiers": [-2, 3], "label": "Wargor" }
+     ]
+    },
+    {
+     "name": "Centigory",
+     "leader": 0.4,
+     "size": [1, 8],
+     "units": [
+      { "role": "trzon", "creature": "Centigor", "noArchetype": true, "tiers": [-2, 3] },
+      { "role": "wsparcie", "creature": "Kłogor" },
+      { "role": "lider", "creature": "Centigor", "noArchetype": true, "tiers": [1, 3], "label": "Przywódca centigorów" }
+     ]
+    },
+    {
+     "name": "Byki Zagłady",
+     "weight": 0.5,
+     "leader": 0.5,
+     "size": [1, 6],
+     "units": [
+      { "role": "trzon", "creature": "Minotaur", "tiers": [-2, 3] },
+      { "role": "wsparcie", "creature": "Krwawy Byk", "noArchetype": true, "max": 1, "tiers": [-2, 2], "must": true },
+      { "role": "lider", "creature": "Krwawokopyty", "noArchetype": true, "tiers": [-2, 3], "label": "Krwawokopyty" }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Kult Chaosu",
+   "category": "Chaos",
+   "places": ["Miasto", "Kanały", "Dwór", "Port i rzeka", "Podziemia"],
+   "description": "Szanowani obywatele w kapturach, z nożami w dłoniach.",
+   "weight": 1.5,
+   "variants": [
+    {
+     "name": "Kultyści",
+     "weight": 2,
+     "leader": 0.6,
+     "size": [3, 14],
+     "units": [
+      { "role": "trzon", "creature": "Kultysta", "noArchetype": true },
+      { "role": "lider", "creature": "Kultysta", "archetype": "Szlachcic", "professions": ["Szlachcic", "Doradca"], "tiers": [1, 7], "label": "Mistrz kultu" }
+     ]
+    },
+    {
+     "name": "Kultyści i mutanci",
+     "weight": 2,
+     "leader": 0.6,
+     "size": [3, 14],
+     "units": [
+      { "role": "trzon", "creature": "Kultysta", "noArchetype": true },
+      { "role": "wsparcie", "creature": "Mutant", "noArchetype": true, "must": true },
+      { "role": "magia", "creature": "Kultysta", "archetype": "Czarownik", "professions": ["Czarownica"], "max": 1, "tiers": [0, 6], "label": "Czarownik kultu" },
+      { "role": "lider", "creature": "Kultysta", "archetype": "Uczony", "professions": ["Uczony", "Medyczka"], "tiers": [1, 7], "label": "Mistrz kultu" }
+     ]
+    },
+    {
+     "name": "Zbrojne ramię kultu",
+     "leader": 0.7,
+     "size": [3, 12],
+     "units": [
+      { "role": "trzon", "creature": "Kultysta", "archetype": "Oprych", "professions": ["Oprych", "Rekietierka"], "tiers": [0, 6] },
+      { "role": "wsparcie", "creature": "Kultysta", "archetype": "Wojownik", "professions": ["Ochroniarz", "Żołnierz"], "tiers": [0, 6] },
+      { "role": "bestia", "creature": "Pomiot Chaosu", "weight": 0.4, "max": 1, "tiers": [-2, 3] },
+      { "role": "lider", "creature": "Kultysta", "archetype": "Czarownik", "professions": ["Czarownica"], "tiers": [2, 8], "label": "Mistrz kultu" }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Kult w lesie",
+   "category": "Chaos",
+   "places": ["Las", "Wieś", "Bagna"],
+   "description": "Rytuał pod Morrsliebem, z dala od świątyń.",
+   "variants": [
+    {
+     "name": "Wyznawcy Zwodniczego Księżyca",
+     "leader": 0.6,
+     "size": [3, 12],
+     "units": [
+      { "role": "trzon", "creature": "Kultysta", "noArchetype": true },
+      { "role": "strzelec", "creature": "Kultysta Zwodniczego Księżyca", "noArchetype": true, "tiers": [-1, 3] },
+      { "role": "lider", "creature": "Kultysta Zwodniczego Księżyca", "noArchetype": true, "tiers": [1, 3], "label": "Przywódca kultu" }
+     ]
+    },
+    {
+     "name": "Kult i wilkoskóry",
+     "weight": 0.3,
+     "size": [3, 12],
+     "units": [
+      { "role": "trzon", "creature": "Kultysta", "noArchetype": true },
+      { "role": "strzelec", "creature": "Kultysta Zwodniczego Księżyca", "noArchetype": true, "tiers": [-1, 3] },
+      { "role": "bestia", "creature": "Wilkoskóry", "max": 1, "tiers": [-2, 3], "must": true }
+     ]
+    },
+    {
+     "name": "Wieśniacy na rozstajach",
+     "leader": 0.7,
+     "size": [3, 14],
+     "units": [
+      { "role": "trzon", "creature": "Kultysta", "archetype": "Chłop", "professions": ["Chłopka", "Zielarka"], "tiers": [0, 5] },
+      { "role": "wsparcie", "creature": "Mutant", "noArchetype": true, "max": 4 },
+      { "role": "lider", "creature": "Kultysta", "archetype": "Czarownik", "professions": ["Czarownica"], "tiers": [1, 7], "label": "Przywódczyni kultu" }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Mutanci",
+   "category": "Chaos",
+   "places": ["Las", "Kanały", "Trakt", "Bagna", "Ruiny"],
+   "description": "Wygnańcy naznaczeni spaczeniem.",
+   "variants": [
+    {
+     "name": "Banda mutantów",
+     "weight": 2,
+     "leader": 0.5,
+     "size": [2, 14],
+     "units": [
+      { "role": "trzon", "creature": "Mutant", "noArchetype": true },
+      { "role": "lider", "creature": "Mutant", "archetype": "Oprych", "professions": ["Banita", "Oprych"], "tiers": [1, 7], "label": "Herszt mutantów" }
+     ]
+    },
+    {
+     "name": "Mutanci i banici",
+     "leader": 0.5,
+     "size": [3, 14],
+     "units": [
+      { "role": "trzon", "creature": "Mutant", "noArchetype": true },
+      { "role": "wsparcie", "archetype": "Oprych", "race": "Człowiek", "professions": ["Banita"], "tiers": [0, 5], "must": true },
+      { "role": "strzelec", "archetype": "Strzelec", "race": "Człowiek", "professions": ["Banita"], "max": 3, "tiers": [0, 5] },
+      { "role": "lider", "creature": "Mutant", "archetype": "Oprych", "professions": ["Banita"], "tiers": [1, 7], "label": "Herszt mutantów" }
+     ]
+    },
+    {
+     "name": "Mutanci i pomiot",
+     "weight": 0.6,
+     "size": [2, 12],
+     "units": [
+      { "role": "trzon", "creature": "Mutant", "noArchetype": true },
+      { "role": "bestia", "creature": "Pomiot Chaosu", "max": 2, "tiers": [-2, 3], "must": true },
+      { "role": "wsparcie", "creature": "Śluz Chaosu", "weight": 0.4, "max": 1, "tiers": [-2, 3] }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maruderzy Chaosu",
+   "category": "Chaos",
+   "places": ["Pustkowia", "Morze i wybrzeże", "Wieś", "Obóz wojskowy", "Góry"],
+   "description": "Barbarzyńcy z Północy na łupieżczym rejzie.",
+   "variants": [
+    {
+     "name": "Łupieżcy",
+     "weight": 2,
+     "leader": 0.6,
+     "size": [2, 12],
+     "units": [
+      { "role": "trzon", "creature": "Maruder Łowca", "noArchetype": true, "tiers": [-2, 3] },
+      { "role": "wsparcie", "creature": "Maruder Chaosu", "noArchetype": true, "tiers": [-2, 3] },
+      { "role": "bestia", "creature": "Ogar Chaosu", "max": 4, "tiers": [-2, 3] },
+      { "role": "lider", "creature": "Czempion Maruderów", "noArchetype": true, "tiers": [-2, 3], "label": "Czempion" }
+     ]
+    },
+    {
+     "name": "Horda",
+     "leader": 0.6,
+     "size": [2, 14],
+     "units": [
+      { "role": "trzon", "creature": "Maruder Chaosu", "noArchetype": true, "tiers": [-2, 3] },
+      { "role": "wsparcie", "creature": "Maruder Berserker", "noArchetype": true, "tiers": [-2, 3] },
+      { "role": "magia", "creature": "Czarnoksiężnik Chaosu", "noArchetype": true, "weight": 0.6, "max": 1, "tiers": [-2, 3] },
+      { "role": "lider", "creature": "Wódz Maruderów", "noArchetype": true, "tiers": [-2, 2], "label": "Wódz" }
+     ]
+    },
+    {
+     "name": "Konni maruderzy",
+     "weight": 0.8,
+     "leader": 0.6,
+     "size": [2, 10],
+     "units": [
+      { "role": "trzon", "creature": "Konny Maruder", "noArchetype": true, "tiers": [-2, 3] },
+      { "role": "bestia", "creature": "Ogar Chaosu", "tiers": [-2, 3] },
+      { "role": "lider", "creature": "Mistrz Jeźdźców", "noArchetype": true, "tiers": [-1, 3], "label": "Mistrz jeźdźców" }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Wojownicy Chaosu",
+   "category": "Chaos",
+   "places": ["Pustkowia", "Ruiny", "Obóz wojskowy"],
+   "description": "Zakuci w stal słudzy Mrocznych Bogów.",
+   "weight": 0.6,
+   "variants": [
+    {
+     "name": "Wojownicy i maruderzy",
+     "weight": 2,
+     "leader": 0.7,
+     "size": [2, 12],
+     "units": [
+      { "role": "trzon", "creature": "Maruder Chaosu", "noArchetype": true, "tiers": [-2, 3] },
+      { "role": "wsparcie", "creature": "Wojownik Chaosu", "noArchetype": true, "tiers": [-2, 3], "must": true },
+      { "role": "wsparcie", "creature": "Wyklęty", "noArchetype": true, "weight": 0.4, "max": 2, "tiers": [-2, 3] },
+      { "role": "lider", "creature": "Aspirujący Czempion", "noArchetype": true, "tiers": [-2, 3], "label": "Aspirujący czempion" }
+     ]
+    },
+    {
+     "name": "Wojownicy Chaosu",
+     "leader": 0.6,
+     "size": [1, 10],
+     "units": [
+      { "role": "trzon", "creature": "Wojownik Chaosu", "noArchetype": true, "tiers": [-2, 3] },
+      { "role": "wsparcie", "creature": "Rycerz Chaosu", "noArchetype": true, "max": 3, "tiers": [-2, 3] },
+      { "role": "magia", "creature": "Czarnoksiężnik Chaosu", "noArchetype": true, "max": 1, "tiers": [-2, 3] },
+      { "role": "lider", "creature": "Wybraniec Chaosu", "noArchetype": true, "tiers": [-2, 2], "label": "Wybraniec Chaosu" }
+     ]
+    },
+    {
+     "name": "Bestie wojny",
+     "weight": 0.6,
+     "leader": 0.5,
+     "size": [2, 12],
+     "units": [
+      { "role": "trzon", "creature": "Maruder Chaosu", "noArchetype": true, "tiers": [-2, 3] },
+      { "role": "bestia", "creature": "Ogar Chaosu", "tiers": [-2, 3], "must": true },
+      { "role": "bestia", "creature": "Troll Chaosu", "max": 2, "tiers": [-2, 3] },
+      { "role": "wsparcie", "creature": "Ogr, Wojownik Chaosu", "noArchetype": true, "max": 2, "tiers": [-2, 3] },
+      { "role": "lider", "creature": "Czempion Maruderów", "noArchetype": true, "tiers": [-1, 3], "label": "Czempion" }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Słudzy Khorne'a",
+   "category": "Chaos",
+   "places": ["Ruiny", "Pustkowia", "Podziemia", "Las"],
+   "description": "Krew dla Boga Krwi, czaszki dla jego tronu.",
+   "weight": 0.6,
+   "variants": [
+    {
+     "name": "Krwawi wyznawcy",
+     "weight": 2,
+     "leader": 0.6,
+     "size": [2, 12],
+     "units": [
+      { "role": "trzon", "creature": "Kultysta", "archetype": "Oprych", "professions": ["Oprych", "Gladiator"], "tiers": [0, 7] },
+      { "role": "wsparcie", "creature": "Maruder Berserker", "noArchetype": true, "tiers": [-2, 3] },
+      { "role": "lider", "creature": "Kultysta", "archetype": "Wojownik", "professions": ["Gladiator", "Żołnierz"], "tiers": [2, 9], "label": "Czempion krwi" }
+     ]
+    },
+    {
+     "name": "Wojownicy Khorne'a",
+     "leader": 0.6,
+     "size": [2, 10],
+     "units": [
+      { "role": "trzon", "creature": "Maruder Berserker", "noArchetype": true, "tiers": [-2, 3] },
+      { "role": "wsparcie", "creature": "Wojownik Chaosu", "noArchetype": true, "tiers": [-2, 3], "must": true },
+      { "role": "bestia", "creature": "Ogar Khorne'a", "max": 3, "tiers": [-2, 3] },
+      { "role": "lider", "creature": "Miażdżyczaszka Khorne'a", "noArchetype": true, "tiers": [-2, 3], "label": "Czempion Khorne'a" }
+     ]
+    },
+    {
+     "name": "Demony Khorne'a",
+     "weight": 0.5,
+     "leader": 0.1,
+     "size": [1, 8],
+     "units": [
+      { "role": "trzon", "creature": "Ogar Khorne'a", "tiers": [-2, 3] },
+      { "role": "wsparcie", "creature": "Krwiopuszcz Khorna", "tiers": [-2, 3] },
+      { "role": "bestia", "creature": "Juggernaut Khorne’a", "weight": 0.3, "max": 1, "tiers": [-2, 1] },
+      { "role": "lider", "creature": "Książę demonów Khorne’a", "tiers": [-2, 0], "label": "Książę demonów" }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Słudzy Nurgle'a",
+   "category": "Chaos",
+   "places": ["Ruiny", "Pustkowia", "Podziemia", "Las", "Bagna", "Kanały", "Cmentarz"],
+   "description": "Zaraza jako dar kochającego dziadunia.",
+   "weight": 0.7,
+   "variants": [
+    {
+     "name": "Zadżumieni wyznawcy",
+     "weight": 2,
+     "leader": 0.6,
+     "size": [3, 14],
+     "units": [
+      { "role": "trzon", "creature": "Kultysta", "archetype": "Chłop", "professions": ["Żebrak", "Chłopka"], "tiers": [0, 5] },
+      { "role": "wsparcie", "creature": "Mutant", "noArchetype": true },
+      { "role": "bestia", "creature": "Nurgling", "tiers": [-1, 3] },
+      { "role": "lider", "creature": "Kultysta", "archetype": "Uczony", "professions": ["Medyczka"], "tiers": [1, 8], "label": "Apostoł zarazy" }
+     ]
+    },
+    {
+     "name": "Demony Nurgle'a",
+     "leader": 0.1,
+     "size": [2, 14],
+     "units": [
+      { "role": "trzon", "creature": "Nurgling", "tiers": [-1, 3] },
+      { "role": "wsparcie", "creature": "Zarazonośca Nurgle’a", "tiers": [-2, 3] },
+      { "role": "bestia", "creature": "Mucha Zgnilizny", "weight": 0.4, "max": 2, "tiers": [-2, 3] },
+      { "role": "lider", "creature": "Książę demonów Nurgle’a", "tiers": [-2, 0], "label": "Książę demonów" }
+     ]
+    },
+    {
+     "name": "Rycerze zarazy",
+     "weight": 0.5,
+     "leader": 0.4,
+     "size": [2, 12],
+     "units": [
+      { "role": "trzon", "creature": "Nurgling", "tiers": [-1, 3] },
+      { "role": "wsparcie", "creature": "Wojownik Chaosu", "noArchetype": true, "tiers": [-2, 3] },
+      { "role": "wsparcie", "creature": "Rycerz Zarazy Nurgle'a", "noArchetype": true, "max": 3, "tiers": [-2, 3], "must": true },
+      { "role": "lider", "creature": "Zwiastun Śmierci Nurgle'a", "noArchetype": true, "tiers": [-2, 1], "label": "Zwiastun Śmierci" }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Słudzy Slaanesha",
+   "category": "Chaos",
+   "places": ["Ruiny", "Pustkowia", "Podziemia", "Las", "Dwór", "Miasto"],
+   "description": "Rozkosz, ból i zepsute piękno.",
+   "weight": 0.6,
+   "variants": [
+    {
+     "name": "Wytworny kult",
+     "weight": 2,
+     "leader": 0.7,
+     "size": [3, 12],
+     "units": [
+      { "role": "trzon", "creature": "Kultysta", "archetype": "Szlachcic", "professions": ["Szlachcic", "Zwadźca"], "tiers": [0, 6] },
+      { "role": "wsparcie", "creature": "Kultysta", "archetype": "Chłop", "professions": ["Służąca"], "tiers": [0, 5] },
+      { "role": "lider", "creature": "Kultysta", "archetype": "Szlachcic", "professions": ["Szlachcic", "Zwadźca"], "tiers": [2, 8], "label": "Mistrz rozkoszy" }
+     ]
+    },
+    {
+     "name": "Kult i demonetka",
+     "weight": 0.7,
+     "leader": 0.6,
+     "size": [2, 12],
+     "units": [
+      { "role": "trzon", "creature": "Kultysta", "noArchetype": true },
+      { "role": "wsparcie", "creature": "Demonetka Slaanesha", "max": 2, "tiers": [-2, 3], "must": true },
+      { "role": "lider", "creature": "Kultysta", "archetype": "Szlachcic", "professions": ["Szlachcic"], "tiers": [2, 8], "label": "Mistrz rozkoszy" }
+     ]
+    },
+    {
+     "name": "Demony Slaanesha",
+     "weight": 0.4,
+     "leader": 0.1,
+     "size": [1, 8],
+     "units": [
+      { "role": "trzon", "creature": "Demonetka Slaanesha", "tiers": [-2, 3] },
+      { "role": "bestia", "creature": "Rumak Slaanesha", "max": 2, "tiers": [-2, 3] },
+      { "role": "lider", "creature": "Książę demonów Slaanesha", "tiers": [-2, 0], "label": "Książę demonów" }
+     ]
+    },
+    {
+     "name": "Piekielni rycerze",
+     "weight": 0.25,
+     "leader": 0.4,
+     "size": [1, 8],
+     "units": [
+      { "role": "trzon", "creature": "Demonetka Slaanesha", "tiers": [-2, 3] },
+      { "role": "wsparcie", "creature": "Piekielny Rycerz Slaanesha", "noArchetype": true, "max": 3, "tiers": [-2, 3], "must": true },
+      { "role": "lider", "creature": "Diabelski Rycerz Slaanesha", "noArchetype": true, "tiers": [-2, 2], "label": "Diabelski Rycerz" }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Słudzy Tzeentcha",
+   "category": "Chaos",
+   "places": ["Ruiny", "Pustkowia", "Podziemia", "Las", "Miasto"],
+   "description": "Spiskowcy Pana Przemian i barwny ogień z Pustki.",
+   "weight": 0.6,
+   "variants": [
+    {
+     "name": "Tajne sprzysiężenie",
+     "weight": 2,
+     "leader": 0.7,
+     "size": [3, 12],
+     "units": [
+      { "role": "trzon", "creature": "Kultysta", "noArchetype": true },
+      { "role": "wsparcie", "creature": "Kultysta", "archetype": "Uczony", "professions": ["Uczony", "Prawniczka", "Aptekarka"], "tiers": [0, 6] },
+      { "role": "magia", "creature": "Kultysta", "archetype": "Czarownik", "professions": ["Czarownica"], "max": 2, "tiers": [0, 6], "label": "Czarownik kultu" },
+      { "role": "lider", "creature": "Kultysta", "archetype": "Czarownik", "professions": ["Czarownica"], "tiers": [2, 9], "label": "Mistrz sprzysiężenia" }
+     ]
+    },
+    {
+     "name": "Kult i horrory",
+     "leader": 0.6,
+     "size": [2, 12],
+     "units": [
+      { "role": "trzon", "creature": "Kultysta", "noArchetype": true },
+      { "role": "wsparcie", "creature": "Różowy Horror Tzeentcha", "max": 4, "tiers": [-2, 3], "must": true },
+      { "role": "lider", "creature": "Czarnoksiężnik Chaosu", "noArchetype": true, "tiers": [-2, 3], "label": "Czarnoksiężnik" }
+     ]
+    },
+    {
+     "name": "Demony Tzeentcha",
+     "weight": 0.6,
+     "leader": 0.1,
+     "size": [1, 10],
+     "units": [
+      { "role": "trzon", "creature": "Różowy Horror Tzeentcha", "tiers": [-2, 3] },
+      { "role": "bestia", "creature": "Dysk Tzeentcha", "max": 2, "tiers": [-2, 3] },
+      { "role": "lider", "creature": "Książę demonów Tzeentcha", "tiers": [-2, 0], "label": "Książę demonów" }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Krasnoludy Chaosu",
+   "category": "Chaos",
+   "places": ["Góry", "Pustkowia", "Podziemia"],
+   "description": "Słudzy Hashuta: niewolnicy, kuźnie i ogień.",
+   "weight": 0.3,
+   "variants": [
+    {
+     "name": "Łowcy niewolników",
+     "weight": 2,
+     "leader": 0.7,
+     "size": [3, 14],
+     "units": [
+      { "role": "trzon", "creature": "Goblin", "noArchetype": true },
+      { "role": "wsparcie", "creature": "Krasnolud Chaosu, wojownik", "noArchetype": true, "tiers": [-2, 3] },
+      { "role": "strzelec", "creature": "Krasnolud Chaosu z garłaczem", "noArchetype": true, "tiers": [-2, 3] },
+      { "role": "lider", "creature": "Piekielny Strażnik", "noArchetype": true, "tiers": [-2, 3], "label": "Nadzorca" }
+     ]
+    },
+    {
+     "name": "Załoga działa",
+     "leader": 0.7,
+     "size": [2, 10],
+     "units": [
+      { "role": "trzon", "creature": "Artylerzysta Krasnoludów Chaosu", "noArchetype": true, "tiers": [-2, 3] },
+      { "role": "wsparcie", "creature": "Krasnolud Chaosu, wojownik", "noArchetype": true, "tiers": [-2, 3] },
+      { "role": "magia", "creature": "Demonokowal", "noArchetype": true, "max": 1, "tiers": [-1, 3] },
+      { "role": "lider", "creature": "Mistrz Inżynier Krasnoludów Chaosu", "noArchetype": true, "tiers": [-1, 3], "label": "Mistrz inżynier" }
+     ]
+    },
+    {
+     "name": "Gwardia proroka",
+     "weight": 0.5,
+     "leader": 0.8,
+     "size": [2, 10],
+     "units": [
+      { "role": "trzon", "creature": "Krasnolud Chaosu, wojownik", "noArchetype": true, "tiers": [-2, 3] },
+      { "role": "wsparcie", "creature": "Nieśmiertelny Krasnolud Chaosu", "noArchetype": true, "max": 4, "tiers": [-2, 2] },
+      { "role": "lider", "creature": "Czarnoksiężnik-Prorok", "noArchetype": true, "tiers": [-2, 3], "label": "Prorok Hashuta" }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Wilki",
+   "category": "Zwierzęta",
+   "places": ["Las", "Trakt", "Wieś", "Góry", "Pustkowia"],
+   "description": "Wygłodniała wataha na tropie.",
+   "weight": 1.5,
+   "variants": [
+    {
+     "name": "Wataha wilków",
+     "weight": 2,
+     "leader": 0.6,
+     "size": [2, 14],
+     "units": [
+      { "role": "trzon", "creature": "Wilk" },
+      { "role": "lider", "creature": "Wielki wilk", "tiers": [0, 3], "label": "Przewodnik stada" }
+     ]
+    },
+    {
+     "name": "Wielkie wilki",
+     "leader": 0.4,
+     "size": [2, 10],
+     "units": [
+      { "role": "trzon", "creature": "Wielki wilk" },
+      { "role": "lider", "creature": "Wielki wilk", "tiers": [1, 3], "label": "Przewodnik stada" }
+     ]
+    },
+    {
+     "name": "Wataha zgubnego wilka",
+     "weight": 0.25,
+     "leader": 1,
+     "size": [1, 12],
+     "units": [
+      { "role": "trzon", "creature": "Wilk" },
+      { "role": "lider", "creature": "Zgubny wilk", "tiers": [-2, 3], "label": "Zgubny wilk" }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Pająki",
+   "category": "Zwierzęta",
+   "places": ["Las", "Podziemia", "Ruiny"],
+   "description": "Sieci między drzewami i coś ciężkiego nad głową.",
+   "variants": [
+    {
+     "name": "Olbrzymie pająki",
+     "weight": 2,
+     "size": [2, 14],
+     "units": [
+      { "role": "trzon", "creature": "Olbrzymi pająk" }
+     ]
+    },
+    {
+     "name": "Pająki i człekołapy",
+     "size": [2, 12],
+     "units": [
+      { "role": "trzon", "creature": "Olbrzymi pająk" },
+      { "role": "wsparcie", "creature": "Drakwaldzki człekołap (olbrzymi pająk)", "max": 5, "tiers": [-2, 3], "must": true }
+     ]
+    },
+    {
+     "name": "Gniazdo tregary",
+     "weight": 0.5,
+     "size": [2, 10],
+     "units": [
+      { "role": "trzon", "creature": "Olbrzymi pająk" },
+      { "role": "wsparcie", "creature": "Tregara", "max": 2, "tiers": [-2, 3], "must": true }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Olbrzymie szczury",
+   "category": "Zwierzęta",
+   "places": ["Kanały", "Podziemia", "Port i rzeka", "Miasto"],
+   "description": "Szczury wielkości psa, liczne i głodne.",
+   "variants": [
+    {
+     "name": "Szczurze stado",
+     "leader": 0.3,
+     "size": [3, 16],
+     "units": [
+      { "role": "trzon", "creature": "Olbrzymi szczur" },
+      { "role": "lider", "creature": "Olbrzymi szczur", "tiers": [1, 3], "label": "Szczurzy przewodnik" }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Zdziczałe psy",
+   "category": "Zwierzęta",
+   "places": ["Miasto", "Wieś", "Trakt", "Cmentarz"],
+   "description": "Bezpańska sfora bez lęku przed ludźmi.",
+   "weight": 0.7,
+   "variants": [
+    {
+     "name": "Sfora",
+     "leader": 0.4,
+     "size": [3, 14],
+     "units": [
+      { "role": "trzon", "creature": "Pies" },
+      { "role": "lider", "creature": "Pies", "tiers": [1, 3], "label": "Przywódca sfory" }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Leśne drapieżniki",
+   "category": "Zwierzęta",
+   "places": ["Las", "Góry"],
+   "description": "Rozdrażnione zwierzę na swoim terenie.",
+   "variants": [
+    {
+     "name": "Niedźwiedzie",
+     "weight": 1.5,
+     "size": [1, 4],
+     "units": [
+      { "role": "trzon", "creature": "Niedźwiedź", "tiers": [-2, 3] }
+     ]
+    },
+    {
+     "name": "Stado dzików",
+     "weight": 1.5,
+     "leader": 0.5,
+     "size": [1, 10],
+     "units": [
+      { "role": "trzon", "creature": "Dzik" },
+      { "role": "lider", "creature": "Dzik", "tiers": [1, 3], "label": "Stary odyniec" }
+     ]
+    },
+    {
+     "name": "Dzikie koty",
+     "size": [1, 8],
+     "units": [
+      { "role": "trzon", "creature": "Dziki kot", "tiers": [-1, 3] }
+     ]
+    },
+    {
+     "name": "Wielki jeleń",
+     "weight": 0.4,
+     "size": [1, 4],
+     "units": [
+      { "role": "trzon", "creature": "Wielki jeleń", "tiers": [-2, 3] }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Drapieżne ptaki",
+   "category": "Zwierzęta",
+   "places": ["Góry", "Pustkowia", "Ruiny"],
+   "description": "Szpony i dzioby spadające z nieba.",
+   "weight": 0.6,
+   "variants": [
+    {
+     "name": "Brzytwodzioby",
+     "weight": 1.5,
+     "size": [3, 16],
+     "units": [
+      { "role": "trzon", "creature": "Brzytwodziób" }
+     ]
+    },
+    {
+     "name": "Szare jastrzębie",
+     "size": [1, 6],
+     "units": [
+      { "role": "trzon", "creature": "Szary jastrząb górski", "tiers": [-2, 3] }
+     ]
+    },
+    {
+     "name": "Nocne kruki",
+     "weight": 0.3,
+     "size": [1, 3],
+     "units": [
+      { "role": "trzon", "creature": "Stado nocnych kruków", "tiers": [-2, 3] }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Gady z mokradeł",
+   "category": "Zwierzęta",
+   "places": ["Bagna"],
+   "description": "Coś porusza się w trzcinach.",
+   "weight": 0.7,
+   "variants": [
+    {
+     "name": "Węże",
+     "size": [2, 12],
+     "units": [
+      { "role": "trzon", "creature": "Wąż" }
+     ]
+    },
+    {
+     "name": "Kameleopije",
+     "size": [2, 12],
+     "units": [
+      { "role": "trzon", "creature": "Kameleopij" },
+      { "role": "wsparcie", "creature": "Wąż" }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Trolle",
+   "category": "Potwory",
+   "places": ["Góry", "Podziemia", "Ruiny", "Pustkowia"],
+   "description": "Głupie, żarłoczne i trudne do zabicia.",
+   "variants": [
+    {
+     "name": "Trolle",
+     "weight": 2,
+     "size": [1, 5],
+     "units": [
+      { "role": "trzon", "creature": "Troll", "tiers": [-2, 3] }
+     ]
+    },
+    {
+     "name": "Troll i zębacze",
+     "weight": 0.7,
+     "size": [2, 10],
+     "units": [
+      { "role": "trzon", "creature": "Zębacz jaskiniowy" },
+      { "role": "wsparcie", "creature": "Troll", "max": 2, "tiers": [-2, 3], "must": true }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Bestie rzeczne",
+   "category": "Potwory",
+   "places": ["Port i rzeka", "Bagna"],
+   "description": "Czai się pod powierzchnią, tuż przy brodzie.",
+   "variants": [
+    {
+     "name": "Trolle rzeczne",
+     "weight": 1.5,
+     "leader": 0.15,
+     "size": [1, 4],
+     "units": [
+      { "role": "trzon", "creature": "Troll rzeczny", "tiers": [-2, 3] },
+      { "role": "lider", "creature": "Trollowa wiedźma rzeczna", "tiers": [-2, 2], "label": "Trollowa wiedźma" }
+     ]
+    },
+    {
+     "name": "Stirskie szczupaki",
+     "size": [1, 4],
+     "units": [
+      { "role": "trzon", "creature": "Stirski szczupak", "tiers": [-2, 3] }
+     ]
+    },
+    {
+     "name": "Syreny",
+     "weight": 1.5,
+     "leader": 0.3,
+     "size": [2, 10],
+     "units": [
+      { "role": "trzon", "creature": "Syrena" },
+      { "role": "lider", "creature": "Syrena", "tiers": [1, 3], "label": "Najstarsza syrena" }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Potwory z bagien",
+   "category": "Potwory",
+   "places": ["Bagna"],
+   "description": "Mgła, muł i cuchnący oddech.",
+   "variants": [
+    {
+     "name": "Bestie bagienne",
+     "weight": 1.5,
+     "size": [1, 5],
+     "units": [
+      { "role": "trzon", "creature": "Bestia bagienna", "tiers": [-2, 3] }
+     ]
+    },
+    {
+     "name": "Fimirowie",
+     "weight": 1.5,
+     "leader": 0.5,
+     "size": [1, 6],
+     "units": [
+      { "role": "trzon", "creature": "Fimir", "tiers": [-2, 3] },
+      { "role": "lider", "creature": "Fimir", "tiers": [1, 3], "label": "Przywódca fimirów" }
+     ]
+    },
+    {
+     "name": "Czerw bagienny",
+     "weight": 0.4,
+     "size": [1, 2],
+     "units": [
+      { "role": "trzon", "creature": "Czerw bagienny", "tiers": [-2, 3] }
+     ]
+    },
+    {
+     "name": "Bagienna ośmiornica",
+     "weight": 0.3,
+     "size": [1, 1],
+     "units": [
+      { "role": "trzon", "creature": "Bagienna ośmiornica", "tiers": [-2, 3] }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Potwory morskie",
+   "category": "Potwory",
+   "places": ["Morze i wybrzeże"],
+   "description": "Zguba żeglarzy.",
+   "variants": [
+    {
+     "name": "Syreny",
+     "weight": 3,
+     "leader": 0.3,
+     "size": [2, 12],
+     "units": [
+      { "role": "trzon", "creature": "Syrena" },
+      { "role": "lider", "creature": "Syrena", "tiers": [1, 3], "label": "Najstarsza syrena" }
+     ]
+    },
+    {
+     "name": "Wężożmij",
+     "weight": 0.3,
+     "size": [1, 1],
+     "units": [
+      { "role": "trzon", "creature": "Wężożmij", "tiers": [-2, 0] }
+     ]
+    },
+    {
+     "name": "Lewiatan",
+     "weight": 0.1,
+     "size": [1, 1],
+     "units": [
+      { "role": "trzon", "creature": "Lewiatan", "tiers": [-2, 0] }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Skrzydlate bestie",
+   "category": "Potwory",
+   "places": ["Góry", "Pustkowia", "Las"],
+   "description": "Łowcy z przestworzy strzegący gniazda.",
+   "weight": 0.6,
+   "variants": [
+    {
+     "name": "Hipogryfy",
+     "weight": 1.5,
+     "size": [1, 3],
+     "units": [
+      { "role": "trzon", "creature": "Hipogryf", "tiers": [-2, 3] }
+     ]
+    },
+    {
+     "name": "Gryf",
+     "size": [1, 2],
+     "units": [
+      { "role": "trzon", "creature": "Gryf", "tiers": [-2, 3] }
+     ]
+    },
+    {
+     "name": "Wywerna",
+     "size": [1, 2],
+     "units": [
+      { "role": "trzon", "creature": "Wywerna", "tiers": [-2, 3] }
+     ]
+    },
+    {
+     "name": "Mantikora",
+     "weight": 0.5,
+     "size": [1, 1],
+     "units": [
+      { "role": "trzon", "creature": "Mantikora", "tiers": [-2, 2] }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Samotny potwór",
+   "category": "Potwory",
+   "places": ["Las", "Góry", "Ruiny", "Pustkowia"],
+   "description": "Jeden przeciwnik, ale jaki.",
+   "variants": [
+    {
+     "name": "Olbrzym",
+     "weight": 1.5,
+     "size": [1, 2],
+     "units": [
+      { "role": "trzon", "creature": "Olbrzym", "tiers": [-2, 3] }
+     ]
+    },
+    {
+     "name": "Półgryfy",
+     "size": [1, 4],
+     "units": [
+      { "role": "trzon", "creature": "Półgryf", "tiers": [-2, 3] }
+     ]
+    },
+    {
+     "name": "Kuroliszek",
+     "size": [1, 2],
+     "units": [
+      { "role": "trzon", "creature": "Kuroliszek", "tiers": [-2, 3] }
+     ]
+    },
+    {
+     "name": "Chimera",
+     "weight": 0.4,
+     "size": [1, 1],
+     "units": [
+      { "role": "trzon", "creature": "Chimera", "tiers": [-2, 2] }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Smocze leże",
+   "category": "Potwory",
+   "places": ["Góry", "Pustkowia"],
+   "description": "Popiół, kości i złoto, po które lepiej nie sięgać.",
+   "weight": 0.15,
+   "variants": [
+    {
+     "name": "Smok",
+     "size": [1, 1],
+     "units": [
+      { "role": "trzon", "creature": "Smok", "tiers": [-2, 0] }
+     ]
+    },
+    {
+     "name": "Hydra",
+     "size": [1, 1],
+     "units": [
+      { "role": "trzon", "creature": "Hydra", "tiers": [-2, 3] }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Koszmary podziemi",
+   "category": "Potwory",
+   "places": ["Podziemia", "Kanały"],
+   "description": "Coś, co nie powinno istnieć, i jest głodne.",
+   "weight": 0.7,
+   "variants": [
+    {
+     "name": "Ameby",
+     "weight": 1.5,
+     "size": [1, 4],
+     "units": [
+      { "role": "trzon", "creature": "Ameba", "tiers": [-2, 3] }
+     ]
+    },
+    {
+     "name": "Straszne paszcze",
+     "size": [1, 3],
+     "units": [
+      { "role": "trzon", "creature": "Straszna paszcza", "tiers": [-2, 3] }
+     ]
+    },
+    {
+     "name": "Śluz Chaosu",
+     "weight": 0.7,
+     "size": [1, 3],
+     "units": [
+      { "role": "trzon", "creature": "Śluz Chaosu", "tiers": [-2, 3] }
+     ]
+    },
+    {
+     "name": "Bazyliszek",
+     "weight": 0.5,
+     "size": [1, 1],
+     "units": [
+      { "role": "trzon", "creature": "Bazyliszek", "tiers": [-2, 3] }
+     ]
+    }
+   ]
+  }
+ ]
+}

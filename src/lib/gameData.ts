@@ -22,6 +22,7 @@ import type {
   SpellsData,
   WeaponsData,
   GeneratorSettings,
+  EncounterData,
   GroupPreset,
   HeroProfile,
   NameTable,
@@ -56,6 +57,7 @@ export interface GameData {
   /** Tabela imion albo nazwa innej tabeli (alias, np. Krasnoludy Chaosu -> Krasnolud). */
   names: Record<string, NameTable | string>;
   groupPresets: Record<string, GroupPreset>;
+  encounters: EncounterData;
   spells: SpellsData;
   weapons: WeaponsData;
   creatures: { creatures: CreatureDef[] };
@@ -96,6 +98,7 @@ const FILES = {
   specializations: "specializations.json",
   names: "names.json",
   groupPresets: "group_presets.json",
+  encounters: "encounter_themes.json",
   spells: "spells.json",
   weapons: "weapons.json",
   creatures: "creatures.json",
@@ -144,6 +147,11 @@ async function fetchOptional<T>(url: string): Promise<T | null> {
   } catch {
     return null;
   }
+}
+
+/** Surowe dane dla watku w tle (setGameData po drugiej stronie). */
+export function getRawData(): GameData {
+  return data();
 }
 
 export function isLoaded(): boolean {
@@ -434,6 +442,11 @@ export function getNames(race: string): NameTable | undefined {
 
 export function getGroupPresets(): Record<string, GroupPreset> {
   return data().groupPresets;
+}
+
+/** Motywy szybkiego spotkania (miejsca, rodzaje, sklady). */
+export function getEncounters(): EncounterData {
+  return data().encounters;
 }
 
 // ---------------------------------------------------------------------------

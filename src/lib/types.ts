@@ -971,6 +971,62 @@ export interface GroupRow {
   noArchetype?: boolean;
 }
 
+/** Rola w spotkaniu: trzon (zwykli), wsparcie (inni, mniej liczni), strzelec, magia, bestia, lider. */
+export type EncounterRole = "trzon" | "wsparcie" | "strzelec" | "magia" | "bestia" | "lider";
+
+/** Kto moze wystapic w motywie: stworzenie albo archetyp (z rasa i profesjami). */
+export interface EncounterUnit {
+  role: EncounterRole;
+  creature?: string;
+  /** Archetyp BN; przy stworzeniu rozumnym - jego archetyp (Ork Wojownik). */
+  archetype?: string;
+  race?: string;
+  /** Obecna profesja (jedna losowana z listy), np. ["Doker"]. */
+  professions?: string[];
+  /** Stworzenie rozumne bez profesji (jak bestia). */
+  noArchetype?: boolean;
+  /** Dodatkowe Cechy Stworzen, np. ["Rzucanie Czarów (Nekromancji)"]. */
+  traits?: string[];
+  /** Waga losowania w swojej roli (domyslnie 1). */
+  weight?: number;
+  /** Najwiecej takich w grupie (np. jeden szaman). */
+  max?: number;
+  /** Poziom wzgledem bazowego [od, do] (stworzenie: minTier, archetyp: Nowicjusz); domyslnie [0, 3], lider [1, 6]. */
+  tiers?: [number, number];
+  /** Etykieta BN w grupie ("Herszt"). */
+  label?: string;
+  /** Jednostka z nazwy skladu ("Orkowie z szamanem") - zawsze co najmniej jedna. */
+  must?: boolean;
+}
+
+/** Sklad motywu: "same szkielety", "orkowie i gobliny"... */
+export interface EncounterVariant {
+  name: string;
+  weight?: number;
+  /** Szansa na lidera 0-1 (gdy uzytkownik nie wybral); bez jednostki "lider" - nigdy. */
+  leader?: number;
+  /** Liczebnosc calej grupy [od, do]; domyslnie [1, 16]. */
+  size?: [number, number];
+  units: EncounterUnit[];
+}
+
+/** Motyw spotkania (encounter_themes.json). */
+export interface EncounterTheme {
+  name: string;
+  /** Rodzaj: "Ludzie", "Zielonoskórzy", "Nieumarli"... */
+  category: string;
+  /** Miejsca z listy EncounterData.places. */
+  places: string[];
+  description: string;
+  weight?: number;
+  variants: EncounterVariant[];
+}
+
+export interface EncounterData {
+  places: string[];
+  categories: string[];
+  themes: EncounterTheme[];
+}
 export interface GroupPreset {
   description: string;
   rows: GroupRow[];

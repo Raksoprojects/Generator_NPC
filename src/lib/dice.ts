@@ -75,3 +75,13 @@ export function weightedPick<T>(
 export function weightedKey(weights: Record<string, number>, rng: Rng = defaultRng): string | undefined {
   return weightedPick(Object.keys(weights), (k) => weights[k], rng);
 }
+
+/** Kopia listy w losowej kolejnosci. */
+export function shuffle<T>(items: readonly T[], rng: Rng = defaultRng): T[] {
+  const out = [...items];
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = randInt(0, i, rng);
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
+}

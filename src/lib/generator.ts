@@ -19,7 +19,7 @@
 
 import { beastSkills, beastTraits, beastXpBudget, beastXpDevelop, beastXpShift, creatureTierRange, bookSkillsAndTalents, rollBookOptional, traitFitsCreature, traitStrengthFactor, familyTraitWeights, rollCreature } from "./creatures";
 import { advanceCost, CAREER_STEP_COST, CLASS_CHANGE_EXTRA, levelRequirement, nextAdvanceCost, talentCost } from "./xp";
-import { chance, defaultRng, pick, randInt, rollDie, rollK100, weightedKey, weightedPick, type Rng } from "./dice";
+import { chance, defaultRng, pick, randInt, rollDie, rollK100, shuffle, weightedKey, weightedPick, type Rng } from "./dice";
 import { arrangeRolls } from "./charRolls";
 import { equipNpc } from "./equipment";
 import * as gd from "./gameData";
@@ -1281,7 +1281,7 @@ function applyTurning(npc: Npc, rng: Rng, deterministic: boolean): void {
   const turning = npcBloodline(npc)?.turning;
   if (!turning) return;
   const arch = gd.getArchetype(npc.archetype);
-  const skills = deterministic ? [...turning.skills] : shuffle([...turning.skills], rng);
+  const skills = deterministic ? [...turning.skills] : shuffle(turning.skills, rng);
   skills.slice(0, 6).forEach((raw, i) => addSkill(npc, resolveSpecName(raw, npc.specChoices, arch, rng, deterministic), i < 3 ? 5 : 3));
   const chars = approxChars(npc);
   for (const raw of turning.talents) {
@@ -1299,14 +1299,6 @@ function applyTurning(npc: Npc, rng: Rng, deterministic: boolean): void {
     const item = rollDiceText(t, rng, deterministic);
     if (!npc.trappings.includes(item)) npc.trappings.push(item);
   }
-}
-
-function shuffle<T>(list: T[], rng: Rng): T[] {
-  for (let i = list.length - 1; i > 0; i--) {
-    const j = Math.floor(rng() * (i + 1));
-    [list[i], list[j]] = [list[j], list[i]];
-  }
-  return list;
 }
 
 /**
