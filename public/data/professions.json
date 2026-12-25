@@ -13270,5 +13270,124 @@
     ],
     "class": "Wędrowcy",
     "source": "Warriors of Chaos (nieoficjalny)"
+  },
+  "Nekromanta": {
+    "races": [
+      "Człowiek"
+    ],
+    "characteristics_pending": false,
+    "levels": [
+      {
+        "level": 1,
+        "title": "Przeklęty Aspirant",
+        "status": "Brąz 1",
+        "characteristics": [
+          "Walka Wręcz",
+          "Wytrzymałość",
+          "Siła Woli"
+        ],
+        "skills": [
+          "Język (Magiczny)",
+          "Odporność",
+          "Opanowanie",
+          "Skradanie (Dowolne)",
+          "Splatanie Magii (Dhar)",
+          "Wiedza (Ożywieńcy)",
+          "Występy (Aktorstwo)",
+          "Zastraszanie"
+        ],
+        "talents": [
+          "Czytanie/Pisanie",
+          "Magia Prosta",
+          "Precyzyjne Inkantowanie",
+          "Sekretna Tożsamość albo Niegodny Uwagi"
+        ],
+        "trappings": [
+          "świece",
+          "grimuar"
+        ]
+      },
+      {
+        "level": 2,
+        "title": "Nekromanta",
+        "status": "Brąz 2",
+        "characteristics": [
+          "Inteligencja"
+        ],
+        "skills": [
+          "Badania Naukowe",
+          "Broń Biała (Podstawowa albo Bijatyka)",
+          "Broń Biała (Drzewcowa)",
+          "Intuicja",
+          "Percepcja",
+          "Unik"
+        ],
+        "talents": [
+          "Magia Tajemna (Nekromancja)",
+          "Odporny na (Choroby)",
+          "Percepcja Magiczna",
+          "Widzenie w Ciemności"
+        ],
+        "trappings": [
+          "plecak",
+          "szata",
+          "spiczasty kapelusz",
+          "kostur albo kosa"
+        ]
+      },
+      {
+        "level": 3,
+        "title": "Pan Śmierci",
+        "status": "Brąz 3",
+        "characteristics": [
+          "Inicjatywa"
+        ],
+        "skills": [
+          "Jeździectwo (Konie)",
+          "Język (Dowolny)",
+          "Splatanie Magii (Shyish)",
+          "Wiedza (Mroczna Magia)"
+        ],
+        "talents": [
+          "Magia Tajemna (Śmierci)",
+          "Ruchliwe dłonie",
+          "Straszny",
+          "Wykrywanie Magii"
+        ],
+        "trappings": [
+          "kościane talizmany",
+          "magiczny przedmiot",
+          "czaszka"
+        ]
+      },
+      {
+        "level": 4,
+        "title": "Mistrz Nekromanta",
+        "status": "Brąz 5",
+        "characteristics": [
+          "Zwinność"
+        ],
+        "skills": [
+          "Język (Nehekharski)",
+          "Wiedza (Magia)"
+        ],
+        "talents": [
+          "Mag Bitewny",
+          "Odporność Psychiczna",
+          "Zmysł Magii",
+          "Żelazna Wola"
+        ],
+        "trappings": [
+          "uczeń",
+          "pogarda dla żywych",
+          "kryjówka"
+        ]
+      }
+    ],
+    "class": "Łotry",
+    "source": "Necromancer Career (nieoficjalny)",
+    "page": 1,
+    "renegade": true,
+    "spellLore": "Nekromancja"
   }
 }

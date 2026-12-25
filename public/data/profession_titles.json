@@ -1,6 +1,7 @@
 {
   "note": "Formy [męska, żeńska] nazw profesji i tytułów poziomów. Klucz tytułu: \"Profesja|poziom\".",
   "professions": {
+    "Nekromanta": ["Nekromanta", "Nekromantka"],
     "Aptekarka": ["Aptekarz", "Aptekarka"],
     "Czarodziej": ["Czarodziej", "Czarodziejka"],
     "Mag": ["Mag", "Magini"],
@@ -115,6 +116,10 @@
     "Najeźdźca Ungorów": ["Najeźdźca Ungorów", "Najeźdźczyni Ungorów"]
   },
   "titles": {
+    "Nekromanta|1": ["Przeklęty Aspirant", "Przeklęta Aspirantka"],
+    "Nekromanta|2": ["Nekromanta", "Nekromantka"],
+    "Nekromanta|3": ["Pan Śmierci", "Pani Śmierci"],
+    "Nekromanta|4": ["Mistrz Nekromanta", "Mistrzyni Nekromantka"],
     "Aptekarka|1": ["Uczeń Aptekarza", "Uczennica Aptekarki"],
     "Aptekarka|2": ["Aptekarz", "Aptekarka"],
     "Aptekarka|3": ["Farmaceuta", "Farmaceutka"],

@@ -35,7 +35,8 @@ describe("professions.json i races.json", () => {
     const problems: string[] = [];
     for (const name of gd.allProfessionNames()) {
       for (const lvl of gd.getProfession(name)!.levels) {
-        for (const t of lvl.talents) if (!gd.getTalent(t)) problems.push(`${name} ${lvl.level}: "${t}"`);
+        // Wybor calego talentu ("Sekretna Tożsamość albo Niegodny Uwagi"); "albo" w nawiasie to specjalizacja.
+        for (const t of lvl.talents.flatMap((x) => x.split(/\s+albo\s+(?![^(]*\))/))) if (!gd.getTalent(t)) problems.push(`${name} ${lvl.level}: "${t}"`);
       }
     }
     for (const race of gd.allRaceNames()) {
