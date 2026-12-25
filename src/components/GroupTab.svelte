@@ -1,8 +1,11 @@
 <script lang="ts">
   import { searchable } from "../lib/searchable";
+  import EncounterPanel from "./EncounterPanel.svelte";
+  import EncounterSummary from "./EncounterSummary.svelte";
   import NpcCard from "./NpcCard.svelte";
   import PathEditor from "./PathEditor.svelte";
   import { app } from "../lib/app.svelte";
+  import { numberUnnamed, type Encounter, type EncounterSpec } from "../lib/encounters";
   import { copyText, downloadText, pickFile } from "../lib/files";
   import * as gd from "../lib/gameData";
   import { generateNpc, racesForArchetype, type GenSpec, type PathStep } from "../lib/generator";
@@ -13,6 +16,9 @@
 
   const presets = gd.getGroupPresets();
   const presetNames = Object.keys(presets);
+
+  /** Szybkie spotkanie (sklad dobiera program) albo wlasny sklad z wierszy. */
+  let quick = $state(true);
 
   let presetName = $state(presetNames[0] ?? "");
   let groupName = $state(presetNames[0] ?? "Grupa");
@@ -60,6 +66,8 @@
   function setWho(row: GroupRow, value: string) {
     const [kind, name] = [value.slice(0, 1), value.slice(2)];
     row.creatureGroup = kind === "g" ? name : undefined;
+    // Cechy spoza listy (np. Rzucanie Czarow szamana) naleza do poprzedniej istoty.
+    row.traits = row.traits?.filter((t) => randomPool.includes(t));
     if (kind === "c" || kind === "g") {
       row.creature = kind === "c" ? name : undefined;
       row.archetype = "";
@@ -79,7 +87,7 @@
     rows.push({ count: 1, archetype: gd.allArchetypeNames()[0], tier: "slaby" });
   }
 
-  /** Szybki - tylko liczba, kto i poziom; dokladny - wszystkie opcje pojedynczego BN dla wiersza. */
+  /** Szybki - tylko liczba, kto i poziom; dokladny - widac wszystkie opcje wiersza (dzialaja w obu trybach). */
   let detailed = $state(false);
   const bloodlines = gd.getVampires()?.bloodlines.map((b) => b.name) ?? [];
   const isVampire = (row: GroupRow) =>
@@ -102,7 +110,6 @@
 
   /** Opcje dokladnego kreatora wiersza -> GenSpec (jak w generatorze pojedynczego BN). */
   function detailSpec(row: GroupRow): Partial<GenSpec> {
-    if (!detailed) return {};
     const spec: Partial<GenSpec> = { sex: row.sex, bloodline: row.bloodline || undefined, noArchetype: row.noArchetype };
     const xp = Math.round(Number(row.xp));
     // Ujemne PD odejmuja od budzetu poziomu.
@@ -139,16 +146,40 @@
           label: row.label || undefined,
           ...detailSpec($state.snapshot(row) as GroupRow)
         });
-        // Bestie bez imion numerujemy: Wilk 1, Wilk 2...
-        if (npc.creature && npc.name === npc.creature && count > 1) npc.name = `${npc.creature} ${i + 1}`;
         npc.group = groupName.trim() || undefined;
         out.push(npc);
       }
     }
+    numberUnnamed(out);
     members = out;
+    drawn = null;
     collapsed = {};
     // Nowe losowanie to nowa grupa - zapis nie nadpisze wczytanej.
     savedId = undefined;
+  }
+
+  /** Wylosowane spotkanie i sila skladu, ktorego dotyczy prognoza. */
+  let drawn = $state.raw<{ encounter: Encounter; spec: EncounterSpec; strength: string } | null>(null);
+
+  /** Wszystko, co zmienia sile BN w walce; imie, etykieta i notatki nie uniewazniaja prognozy. */
+  function strengthOf(list: Npc[]): string {
+    return JSON.stringify(
+      list.map((n) => [n.id, n.tier, n.careerPath, n.rolls, n.charAdvances, n.skills, n.talents, n.traits, n.heroProfiles, n.weapons, n.armour, n.craft, n.magicItems, n.spells, n.mutations])
+    );
+  }
+  let stale = $derived(!!drawn && strengthOf(members) !== drawn.strength);
+
+  /** Wiersz z ustawieniami, ktore widac tylko w dokladnym kreatorze. */
+  const needsDetails = (r: GroupRow) =>
+    !!(r.path?.some((s) => s.profession) || r.sex || r.xp != null || r.bloodline || r.heroProfile || r.traits?.length || r.randomTraits === false);
+
+  function acceptEncounter(encounter: Encounter, spec: EncounterSpec) {
+    groupName = encounter.theme;
+    rows = structuredClone(encounter.rows);
+    members = encounter.members.map((m) => normalizeNpc({ ...m, group: encounter.theme }));
+    collapsed = Object.fromEntries(members.map((m) => [m.id, true]));
+    savedId = undefined;
+    drawn = { encounter, spec, strength: strengthOf(members) };
   }
 
   function saveGroup() {
@@ -173,6 +204,7 @@
     members = copy.members.map((m) => normalizeNpc(m));
     collapsed = Object.fromEntries(members.map((m) => [m.id, true]));
     savedId = copy.id;
+    drawn = null;
   }
 
   function removeSaved() {
@@ -232,157 +264,185 @@
   }
 </script>
 
+{#snippet savedRow()}
+  <div class="preset-row">
+    <label>Zapisane grupy
+      <select use:searchable bind:value={chosenSaved}>
+        <option value="">{savedGroups.length ? "— wybierz —" : "— brak —"}</option>
+        {#each savedGroups as g (g.id)}<option value={g.id}>{g.name} ({g.members.length} BN)</option>{/each}
+      </select>
+    </label>
+    <button class="btn-sm" onclick={loadSaved} disabled={!chosenSaved}>Wczytaj</button>
+    <button class="btn-sm ghost" onclick={removeSaved} disabled={!chosenSaved}>Usuń</button>
+    <button class="btn-sm ghost" onclick={exportGroups} disabled={!app.groups.length}>Eksportuj grupy</button>
+    <button class="btn-sm ghost" onclick={importGroups}>Importuj grupy</button>
+  </div>
+{/snippet}
+
 <section class="tab">
   <div class="panel controls">
-    <div class="preset-row">
-      <label>Gotowa grupa
-        <select use:searchable bind:value={presetName}>
-          {#each presetNames as p (p)}<option value={p}>{p}</option>{/each}
-        </select>
-      </label>
-      <button class="btn-sm" onclick={loadPreset}>Wczytaj</button>
-      <span class="text-dim hint">{presets[presetName]?.description}</span>
-    </div>
-
-    <div class="preset-row">
-      <label>Zapisane grupy
-        <select use:searchable bind:value={chosenSaved}>
-          <option value="">{savedGroups.length ? "— wybierz —" : "— brak —"}</option>
-          {#each savedGroups as g (g.id)}<option value={g.id}>{g.name} ({g.members.length} BN)</option>{/each}
-        </select>
-      </label>
-      <button class="btn-sm" onclick={loadSaved} disabled={!chosenSaved}>Wczytaj</button>
-      <button class="btn-sm ghost" onclick={removeSaved} disabled={!chosenSaved}>Usuń</button>
-      <button class="btn-sm ghost" onclick={exportGroups} disabled={!app.groups.length}>Eksportuj grupy</button>
-      <button class="btn-sm ghost" onclick={importGroups}>Importuj grupy</button>
-    </div>
-
-    <div class="preset-row">
-      <label class="group-name">Nazwa grupy
-        <input type="text" bind:value={groupName} placeholder="np. Banda z traktu" />
-      </label>
-      <div class="seg" role="group" aria-label="Kreator">
-        <button class="seg-opt" class:active={!detailed} aria-pressed={!detailed} onclick={() => (detailed = false)}>Szybki</button>
-        <button class="seg-opt" class:active={detailed} aria-pressed={detailed} onclick={() => (detailed = true)}>Dokładny</button>
+    <div class="mode-row">
+      <div class="seg" role="group" aria-label="Sposób tworzenia grupy">
+        <button class="seg-opt" class:active={quick} aria-pressed={quick} onclick={() => (quick = true)}>Szybkie spotkanie</button>
+        <button class="seg-opt" class:active={!quick} aria-pressed={!quick} onclick={() => (quick = false)}>Własny skład</button>
       </div>
-      <span class="text-dim hint">{detailed ? "Każdy wiersz: płeć, PD, ścieżka profesji, Cechy Stworzeń, wyjątkowa jednostka, linia krwi." : "Liczba, kto i poziom — reszta losowo."}</span>
+      <span class="text-dim hint">{quick ? "Podaj drużynę i trudność — program dobierze tematyczną grupę." : "Sam ustalasz, kto i na jakim poziomie; tu też dostroisz wylosowane spotkanie."}</span>
     </div>
 
-    <div class="rows">
-      {#each rows as row, i (i)}
-        <div class="row" class:detailed>
-          <div class="row-main">
-          <input class="count" type="number" min="1" max="30" bind:value={row.count} aria-label="Liczba" />
-          <span class="x">×</span>
-          <select use:searchable value={whoOf(row)} onchange={(e) => setWho(row, (e.currentTarget as HTMLSelectElement).value)} aria-label="Archetyp albo stworzenie">
-            <optgroup label="Archetypy">
-              {#each gd.allArchetypeNames() as a (a)}<option value={`a:${a}`}>{a}</option>{/each}
-            </optgroup>
-            <optgroup label="Grupy stworzeń (każdy losowo z grupy)">
-              {#each Object.keys(creatureGroups) as g (g)}<option value={`g:${g}`}>{g}</option>{/each}
-              {#each gd.creatureGroupTree().filter((t) => t.subgroups.length) as t (t.group)}
-                <option value={`g:${t.group}`}>{t.group} (wszystkie)</option>
-              {/each}
-            </optgroup>
-            {#each Object.entries(creatureGroups) as [group, names] (group)}
-              <optgroup label={`Stworzenia: ${group}`}>
-                {#each names as c (c)}<option value={`c:${c}`}>{c} ({gd.getTier(gd.getCreature(c)?.minTier ?? "slaby").label})</option>{/each}
-              </optgroup>
-            {/each}
+    <div class="mode" hidden={!quick}>
+      <EncounterPanel onresult={acceptEncounter} />
+      <div class="saved">{@render savedRow()}</div>
+    </div>
+
+    <div class="mode" hidden={quick}>
+      <div class="preset-row">
+        <label>Gotowa grupa
+          <select use:searchable bind:value={presetName}>
+            {#each presetNames as p (p)}<option value={p}>{p}</option>{/each}
           </select>
-          {#if row.creature && gd.isCivilized(row.creature)}
-            <select use:searchable value={row.noArchetype ? "-" : row.archetype} onchange={(e) => { const v = e.currentTarget.value; row.noArchetype = v === "-" || undefined; row.archetype = v === "-" ? "" : v; }} aria-label="Archetyp stworzenia">
-              <option value="">profesja wg stworzenia</option>
-              {#if !isVampire(row)}<option value="-">bez profesji (jak bestia)</option>{/if}
-              {#each gd.allArchetypeNames().filter((a) => (!gd.getCreature(row.creature)?.archetypes || a in gd.getCreature(row.creature)!.archetypes!) && bloodlineFitsArchetype(row.bloodline, a)) as a (a)}<option value={a}>{a}</option>{/each}
-            </select>
-          {/if}
-          <select use:searchable bind:value={row.tier} aria-label="Poziom">
-            {#each TIER_IDS as t, ti (t)}<option value={t}>{tierOption(row, t, ti)}</option>{/each}
-          </select>
-          <select use:searchable value={row.tierTo ?? ""} onchange={(e) => (row.tierTo = (e.currentTarget.value || undefined) as TierId | undefined)} aria-label="Do poziomu (losowo z przedziału)" title="Poziom losowany równo z przedziału od–do">
-            <option value="">tylko ten poziom</option>
-            {#each TIER_IDS as t, ti (t)}{#if ti > TIER_IDS.indexOf(row.tier)}<option value={t}>do: {gd.getTier(t).label}</option>{/if}{/each}
-          </select>
-          {#if !row.creature}
-            <select use:searchable bind:value={row.race} aria-label="Rasa">
-              <option value={undefined}>rasa losowo</option>
-              {#each racesForArchetype(row.archetype) as r (r)}<option value={r}>{r}</option>{/each}
-            </select>
-          {/if}
-          <input class="label" type="text" placeholder="etykieta" bind:value={row.label} aria-label="Etykieta" />
-          <label class="check"><input type="checkbox" bind:checked={row.commander} /> dowódca</label>
-          <button class="btn-sm ghost" aria-label="Usuń wiersz" onclick={() => rows.splice(i, 1)}>✕</button>
-          </div>
-          {#if row.creature}
-            {@const c = gd.getCreature(row.creature)}
-            <span class="text-dim small src">{c?.source}, s. {c?.page} · domyślny poziom: {gd.getTier(c?.minTier ?? "slaby").label}</span>
-          {/if}
-          {#if detailed}
-            <div class="row-detail">
-              {#if !row.creature || hasCareer(row) || isVampire(row)}
-                <label>Płeć
-                  <select use:searchable value={row.sex ?? ""} onchange={(e) => (row.sex = (e.currentTarget.value || undefined) as Sex | undefined)}>
-                    <option value="">losowo</option>
-                    <option value="M">mężczyzna</option>
-                    <option value="K">kobieta</option>
-                  </select>
-                </label>
-              {/if}
-              {#if hasCareer(row)}
-                <label title="PD ponad tworzenie postaci; liczba ujemna odejmuje PD od poziomu">PD
-                  <span class="xp-row">
-                    <input type="number" step="100" placeholder="wg poziomu" bind:value={row.xp} />
-                    <input type="number" step="100" placeholder="do" aria-label="PD do (losowo z przedziału)" bind:value={row.xpTo} />
-                    <select use:searchable value={row.xpMode ?? "dodaj"} onchange={(e) => (row.xpMode = e.currentTarget.value as "zamiast" | "dodaj")} aria-label="Sposób użycia PD">
-                      <option value="dodaj">dodaj do poziomu</option>
-                      <option value="zamiast">zamiast poziomu</option>
-                    </select>
-                  </span>
-                </label>
-              {/if}
-              {#if isVampire(row)}
-                <label>Linia krwi
-                  <select use:searchable value={row.bloodline ?? ""} onchange={(e) => (row.bloodline = e.currentTarget.value || undefined)}>
-                    <option value="">losowa</option>
-                    {#each bloodlines as b (b)}<option value={b}>{b}</option>{/each}
-                  </select>
-                </label>
-              {/if}
-              <label title={row.heroProfile ? gd.heroProfileText(row.heroProfile) : "Profil z Bestiariusza 2.0"}>Wyjątkowa jednostka
-                <select use:searchable value={row.heroProfile ?? ""} onchange={(e) => (row.heroProfile = e.currentTarget.value || undefined)}>
-                  <option value="">losowo (mała szansa)</option>
-                  {#each ["Weteran", "Doborowy", "Pomniejszy Bohater", "Wielki Bohater"] as h (h)}<option value={h} title={gd.heroProfileText(h)}>{h}</option>{/each}
-                </select>
-              </label>
-              <label class="check"><input type="checkbox" checked={row.randomTraits !== false} onchange={(e) => (row.randomTraits = e.currentTarget.checked ? undefined : false)} /> dolosuj cechy opcjonalne</label>
-              <div class="traits">
-                <span class="text-dim small">Cechy Stworzeń:</span>
-                {#each randomPool as t (t)}
-                  <button class="chip tap" class:warning={row.traits?.includes(t)} aria-pressed={!!row.traits?.includes(t)} title={gd.getCreatureTrait(t)?.description} onclick={() => toggleRowTrait(row, t)}>{t}</button>
-                {/each}
-              </div>
-              {#if hasCareer(row)}
-                <div class="path-box">
-                  <span class="text-dim small">Ścieżka profesji</span>
-                  <PathEditor bind:path={() => row.path ?? [{ profession: "", level: null }], (p) => (row.path = p)} professions={rowProfessions(row)} sex={row.sex ?? "M"} />
-                </div>
-              {/if}
-            </div>
-          {/if}
+        </label>
+        <button class="btn-sm" onclick={loadPreset}>Wczytaj</button>
+        <span class="text-dim hint">{presets[presetName]?.description}</span>
+      </div>
+
+      {@render savedRow()}
+
+      <div class="preset-row">
+        <label class="group-name">Nazwa grupy
+          <input type="text" bind:value={groupName} placeholder="np. Banda z traktu" />
+        </label>
+        <div class="seg" role="group" aria-label="Kreator">
+          <button class="seg-opt" class:active={!detailed} aria-pressed={!detailed} onclick={() => (detailed = false)}>Szybki</button>
+          <button class="seg-opt" class:active={detailed} aria-pressed={detailed} onclick={() => (detailed = true)}>Dokładny</button>
         </div>
-      {/each}
-    </div>
+        <span class="text-dim hint">{detailed ? "Każdy wiersz: płeć, PD, ścieżka profesji, Cechy Stworzeń, wyjątkowa jednostka, linia krwi." : "Liczba, kto i poziom — reszta losowo."}</span>
+      </div>
 
-    <div class="actions">
-      <button class="btn-sm" onclick={addRow}>+ Dodaj wiersz</button>
-      <button class="primary" onclick={generateGroup} disabled={!rows.length}>🎲 Generuj grupę</button>
+      <div class="rows">
+        {#each rows as row, i (i)}
+          <div class="row" class:detailed>
+            <div class="row-main">
+            <input class="count" type="number" min="1" max="30" bind:value={row.count} aria-label="Liczba" />
+            <span class="x">×</span>
+            <select use:searchable value={whoOf(row)} onchange={(e) => setWho(row, (e.currentTarget as HTMLSelectElement).value)} aria-label="Archetyp albo stworzenie">
+              <optgroup label="Archetypy">
+                {#each gd.allArchetypeNames() as a (a)}<option value={`a:${a}`}>{a}</option>{/each}
+              </optgroup>
+              <optgroup label="Grupy stworzeń (każdy losowo z grupy)">
+                {#each Object.keys(creatureGroups) as g (g)}<option value={`g:${g}`}>{g}</option>{/each}
+                {#each gd.creatureGroupTree().filter((t) => t.subgroups.length) as t (t.group)}
+                  <option value={`g:${t.group}`}>{t.group} (wszystkie)</option>
+                {/each}
+              </optgroup>
+              {#each Object.entries(creatureGroups) as [group, names] (group)}
+                <optgroup label={`Stworzenia: ${group}`}>
+                  {#each names as c (c)}<option value={`c:${c}`}>{c} ({gd.getTier(gd.getCreature(c)?.minTier ?? "slaby").label})</option>{/each}
+                </optgroup>
+              {/each}
+            </select>
+            {#if row.creature && gd.isCivilized(row.creature)}
+              <select use:searchable value={row.noArchetype ? "-" : row.archetype} onchange={(e) => { const v = e.currentTarget.value; row.noArchetype = v === "-" || undefined; row.archetype = v === "-" ? "" : v; }} aria-label="Archetyp stworzenia">
+                <option value="">profesja wg stworzenia</option>
+                {#if !isVampire(row)}<option value="-">bez profesji (jak bestia)</option>{/if}
+                {#each gd.allArchetypeNames().filter((a) => (!gd.getCreature(row.creature)?.archetypes || a in gd.getCreature(row.creature)!.archetypes!) && bloodlineFitsArchetype(row.bloodline, a)) as a (a)}<option value={a}>{a}</option>{/each}
+              </select>
+            {/if}
+            <select use:searchable bind:value={row.tier} aria-label="Poziom">
+              {#each TIER_IDS as t, ti (t)}<option value={t}>{tierOption(row, t, ti)}</option>{/each}
+            </select>
+            <select use:searchable value={row.tierTo ?? ""} onchange={(e) => (row.tierTo = (e.currentTarget.value || undefined) as TierId | undefined)} aria-label="Do poziomu (losowo z przedziału)" title="Poziom losowany równo z przedziału od–do">
+              <option value="">tylko ten poziom</option>
+              {#each TIER_IDS as t, ti (t)}{#if ti > TIER_IDS.indexOf(row.tier)}<option value={t}>do: {gd.getTier(t).label}</option>{/if}{/each}
+            </select>
+            {#if !row.creature}
+              <select use:searchable bind:value={row.race} aria-label="Rasa">
+                <option value={undefined}>rasa losowo</option>
+                {#each racesForArchetype(row.archetype) as r (r)}<option value={r}>{r}</option>{/each}
+              </select>
+            {/if}
+            <input class="label" type="text" placeholder="etykieta" bind:value={row.label} aria-label="Etykieta" />
+            <label class="check"><input type="checkbox" bind:checked={row.commander} /> dowódca</label>
+            <button class="btn-sm ghost" aria-label="Usuń wiersz" onclick={() => rows.splice(i, 1)}>✕</button>
+            </div>
+            {#if row.creature}
+              {@const c = gd.getCreature(row.creature)}
+              <span class="text-dim small src">{c?.source}, s. {c?.page} · domyślny poziom: {gd.getTier(c?.minTier ?? "slaby").label}</span>
+            {/if}
+            {#if !detailed && needsDetails(row)}
+              <button class="link small" onclick={() => (detailed = true)}>+ ustawienia dokładne (profesja, Cechy, PD…)</button>
+            {/if}
+            {#if detailed}
+              <div class="row-detail">
+                {#if !row.creature || hasCareer(row) || isVampire(row)}
+                  <label>Płeć
+                    <select use:searchable value={row.sex ?? ""} onchange={(e) => (row.sex = (e.currentTarget.value || undefined) as Sex | undefined)}>
+                      <option value="">losowo</option>
+                      <option value="M">mężczyzna</option>
+                      <option value="K">kobieta</option>
+                    </select>
+                  </label>
+                {/if}
+                {#if hasCareer(row)}
+                  <label title="PD ponad tworzenie postaci; liczba ujemna odejmuje PD od poziomu">PD
+                    <span class="xp-row">
+                      <input type="number" step="100" placeholder="wg poziomu" bind:value={row.xp} />
+                      <input type="number" step="100" placeholder="do" aria-label="PD do (losowo z przedziału)" bind:value={row.xpTo} />
+                      <select use:searchable value={row.xpMode ?? "dodaj"} onchange={(e) => (row.xpMode = e.currentTarget.value as "zamiast" | "dodaj")} aria-label="Sposób użycia PD">
+                        <option value="dodaj">dodaj do poziomu</option>
+                        <option value="zamiast">zamiast poziomu</option>
+                      </select>
+                    </span>
+                  </label>
+                {/if}
+                {#if isVampire(row)}
+                  <label>Linia krwi
+                    <select use:searchable value={row.bloodline ?? ""} onchange={(e) => (row.bloodline = e.currentTarget.value || undefined)}>
+                      <option value="">losowa</option>
+                      {#each bloodlines as b (b)}<option value={b}>{b}</option>{/each}
+                    </select>
+                  </label>
+                {/if}
+                <label title={row.heroProfile ? gd.heroProfileText(row.heroProfile) : "Profil z Bestiariusza 2.0"}>Wyjątkowa jednostka
+                  <select use:searchable value={row.heroProfile ?? ""} onchange={(e) => (row.heroProfile = e.currentTarget.value || undefined)}>
+                    <option value="">losowo (mała szansa)</option>
+                    {#each ["Weteran", "Doborowy", "Pomniejszy Bohater", "Wielki Bohater"] as h (h)}<option value={h} title={gd.heroProfileText(h)}>{h}</option>{/each}
+                  </select>
+                </label>
+                <label class="check"><input type="checkbox" checked={row.randomTraits !== false} onchange={(e) => (row.randomTraits = e.currentTarget.checked ? undefined : false)} /> dolosuj cechy opcjonalne</label>
+                <div class="traits">
+                  <span class="text-dim small">Cechy Stworzeń:</span>
+                  {#each [...randomPool, ...(row.traits ?? []).filter((x) => !randomPool.includes(x))] as t (t)}
+                    <button class="chip tap" class:warning={row.traits?.includes(t)} aria-pressed={!!row.traits?.includes(t)} title={gd.getCreatureTrait(t)?.description} onclick={() => toggleRowTrait(row, t)}>{t}</button>
+                  {/each}
+                </div>
+                {#if hasCareer(row)}
+                  <div class="path-box">
+                    <span class="text-dim small">Ścieżka profesji</span>
+                    <PathEditor bind:path={() => row.path ?? [{ profession: "", level: null }], (p) => (row.path = p)} professions={rowProfessions(row)} sex={row.sex ?? "M"} />
+                  </div>
+                {/if}
+              </div>
+            {/if}
+          </div>
+        {/each}
+      </div>
+
+      <div class="actions">
+        <button class="btn-sm" onclick={addRow}>+ Dodaj wiersz</button>
+        <button class="primary" onclick={generateGroup} disabled={!rows.length}>🎲 Generuj grupę</button>
+      </div>
     </div>
   </div>
 
   {#if members.length}
+    {#if drawn}<EncounterSummary encounter={drawn.encounter} wanted={drawn.spec.difficulty} {members} {stale} />{/if}
+
     <div class="panel result-bar">
-      <strong>{groupName || "Grupa"}</strong>
+      {#if quick}
+        <input class="result-name" type="text" bind:value={groupName} placeholder="Grupa" aria-label="Nazwa grupy" />
+      {:else}
+        <strong>{groupName || "Grupa"}</strong>
+      {/if}
       <span class="text-dim">{members.length} BN</span>
       <div class="actions">
         <button class="btn-sm ghost" onclick={() => toggleAll(true)}>Zwiń</button>
@@ -427,6 +487,47 @@
     padding: var(--space-3) var(--space-4);
   }
 
+  .mode {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .mode[hidden] {
+    display: none;
+  }
+
+  .saved {
+    padding-top: var(--space-3);
+    border-top: 1px dashed var(--border);
+  }
+
+  .seg {
+    display: inline-flex;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .seg-opt {
+    background: var(--bg-panel);
+    color: var(--text-muted);
+    border: none;
+    border-right: 1px solid var(--border);
+    border-radius: 0;
+    font-weight: 600;
+  }
+
+  .seg-opt:last-child {
+    border-right: none;
+  }
+
+  .seg-opt.active {
+    background: var(--accent);
+    color: var(--accent-contrast);
+  }
+
+  .mode-row,
   .preset-row,
   .actions,
   .row,
@@ -498,6 +599,16 @@
     width: 100%;
   }
 
+  .link {
+    align-self: flex-start;
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--accent-strong);
+    font-size: var(--fs-sm);
+    text-decoration: underline;
+  }
+
   .path-box {
     display: flex;
     flex-direction: column;
@@ -533,6 +644,13 @@
   .result-bar {
     padding: var(--space-2) var(--space-4);
     justify-content: space-between;
+  }
+
+  .result-name {
+    flex: 1 1 calc(180px * var(--ui-scale));
+    min-width: 0;
+    max-width: calc(320px * var(--ui-scale));
+    font-weight: 600;
   }
 
   .members {
